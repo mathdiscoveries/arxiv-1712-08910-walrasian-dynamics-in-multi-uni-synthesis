@@ -1,0 +1,461 @@
+{
+  "schema_version": 2,
+  "target": "WalrasianAllOrNothing",
+  "spec_module": "Challenge",
+  "sources_sha256": "c38f024691d01da539109b650f73de4fade73f0ce64f0b47105c0163eb822802",
+  "discipline": "econ-finance",
+  "scope": {
+    "axiom_reports": 134,
+    "specification_definitions": 33,
+    "compared_theorems": 8,
+    "supporting": 126,
+    "note": "axiom_reports counts the 134 explicitly listed #print axioms queries in Verify.lean, not every public declaration in Mathlib or Sanity."
+  },
+  "open_problems": [],
+  "external_hypotheses": [],
+  "out_of_scope_note": "No joint optimality claim for 2 K (P - 1), no greedy partial-fill tie-breaking, and no bound independent of K on price drops within one open interval between consecutive true values.",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "claims": [
+    {
+      "claim_id": "C1",
+      "informal_statement": "In any valid multi-unit market (`n ≥ 1`, `m ≥ 1`, `δ > 0`, `B_i > 0`, `v_i ≥ 0`, either literal `⌊B_i/p⌋` or capped `d_i(p) = min(m, ⌊B_i/p⌋)` tied requests), every unilateral bid change that strictly increases the mover's true utility is a strict best response over all nonnegative real bids (hence over any common input grid) and is either an entry (from zero to positive allocation, with `s_i ≤ p ≤ q ≤ s'_i`, `s_i < s'_i`, `q < v_i`) or an exit (from positive to zero allocation, with `s'_i ≤ q ≤ p ≤ s_i`, `s'_i < s_i`, `v_i < p`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "WalrasianAllOrNothing.strictImprove_is_strictBestResponse",
+      "lean_statement_sha256": "0fa96096eacdece2c2248f519846a07683bdad23c57dd81f38cdd84496bf300d",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "WalrasianAllOrNothing.Sanity.nonvac_strictImprove_is_strictBestResponse"
+    },
+    {
+      "claim_id": "C2",
+      "informal_statement": "For every valid market `M`, every finite path of strictly profitable unilateral bid changes, and every real threshold `a`, the upward crossing count `U(a)` and downward crossing count `D(a)` satisfy `U(a) + 1 ≤ P(a)` (equivalently `U(a) ≤ P(a) - 1`) and `D(a) ≤ P(a)`, where `P(a) = ∏_{t_j > a} (1 + n_j)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "WalrasianAllOrNothing.threshold_crossings_le",
+      "lean_statement_sha256": "ff592423b0f1269d83cffa5e2cfa08b87c7244d315d60a3f9e86428329f8ad49",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "WalrasianAllOrNothing.Sanity.nonvac_threshold_crossings_le"
+    },
+    {
+      "claim_id": "C3",
+      "informal_statement": "For every valid market `M` and every valid improvement path, the total buyer-weighted downward crossing count `C = ∑_i D(v_i)` and upward crossing count `∑_i U(v_i)` satisfy `C + 1 ≤ P` and `(∑_i U(v_i)) + n + 1 ≤ P`, where `P = ∏_{j=1}^d (1 + n_j)`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "WalrasianAllOrNothing.total_crossings_le",
+      "lean_statement_sha256": "02eaa90cce332619c50dd80e51a3ae89d68db5f3b2c365667c5dd6c875b0a4ec",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "WalrasianAllOrNothing.Sanity.nonvac_total_crossings_le"
+    },
+    {
+      "claim_id": "C4",
+      "informal_statement": "For every valid market `M`, every valid improvement path, and every buyer `i`, in the subsequence of buyer `i`'s own moves there are at most `P(v_i)` maximal runs of bid increases and at most `P(v_i)` maximal runs of bid decreases.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "WalrasianAllOrNothing.buyer_runs_le",
+      "lean_statement_sha256": "9a74cdb9d8827869889f9d21b98919538e4cc23f7a6a563eac817dae22dddb96",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "WalrasianAllOrNothing.Sanity.nonvac_buyer_runs_le"
+    },
+    {
+      "claim_id": "C5",
+      "informal_statement": "For every valid market `M`, every valid improvement path has length `L ≤ 2 K (P - 1)` where `K = min {k ≥ 1 : ∑_i d_i(k δ) ≤ m}` (`1 ≤ K`, `2 ≤ P`); and from every nonnegative initial bid profile there exists a valid improvement path of length at most `2 K (P - 1)` terminating at a pure Nash equilibrium (resolving Open 1 of Brânzei and Filos-Ratsikas).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "WalrasianAllOrNothing.path_length_le_and_nash_termination",
+      "lean_statement_sha256": "d52f961e432e0d8dd297dea990a9d131458601e651c5dbf9b9247c5912e37640",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "WalrasianAllOrNothing.Sanity.nonvac_path_length_le_and_nash_termination"
+    },
+    {
+      "claim_id": "C6",
+      "informal_statement": "For every `d = d' + 1 ≥ 1`, every choice of positive upper-tier counts `n_2, ..., n_d ≥ 1`, every `b ≥ 1`, and either tie-breaking mode (`capTie : Bool`), there exists a unit-tick integer market with `n_1 = b + 3 + ∑_{j=2}^d n_j` and total `n = n_1 + ∑_{j=2}^d n_j` buyers, distinct strictly increasing integer true values `t_1 < ... < t_d` with multiplicities `(n_1, n_2, ..., n_d)`, and a valid improvement path using only two distinct integer bids and no ties at the price that simultaneously attains `U(t_j) + 1 = P(t_j)` and `D(t_j) = P(t_j)` for every `j`, attains both `C + 1 = P` and `(∑_i U(v_i)) + n + 1 = P`, and attains `decRunCount = P(v_i)` for every buyer above `t_1` and at least `b` lowest-value buyers.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "WalrasianAllOrNothing.simultaneous_sharpness_construction",
+      "lean_statement_sha256": "74800c3d345ded94479c2f29b37af801e7c3727b11d386ef50672862910d504e",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "WalrasianAllOrNothing.Sanity.nonvac_simultaneous_sharpness_construction"
+    },
+    {
+      "claim_id": "C7",
+      "informal_statement": "For all `1 ≤ d ≤ n`, the maximum total downward crossing count `F(n, d) = maxDownwardCrossings n d` over all valid markets with `n` buyers and `d` distinct true values exists (is attained and is an upper bound on all attainable counts) and satisfies `1 + F(n, d) ≤ (1 + n / d)^d`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper",
+      "lean_statement_sha256": "6a427cf286d9487c85012267db8acc85bce7af67e9d4ce7c6a12a70e33097f49",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "WalrasianAllOrNothing.Sanity.nonvac_maxDownwardCrossings_amgm_upper"
+    },
+    {
+      "claim_id": "C8",
+      "informal_statement": "For all `n ≥ 8` and `1 ≤ d ≤ n`: (i) there exists a unit-tick integer market with `n` buyers and `d` distinct true values and a two-bid tie-free valid improvement path achieving `1 + C ≥ (1 + ⌊n / (4 r)⌋)^r` where `r = min(d, ⌊n / 4⌋)`, hence `(1 + ⌊n / (4 r)⌋)^r ≤ 1 + F(n, d)`; (ii) uniformly across all `1 ≤ d ≤ n` with `n ≥ 8`, `(d / 64) log(1 + n / d) ≤ log(1 + F(n, d)) ≤ d log(1 + n / d)`; and (iii) for fixed `d` and all `n ≥ 8 d`, `(n / (8 d))^d ≤ 1 + F(n, d) ≤ (2 n / d)^d` (establishing `F(n, d) = Θ_d(n^d)` and `log(1 + F(n, d)) = Θ(d log(1 + n / d))`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower",
+      "lean_statement_sha256": "846564ab29c7c8ebe4ab2eb3bb65da89323ab88b5bea3b3e26e0ba9b63709764",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "WalrasianAllOrNothing.Sanity.nonvac_maxDownwardCrossings_asymptotic_lower"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "WalrasianAllOrNothing.maxDownwardCrossings",
+      "kind": "junk_value_api",
+      "justification": "For 1 ≤ d ≤ n choose d distinct values among n buyers and a zero-step path to attain 0. C3 bounds C by a product of d factors at most n+1. The nonempty bounded natural set has a largest element. C7 also asserts attainment and domination explicitly. C8 has the same range."
+    },
+    {
+      "declaration": "WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper",
+      "kind": "division_operator",
+      "justification": "C7 casts n and d to reals before division. The premise d ≥ 1 makes the denominator positive and preserves the fractional arithmetic mean."
+    },
+    {
+      "declaration": "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower",
+      "kind": "division_operator",
+      "justification": "C8 has n ≥ 8 and d ≥ 1, so r = min(d, ⌊n/4⌋) ≥ 1. Dividing naturals by 4 and 4r implements the two intended floors. Since 4r ≤ n, k ≥ 1. The real divisors 64, d and 8d are positive, including under the last implication."
+    },
+    {
+      "declaration": "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower",
+      "kind": "junk_value_api",
+      "justification": "Since 1 ≤ d ≤ n, the real 1+n/d is at least 2. F is natural and C7 identifies the maximum, so 1+F is at least 1. Both natural logarithms are evaluated on their positive domain."
+    },
+    {
+      "declaration": "WalrasianAllOrNothing.maxGridIndex",
+      "kind": "junk_value_api",
+      "justification": "Validity gives δ > 0 and finitely many finite budgets. Choose a positive integer k with kδ above all budgets. All demands vanish, so the set has a least element ≥ 1 (maxGridIndex_spec)."
+    },
+    {
+      "declaration": "WalrasianAllOrNothing.minEFIndex",
+      "kind": "junk_value_api",
+      "justification": "For any profile, including deviations, choose a positive multiple of δ strictly above all bids. The zero allocation is then feasible. The least qualifying positive index exists and minEFIndex_spec gives feasibility there."
+    },
+    {
+      "declaration": "WalrasianAllOrNothing.path_length_le_and_nash_termination",
+      "kind": "nat_truncating_sub",
+      "justification": "A nonempty valid market has some value with positive multiplicity. Its factor is ≥ 2 and the others ≥ 1. C5 includes 2 ≤ P, so P − 1 is exact in both length bounds."
+    },
+    {
+      "declaration": "WalrasianAllOrNothing.rawDemand",
+      "kind": "division_operator",
+      "justification": "Only prices kδ with k ≥ 1 and δ > 0 enter the economic search and selected outcomes. Valid budgets are positive, so real B/p is positive and Nat.floor gives the affordable integer quantity. A standalone call at zero would have no such meaning."
+    },
+    {
+      "declaration": "WalrasianAllOrNothing.aonUtility",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only false positive. Both M.value i and aonPrice M s are real. The typed packet casts the allocation to ℝ for multiplication. Real subtraction retains losses when price exceeds value."
+    },
+    {
+      "declaration": "WalrasianAllOrNothing.scanTies",
+      "kind": "nat_truncating_sub",
+      "justification": "At the chosen envy-free price the mandatory above-price quantities fit, so initial supply minus their sum is exact. The successor branch subtracts req only after req ≤ prev.1. A rejected request leaves the residual unchanged. See scanTies_invariants in Mechanism.lean."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "WalrasianAllOrNothing.IsAttainableDownCount",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Theorem 3, maximum over markets and paths, and claim C7.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The existential ranges over all valid supplies, ticks, budgets, values and paths with exactly d tiers. The construction predicates do not narrow the maximization."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.IsEnvyFreePrice",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, budgeted multi-unit All-or-Nothing mechanism (Brânzei and Filos-Ratsikas, arXiv:1712.08910v3, §§2, 5, Definition 7 as specified there).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Existence uses one allocation for all buyers. A tied bidder may take zero regardless of the later scan. This is precisely feasibility with free disposal."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.IsImprovePath",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, strict improvement and optimal deviations, and claims C1/C5.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Arbitrary initial bids and arbitrary movers are allowed. At length zero legality remains. A hypothetical infinite sequence would violate C5 on a finite prefix."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.IsPureNashEquilibrium",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, strict improvement and optimal deviations, and claims C1/C5.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Every buyer faces the full unilateral deviation test with the same allocation mechanism. Indifference is consistent with Nash equilibrium."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.IsStrictBestResponseStep",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, strict improvement and optimal deviations, and claims C1/C5.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The source uses strict gain from the current bid and weak optimality among replacements. The comparison permits other maximizing reports and tests all real alternatives ≥ 0."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.IsStrictImproveStep",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, strict improvement and optimal deviations, and claims C1/C5.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Both endpoints must be legal and all rivals fixed. A strict payoff increase excludes unchanged bids without assuming a direction or imposing best response."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.IsUnitTickIntMarket",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Theorem 2 and 3, integer sharpness paths, and claims C6/C8.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "In valid markets positive integer budgets and nonnegative integer values have natural representatives. Unit price tick is explicit. Bid integrality is imposed separately for the constructions."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.Market",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, budgeted multi-unit All-or-Nothing mechanism (Brânzei and Filos-Ratsikas, arXiv:1712.08910v3, §§2, 5, Definition 7 as specified there).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Fin n gives a fixed priority order on an arbitrary finite set. One supply and one budget and linear value per buyer are precisely the stated primitives. The Boolean is fixed across outcomes."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.NoTiesOnPath",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Theorem 2 and 3, integer sharpness paths, and claims C6/C8.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "All states including the last are checked against their own posted price. Equal reports by different buyers are compatible with the source."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.NonnegBids",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, budgeted multi-unit All-or-Nothing mechanism (Brânzei and Filos-Ratsikas, arXiv:1712.08910v3, §§2, 5, Definition 7 as specified there).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The strategy space includes zero, off-grid reports and overbidding. Any path legal on a common input grid is also legal here."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.UsesTwoIntBids",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Theorem 2 and 3, integer sharpness paths, and claims C6/C8.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "One pair covers every buyer and time. C6 forces a downward crossing at the top tier and C8 forces positive C. Strict improvement then forces both distinct reports to occur."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.ValidMarket",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, budgeted multi-unit All-or-Nothing mechanism (Brânzei and Filos-Ratsikas, arXiv:1712.08910v3, §§2, 5, Definition 7 as specified there).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The sign conditions reproduce the target, including zero values and budgets below the first tick. Neither mode is excluded."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.aonAlloc",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, budgeted multi-unit All-or-Nothing mechanism (Brânzei and Filos-Ratsikas, arXiv:1712.08910v3, §§2, 5, Definition 7 as specified there).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The allocation is taken after exactly n visits at the minimum feasible price. The scan conserves residual plus allocated stock and need not exhaust stock."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.aonPrice",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, budgeted multi-unit All-or-Nothing mechanism (Brânzei and Filos-Ratsikas, arXiv:1712.08910v3, §§2, 5, Definition 7 as specified there).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "With δ positive, index order equals price order. The chosen price depends on bids and budgets and has no tie-mode bias."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.aonUtility",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, budgeted multi-unit All-or-Nothing mechanism (Brânzei and Filos-Ratsikas, arXiv:1712.08910v3, §§2, 5, Definition 7 as specified there).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Mechanism.lean proves aonAlloc_affordable for every profile in a valid market. Thus the negative-infinity branch for unaffordable bundles cannot change any comparison, even off the path."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.decRunCount",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Theorem 1, maximal runs on own moves.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "A first decrease or a decrease immediately after an own increase starts a block. Moves by rivals do not break a block and consecutive own decreases count only once."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.demand",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, budgeted multi-unit All-or-Nothing mechanism (Brânzei and Filos-Ratsikas, arXiv:1712.08910v3, §§2, 5, Definition 7 as specified there).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The minimum implements the physical ceiling even for arbitrarily rich buyers. Bid comparisons are supplied by the feasibility and allocation rules."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.downCrossings",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves and Theorem 1, directed crossings and buyer weights.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The new endpoint is closed and the old one open at the threshold. A flat price never contributes."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.gridPrice",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, budgeted multi-unit All-or-Nothing mechanism (Brânzei and Filos-Ratsikas, arXiv:1712.08910v3, §§2, 5, Definition 7 as specified there).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Multiplication after the real cast preserves arbitrary positive tick sizes. The search predicates themselves exclude index zero."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.incRunCount",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Theorem 1, maximal runs on own moves.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The no-intervening-own-move premise selects only the previous move by this buyer. Strict improvement rules out flat own bids, so the predicate counts exactly first moves of increasing blocks."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.maxDownwardCrossings",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Theorem 3, maximum over markets and paths, and claim C7.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "For 1 ≤ d ≤ n the attainable set contains zero and is bounded by C3. C7 verifies both defining properties of a maximum, so the totalized supremum does not weaken the claim."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.maxGridIndex",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, budgeted multi-unit All-or-Nothing mechanism (Brânzei and Filos-Ratsikas, arXiv:1712.08910v3, §§2, 5, Definition 7 as specified there).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "K uses all buyers regardless of bids. Their simultaneous fit suffices for any above-price subset and hence gives a uniform price ceiling."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.minEFIndex",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, budgeted multi-unit All-or-Nothing mechanism (Brânzei and Filos-Ratsikas, arXiv:1712.08910v3, §§2, 5, Definition 7 as specified there).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The positive-index search tests feasibility before rationing. The first feasible tick exists even after an arbitrary finite unilateral replacement."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.rawDemand",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, budgeted multi-unit All-or-Nothing mechanism (Brânzei and Filos-Ratsikas, arXiv:1712.08910v3, §§2, 5, Definition 7 as specified there).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Real division before natural floor handles fractional budgets and prices. On positive inputs it gives the largest affordable whole quantity, possibly zero."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.scanTies",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, budgeted multi-unit All-or-Nothing mechanism (Brânzei and Filos-Ratsikas, arXiv:1712.08910v3, §§2, 5, Definition 7 as specified there).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The above-price base fits at the selected price. Each tie is visited once in order. Rejection preserves residual supply for later indices. An accepted raw request cannot exceed m."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.tieRequest",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves, budgeted multi-unit All-or-Nothing mechanism (Brânzei and Filos-Ratsikas, arXiv:1712.08910v3, §§2, 5, Definition 7 as specified there).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The Boolean selects exactly the two stated conventions. For m=2, B=3, p=1 the requests are 3 and 2, so they can lead to different awards."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.tierProd",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Theorem, distinct value tiers and products.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The strict filter excludes the threshold tier itself, as needed even for a highest buyer whose product is one."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.totalDownCrossings",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves and Theorem 1, directed crossings and buyer weights.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Summing over buyer indices repeats a crossed value for each buyer carrying it, including nonmovers."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.totalProd",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Theorem, distinct value tiers and products.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "There is one factor per distinct value. Multiplicity enters inside that factor and the lowest tier is included."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.totalUpCrossings",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves and Theorem 1, directed crossings and buyer weights.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The index sum weights upward crossings by multiplicity with the same price path for all thresholds."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.upCrossings",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Market and moves and Theorem 1, directed crossings and buyer weights.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The old endpoint is closed and the new one open at the threshold. A jump spanning multiple ticks contributes once at a fixed a."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.valueMult",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Theorem, distinct value tiers and products.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The filtered cardinality counts each index once. These disjoint value fibers have total size n."
+    },
+    {
+      "decl": "WalrasianAllOrNothing.valueSet",
+      "discipline": "econ-finance",
+      "canonical_reference": "sources/target.md, Theorem, distinct value tiers and products.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The finite image groups buyers by true value alone, including repeat values and zero. Budgets and bids cannot split a tier."
+    }
+  ],
+  "shipped_source_files": 9
+}

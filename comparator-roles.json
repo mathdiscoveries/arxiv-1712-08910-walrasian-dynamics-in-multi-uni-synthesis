@@ -1,0 +1,18 @@
+{
+  "schema": "comparator-roles/1",
+  "comparator": "comparator.json",
+  "roles_doc": {
+    "core": "principal theorem for All-or-Nothing Walrasian dynamics (best-response dichotomy, threshold-crossing bounds, per-buyer runs, Nash termination, simultaneous tightness, or asymptotic lower bound)",
+    "supporting": "supporting corollary directly derived from the principal theorems (buyer-weighted total crossings and AM-GM upper bound)"
+  },
+  "roles": {
+    "WalrasianAllOrNothing.strictImprove_is_strictBestResponse": "core",
+    "WalrasianAllOrNothing.threshold_crossings_le": "core",
+    "WalrasianAllOrNothing.total_crossings_le": "supporting",
+    "WalrasianAllOrNothing.buyer_runs_le": "core",
+    "WalrasianAllOrNothing.path_length_le_and_nash_termination": "core",
+    "WalrasianAllOrNothing.simultaneous_sharpness_construction": "core",
+    "WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper": "supporting",
+    "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower": "core"
+  }
+}

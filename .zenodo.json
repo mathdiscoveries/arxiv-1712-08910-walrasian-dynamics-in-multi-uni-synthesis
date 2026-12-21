@@ -1,0 +1,73 @@
+{
+  "title": "Sharp Price-Crossing Bounds for All-or-Nothing Dynamics in Multi-Unit Markets (Lean 4 Formalization)",
+  "upload_type": "software",
+  "description": "Unconditional pure-kernel Lean 4 (v4.35.0, targeted Mathlib imports) formalization of sharp simultaneous price-crossing bounds, pure Nash equilibrium convergence, simultaneous two-bid integer-market tightness, and asymptotic crossing growth for minimum envy-free All-or-Nothing dynamics in multi-unit markets with budgeted buyers (resolving Open 1 of Branzei and Filos-Ratsikas, arXiv:1712.08910v3). All 8 compared declarations (6 principal theorems and 2 supporting corollaries) are proved with zero sorry outside Challenge.lean stubs, zero native_decide, zero external hypotheses, and Lean's standard three axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/arxiv-1712-08910-walrasian-dynamics-in-multi-uni-synthesis",
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "formalization",
+    "algorithmic game theory",
+    "multi-unit markets",
+    "Walrasian dynamics",
+    "envy-free pricing",
+    "All-or-Nothing mechanism"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/arxiv-1712-08910-walrasian-dynamics-in-multi-uni-synthesis",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1712.08910",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1602.08719",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://doi.org/10.1145/3465456.3467644",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00224-020-09984-7",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://doi.org/10.1609/aaai.v33i01.33011812",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.geb.2011.08.003",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1145/2229012.2229052",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1006/game.1996.0044",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.artint.2023.103961",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ]
+}

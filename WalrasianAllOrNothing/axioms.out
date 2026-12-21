@@ -1,0 +1,869 @@
+@WalrasianAllOrNothing.strictImprove_is_strictBestResponse : ∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n),
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ (s s' : Fin n → ℝ) (i : Fin n),
+      WalrasianAllOrNothing.IsStrictImproveStep M s s' i →
+        WalrasianAllOrNothing.IsStrictBestResponseStep M s s' i ∧
+          (WalrasianAllOrNothing.aonAlloc M s i = 0 ∧
+              0 < WalrasianAllOrNothing.aonAlloc M s' i ∧
+                s i ≤ WalrasianAllOrNothing.aonPrice M s ∧
+                  WalrasianAllOrNothing.aonPrice M s ≤ WalrasianAllOrNothing.aonPrice M s' ∧
+                    WalrasianAllOrNothing.aonPrice M s' ≤ s' i ∧
+                      s i < s' i ∧ WalrasianAllOrNothing.aonPrice M s' < M.value i ∨
+            0 < WalrasianAllOrNothing.aonAlloc M s i ∧
+              WalrasianAllOrNothing.aonAlloc M s' i = 0 ∧
+                s' i ≤ WalrasianAllOrNothing.aonPrice M s' ∧
+                  WalrasianAllOrNothing.aonPrice M s' ≤ WalrasianAllOrNothing.aonPrice M s ∧
+                    WalrasianAllOrNothing.aonPrice M s ≤ s i ∧
+                      s' i < s i ∧ M.value i < WalrasianAllOrNothing.aonPrice M s)
+'WalrasianAllOrNothing.strictImprove_is_strictBestResponse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.threshold_crossings_le : ∀ {n L : ℕ} (M : WalrasianAllOrNothing.Market n),
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n),
+      WalrasianAllOrNothing.IsImprovePath M states movers →
+        ∀ (a : ℝ),
+          WalrasianAllOrNothing.upCrossings M states a + 1 ≤ WalrasianAllOrNothing.tierProd M a ∧
+            WalrasianAllOrNothing.downCrossings M states a ≤ WalrasianAllOrNothing.tierProd M a
+'WalrasianAllOrNothing.threshold_crossings_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.total_crossings_le : ∀ {n L : ℕ} (M : WalrasianAllOrNothing.Market n),
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n),
+      WalrasianAllOrNothing.IsImprovePath M states movers →
+        WalrasianAllOrNothing.totalDownCrossings M states + 1 ≤ WalrasianAllOrNothing.totalProd M ∧
+          WalrasianAllOrNothing.totalUpCrossings M states + n + 1 ≤ WalrasianAllOrNothing.totalProd M
+'WalrasianAllOrNothing.total_crossings_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.buyer_runs_le : ∀ {n L : ℕ} (M : WalrasianAllOrNothing.Market n),
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n),
+      WalrasianAllOrNothing.IsImprovePath M states movers →
+        ∀ (i : Fin n),
+          WalrasianAllOrNothing.incRunCount states movers i ≤ WalrasianAllOrNothing.tierProd M (M.value i) ∧
+            WalrasianAllOrNothing.decRunCount states movers i ≤ WalrasianAllOrNothing.tierProd M (M.value i)
+'WalrasianAllOrNothing.buyer_runs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.path_length_le_and_nash_termination : ∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n),
+  WalrasianAllOrNothing.ValidMarket M →
+    1 ≤ WalrasianAllOrNothing.maxGridIndex M ∧
+      2 ≤ WalrasianAllOrNothing.totalProd M ∧
+        (∀ (L : ℕ) (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n),
+            WalrasianAllOrNothing.IsImprovePath M states movers →
+              L ≤ 2 * WalrasianAllOrNothing.maxGridIndex M * (WalrasianAllOrNothing.totalProd M - 1)) ∧
+          ∀ (s₀ : Fin n → ℝ),
+            WalrasianAllOrNothing.NonnegBids s₀ →
+              ∃ L states movers,
+                WalrasianAllOrNothing.IsImprovePath M states movers ∧
+                  states 0 = s₀ ∧
+                    L ≤ 2 * WalrasianAllOrNothing.maxGridIndex M * (WalrasianAllOrNothing.totalProd M - 1) ∧
+                      WalrasianAllOrNothing.IsPureNashEquilibrium M (states (Fin.last L))
+'WalrasianAllOrNothing.path_length_le_and_nash_termination' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.simultaneous_sharpness_construction : ∀ (d' : ℕ) (counts : Fin d' → ℕ),
+  (∀ (j : Fin d'), 1 ≤ counts j) →
+    ∀ (b : ℕ),
+      1 ≤ b →
+        ∀ (capTie : Bool),
+          have n₁ := b + 3 + ∑ j, counts j;
+          have n := n₁ + ∑ j, counts j;
+          ∃ M t L states movers,
+            WalrasianAllOrNothing.ValidMarket M ∧
+              WalrasianAllOrNothing.IsUnitTickIntMarket M ∧
+                M.capTie = capTie ∧
+                  StrictMono t ∧
+                    WalrasianAllOrNothing.valueSet M = Finset.image t Finset.univ ∧
+                      WalrasianAllOrNothing.valueMult M (t 0) = n₁ ∧
+                        (∀ (j : Fin d'), WalrasianAllOrNothing.valueMult M (t j.succ) = counts j) ∧
+                          WalrasianAllOrNothing.IsImprovePath M states movers ∧
+                            WalrasianAllOrNothing.UsesTwoIntBids states ∧
+                              WalrasianAllOrNothing.NoTiesOnPath M states ∧
+                                (∀ v ∈ WalrasianAllOrNothing.valueSet M,
+                                    WalrasianAllOrNothing.upCrossings M states v + 1 =
+                                        WalrasianAllOrNothing.tierProd M v ∧
+                                      WalrasianAllOrNothing.downCrossings M states v =
+                                        WalrasianAllOrNothing.tierProd M v) ∧
+                                  WalrasianAllOrNothing.totalDownCrossings M states + 1 =
+                                      WalrasianAllOrNothing.totalProd M ∧
+                                    WalrasianAllOrNothing.totalUpCrossings M states + n + 1 =
+                                        WalrasianAllOrNothing.totalProd M ∧
+                                      (∀ (i : Fin n),
+                                          t 0 < M.value i →
+                                            WalrasianAllOrNothing.decRunCount states movers i =
+                                              WalrasianAllOrNothing.tierProd M (M.value i)) ∧
+                                        b ≤
+                                          {i |
+                                              M.value i = t 0 ∧
+                                                WalrasianAllOrNothing.decRunCount states movers i =
+                                                  WalrasianAllOrNothing.tierProd M (t 0)}.card
+'WalrasianAllOrNothing.simultaneous_sharpness_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper : ∀ (n d : ℕ),
+  1 ≤ d →
+    d ≤ n →
+      WalrasianAllOrNothing.IsAttainableDownCount n d (WalrasianAllOrNothing.maxDownwardCrossings n d) ∧
+        (∀ (c : ℕ),
+            WalrasianAllOrNothing.IsAttainableDownCount n d c → c ≤ WalrasianAllOrNothing.maxDownwardCrossings n d) ∧
+          ↑(1 + WalrasianAllOrNothing.maxDownwardCrossings n d) ≤ (1 + ↑n / ↑d) ^ d
+'WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower : ∀ (n d : ℕ),
+  8 ≤ n →
+    1 ≤ d →
+      d ≤ n →
+        have r := min d (n / 4);
+        have k := n / (4 * r);
+        (∃ M L states movers,
+            WalrasianAllOrNothing.ValidMarket M ∧
+              WalrasianAllOrNothing.IsUnitTickIntMarket M ∧
+                (WalrasianAllOrNothing.valueSet M).card = d ∧
+                  WalrasianAllOrNothing.IsImprovePath M states movers ∧
+                    WalrasianAllOrNothing.UsesTwoIntBids states ∧
+                      WalrasianAllOrNothing.NoTiesOnPath M states ∧
+                        (1 + k) ^ r ≤ 1 + WalrasianAllOrNothing.totalDownCrossings M states) ∧
+          (1 + k) ^ r ≤ 1 + WalrasianAllOrNothing.maxDownwardCrossings n d ∧
+            ↑d / 64 * Real.log (1 + ↑n / ↑d) ≤ Real.log (1 + ↑(WalrasianAllOrNothing.maxDownwardCrossings n d)) ∧
+              Real.log (1 + ↑(WalrasianAllOrNothing.maxDownwardCrossings n d)) ≤ ↑d * Real.log (1 + ↑n / ↑d) ∧
+                (8 * d ≤ n →
+                  (↑n / (8 * ↑d)) ^ d ≤ 1 + ↑(WalrasianAllOrNothing.maxDownwardCrossings n d) ∧
+                    1 + ↑(WalrasianAllOrNothing.maxDownwardCrossings n d) ≤ (2 * ↑n / ↑d) ^ d)
+'WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.activateList_cons : ∀ {n : ℕ} (x : Fin n) (rest : List (Fin n)),
+  WalrasianAllOrNothing.activateList (x :: rest) = (x, true) :: WalrasianAllOrNothing.activateList rest
+'WalrasianAllOrNothing.activateList_cons' does not depend on any axioms
+@WalrasianAllOrNothing.activateList_nil : ∀ {n : ℕ}, WalrasianAllOrNothing.activateList [] = []
+'WalrasianAllOrNothing.activateList_nil' does not depend on any axioms
+@WalrasianAllOrNothing.activeBid_nonneg : ∀ {n : ℕ} (w : Fin n → ℕ) (on : Fin n → Bool),
+  WalrasianAllOrNothing.NonnegBids (WalrasianAllOrNothing.activeBid w on)
+'WalrasianAllOrNothing.activeBid_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.activeWeight_balMask : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ) (side : ℕ → Bool),
+  WalrasianAllOrNothing.activeWeight (WalrasianAllOrNothing.buyerWeight d' counts b)
+      (WalrasianAllOrNothing.balMask d' counts b side) =
+    WalrasianAllOrNothing.balWeight d' counts b
+'WalrasianAllOrNothing.activeWeight_balMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.activeWeight_initMask : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ),
+  WalrasianAllOrNothing.activeWeight (WalrasianAllOrNothing.buyerWeight d' counts b)
+      (WalrasianAllOrNothing.initMask d' counts b) =
+    WalrasianAllOrNothing.balWeight d' counts b + (WalrasianAllOrNothing.tierValNat d' counts b d' + 1)
+'WalrasianAllOrNothing.activeWeight_initMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.activeWeight_le_total : ∀ {n : ℕ} (w : Fin n → ℕ) (on : Fin n → Bool),
+  WalrasianAllOrNothing.activeWeight w on ≤ WalrasianAllOrNothing.totalWeight w
+'WalrasianAllOrNothing.activeWeight_le_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.aonAlloc_affordable : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ (s : Fin n → ℝ) (i : Fin n),
+      ↑(WalrasianAllOrNothing.aonAlloc M s i) * WalrasianAllOrNothing.aonPrice M s ≤ M.budget i
+'WalrasianAllOrNothing.aonAlloc_affordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.aonAlloc_eq_demand_of_gt : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ (s : Fin n → ℝ) (i : Fin n),
+      WalrasianAllOrNothing.aonPrice M s < s i →
+        WalrasianAllOrNothing.aonAlloc M s i = WalrasianAllOrNothing.demand M i (WalrasianAllOrNothing.aonPrice M s)
+'WalrasianAllOrNothing.aonAlloc_eq_demand_of_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.aonAlloc_eq_demand_of_pos : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ (s : Fin n → ℝ) (i : Fin n),
+      0 < WalrasianAllOrNothing.aonAlloc M s i →
+        WalrasianAllOrNothing.aonAlloc M s i = WalrasianAllOrNothing.demand M i (WalrasianAllOrNothing.aonPrice M s)
+'WalrasianAllOrNothing.aonAlloc_eq_demand_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.aonAlloc_eq_zero_of_lt : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ (s : Fin n → ℝ) (i : Fin n), s i < WalrasianAllOrNothing.aonPrice M s → WalrasianAllOrNothing.aonAlloc M s i = 0
+'WalrasianAllOrNothing.aonAlloc_eq_zero_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.aonAlloc_sum_le : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M → ∀ (s : Fin n → ℝ), ∑ i, WalrasianAllOrNothing.aonAlloc M s i ≤ M.supply
+'WalrasianAllOrNothing.aonAlloc_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.aonAlloc_zero_or_demand : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ (s : Fin n → ℝ) (i : Fin n),
+      WalrasianAllOrNothing.aonAlloc M s i = 0 ∨
+        WalrasianAllOrNothing.aonAlloc M s i = WalrasianAllOrNothing.demand M i (WalrasianAllOrNothing.aonPrice M s)
+'WalrasianAllOrNothing.aonAlloc_zero_or_demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.aonPrice_le_bid_of_pos : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ (s : Fin n → ℝ) (i : Fin n), 0 < WalrasianAllOrNothing.aonAlloc M s i → WalrasianAllOrNothing.aonPrice M s ≤ s i
+'WalrasianAllOrNothing.aonPrice_le_bid_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.aonPrice_le_of_winner : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ {s₁ s₂ : Fin n → ℝ} {i : Fin n},
+      (∀ (j : Fin n), j ≠ i → s₂ j = s₁ j) →
+        0 < WalrasianAllOrNothing.aonAlloc M s₁ i →
+          WalrasianAllOrNothing.aonPrice M s₂ ≤ WalrasianAllOrNothing.aonPrice M s₁
+'WalrasianAllOrNothing.aonPrice_le_of_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.aonPrice_pos : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M → ∀ (s : Fin n → ℝ), 0 < WalrasianAllOrNothing.aonPrice M s
+'WalrasianAllOrNothing.aonPrice_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.attainable_le_amgm : ∀ {n d c : ℕ},
+  1 ≤ d → WalrasianAllOrNothing.IsAttainableDownCount n d c → ↑(1 + c) ≤ (1 + ↑n / ↑d) ^ d
+'WalrasianAllOrNothing.attainable_le_amgm' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.attainable_zero : ∀ (n d : ℕ), 1 ≤ d → d ≤ n → WalrasianAllOrNothing.IsAttainableDownCount n d 0
+'WalrasianAllOrNothing.attainable_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.bidCode_le_two : ∀ (p b : ℝ), WalrasianAllOrNothing.bidCode p b ≤ 2
+'WalrasianAllOrNothing.bidCode_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.bidCode_mono : ∀ (p : ℝ) {b₁ b₂ : ℝ},
+  b₁ ≤ b₂ → WalrasianAllOrNothing.bidCode p b₁ ≤ WalrasianAllOrNothing.bidCode p b₂
+'WalrasianAllOrNothing.bidCode_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.bidCode_strict_of_straddle : ∀ {p b₁ b₂ : ℝ},
+  b₁ ≤ p → p ≤ b₂ → b₁ < b₂ → WalrasianAllOrNothing.bidCode p b₁ < WalrasianAllOrNothing.bidCode p b₂
+'WalrasianAllOrNothing.bidCode_strict_of_straddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.bid_ge_of_no_inc_between : ∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n}
+  {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},
+  WalrasianAllOrNothing.IsImprovePath M states movers →
+    ∀ (i : Fin n) {r₁ r₂ : Fin (L + 1)},
+      r₁ ≤ r₂ →
+        (∀ (t : Fin L), ↑r₁ ≤ ↑t → ↑t < ↑r₂ → movers t = i → states t.succ i ≤ states t.castSucc i) →
+          states r₂ i ≤ states r₁ i
+'WalrasianAllOrNothing.bid_ge_of_no_inc_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.bid_le_of_no_dec_between : ∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n}
+  {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},
+  WalrasianAllOrNothing.IsImprovePath M states movers →
+    ∀ (i : Fin n) {r₁ r₂ : Fin (L + 1)},
+      r₁ ≤ r₂ →
+        (∀ (t : Fin L), ↑r₁ ≤ ↑t → ↑t < ↑r₂ → movers t = i → states t.castSucc i ≤ states t.succ i) →
+          states r₁ i ≤ states r₂ i
+'WalrasianAllOrNothing.bid_le_of_no_dec_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.buyerWeight_pos : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ)
+  (i : Fin (WalrasianAllOrNothing.totBuyers d' counts b)), 1 ≤ WalrasianAllOrNothing.buyerWeight d' counts b i
+'WalrasianAllOrNothing.buyerWeight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.buyer_decMoves_le : ∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},
+      WalrasianAllOrNothing.IsImprovePath M states movers →
+        ∀ (i : Fin n),
+          have aboveIdx :=
+            {k ∈ Finset.Icc 1 (WalrasianAllOrNothing.maxGridIndex M) | M.value i < WalrasianAllOrNothing.gridPrice M k};
+          {t | movers t = i ∧ states t.succ i < states t.castSucc i}.card ≤
+            2 * aboveIdx.card * WalrasianAllOrNothing.decRunCount states movers i
+'WalrasianAllOrNothing.buyer_decMoves_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.buyer_incMoves_le : ∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},
+      WalrasianAllOrNothing.IsImprovePath M states movers →
+        ∀ (i : Fin n),
+          have belowIdx :=
+            {k ∈ Finset.Icc 1 (WalrasianAllOrNothing.maxGridIndex M) | WalrasianAllOrNothing.gridPrice M k < M.value i};
+          {t | movers t = i ∧ states t.castSucc i < states t.succ i}.card ≤
+            2 * belowIdx.card * WalrasianAllOrNothing.incRunCount states movers i
+'WalrasianAllOrNothing.buyer_incMoves_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.buyer_upCrossings_le : ∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},
+      WalrasianAllOrNothing.IsImprovePath M states movers →
+        ∀ (a : ℝ) (i : Fin n),
+          {t |
+                movers t = i ∧
+                  WalrasianAllOrNothing.aonPrice M (states t.castSucc) ≤ a ∧
+                    a < WalrasianAllOrNothing.aonPrice M (states t.succ)}.card ≤
+            1 + WalrasianAllOrNothing.upCrossings M states (M.value i)
+'WalrasianAllOrNothing.buyer_upCrossings_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.cPref_eq_sum_lt : ∀ (d' : ℕ) (counts : Fin d' → ℕ),
+  ∀ j ≤ d', WalrasianAllOrNothing.cPref d' counts j = ∑ r with ↑r < j, counts r
+'WalrasianAllOrNothing.cPref_eq_sum_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.cPref_mono : ∀ (d' : ℕ) (counts : Fin d' → ℕ) {j₁ j₂ : ℕ},
+  j₁ ≤ j₂ → WalrasianAllOrNothing.cPref d' counts j₁ ≤ WalrasianAllOrNothing.cPref d' counts j₂
+'WalrasianAllOrNothing.cPref_mono' depends on axioms: [propext, Quot.sound]
+@WalrasianAllOrNothing.card_le_succ_of_between : ∀ {L : ℕ} {S T : Finset (Fin L)},
+  (∀ x ∈ S, ∀ y ∈ S, x < y → ∃ u ∈ T, x < u ∧ u < y) → S.card ≤ 1 + T.card
+'WalrasianAllOrNothing.card_le_succ_of_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.deactivateList_cons : ∀ {n : ℕ} (x : Fin n) (rest : List (Fin n)),
+  WalrasianAllOrNothing.deactivateList (x :: rest) = (x, false) :: WalrasianAllOrNothing.deactivateList rest
+'WalrasianAllOrNothing.deactivateList_cons' does not depend on any axioms
+@WalrasianAllOrNothing.deactivateList_nil : ∀ {n : ℕ}, WalrasianAllOrNothing.deactivateList [] = []
+'WalrasianAllOrNothing.deactivateList_nil' does not depend on any axioms
+@WalrasianAllOrNothing.demand_antitone : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ (i : Fin n) {p q : ℝ}, 0 < p → p ≤ q → WalrasianAllOrNothing.demand M i q ≤ WalrasianAllOrNothing.demand M i p
+'WalrasianAllOrNothing.demand_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.demand_le_raw : ∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n) (i : Fin n) (p : ℝ),
+  WalrasianAllOrNothing.demand M i p ≤ WalrasianAllOrNothing.rawDemand (M.budget i) p
+'WalrasianAllOrNothing.demand_le_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.demand_le_supply : ∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n) (i : Fin n) (p : ℝ),
+  WalrasianAllOrNothing.demand M i p ≤ M.supply
+'WalrasianAllOrNothing.demand_le_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.downCrossings_le_succ_upCrossings : ∀ {n L : ℕ} (M : WalrasianAllOrNothing.Market n)
+  (states : Fin (L + 1) → Fin n → ℝ) (a : ℝ),
+  WalrasianAllOrNothing.downCrossings M states a ≤ 1 + WalrasianAllOrNothing.upCrossings M states a
+'WalrasianAllOrNothing.downCrossings_le_succ_upCrossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.exists_bid_drop_between : ∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n}
+  {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},
+  WalrasianAllOrNothing.IsImprovePath M states movers →
+    ∀ (i : Fin n) {r₁ r₂ : Fin (L + 1)},
+      r₁ ≤ r₂ →
+        states r₂ i < states r₁ i → ∃ t, ↑r₁ ≤ ↑t ∧ ↑t < ↑r₂ ∧ movers t = i ∧ states t.succ i < states t.castSucc i
+'WalrasianAllOrNothing.exists_bid_drop_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.exists_ef_index : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ (s : Fin n → ℝ), ∃ k, 1 ≤ k ∧ WalrasianAllOrNothing.IsEnvyFreePrice M s (WalrasianAllOrNothing.gridPrice M k)
+'WalrasianAllOrNothing.exists_ef_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.exists_imm_prev_move : ∀ {n L : ℕ} (movers : Fin L → Fin n) (i : Fin n) {t : Fin L},
+  (∃ t' < t, movers t' = i) → ∃ t' < t, movers t' = i ∧ ∀ (t'' : Fin L), t' < t'' → t'' < t → movers t'' ≠ i
+'WalrasianAllOrNothing.exists_imm_prev_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.exists_maxGridIndex_mem : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∃ k, 1 ≤ k ∧ ∑ i, WalrasianAllOrNothing.demand M i (WalrasianAllOrNothing.gridPrice M k) ≤ M.supply
+'WalrasianAllOrNothing.exists_maxGridIndex_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.exists_split_offsets : ∀ {n d : ℕ} (val₀ : Fin n → ℕ),
+  (Finset.image val₀ Finset.univ).card ≤ d →
+    d ≤ n → ∃ off, (∀ (i : Fin n), off i < n) ∧ (Finset.image (fun i => (n + 1) * val₀ i + off i) Finset.univ).card = d
+'WalrasianAllOrNothing.exists_split_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.exists_upCrossing_between : ∀ {L : ℕ} (f : Fin (L + 1) → ℝ) (a : ℝ) {r₁ r₂ : Fin (L + 1)},
+  r₁ ≤ r₂ → f r₁ ≤ a → a < f r₂ → ∃ t, ↑r₁ ≤ ↑t ∧ ↑t < ↑r₂ ∧ f t.castSucc ≤ a ∧ a < f t.succ
+'WalrasianAllOrNothing.exists_upCrossing_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.flipDecs_activateList : ∀ {n : ℕ} (xs : List (Fin n)) (i : Fin n),
+  WalrasianAllOrNothing.flipDecs i (WalrasianAllOrNothing.activateList xs) = 0
+'WalrasianAllOrNothing.flipDecs_activateList' depends on axioms: [propext, Quot.sound]
+@WalrasianAllOrNothing.flipDecs_append : ∀ {n : ℕ} (i : Fin n) (s₁ s₂ : List (Fin n × Bool)),
+  WalrasianAllOrNothing.flipDecs i (s₁ ++ s₂) =
+    WalrasianAllOrNothing.flipDecs i s₁ + WalrasianAllOrNothing.flipDecs i s₂
+'WalrasianAllOrNothing.flipDecs_append' depends on axioms: [propext]
+@WalrasianAllOrNothing.flipDecs_deactivateList : ∀ {n : ℕ} (xs : List (Fin n)),
+  xs.Nodup →
+    ∀ (i : Fin n), WalrasianAllOrNothing.flipDecs i (WalrasianAllOrNothing.deactivateList xs) = if i ∈ xs then 1 else 0
+'WalrasianAllOrNothing.flipDecs_deactivateList' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.flipDown_append : ∀ {n : ℕ} (w : Fin n → ℕ) (a : ℕ) (on : Fin n → Bool)
+  (s₁ s₂ : List (Fin n × Bool)),
+  WalrasianAllOrNothing.flipDown w a on (s₁ ++ s₂) =
+    WalrasianAllOrNothing.flipDown w a on s₁ +
+      WalrasianAllOrNothing.flipDown w a (WalrasianAllOrNothing.runFlips on s₁) s₂
+'WalrasianAllOrNothing.flipDown_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.flipUp_append : ∀ {n : ℕ} (w : Fin n → ℕ) (a : ℕ) (on : Fin n → Bool)
+  (s₁ s₂ : List (Fin n × Bool)),
+  WalrasianAllOrNothing.flipUp w a on (s₁ ++ s₂) =
+    WalrasianAllOrNothing.flipUp w a on s₁ + WalrasianAllOrNothing.flipUp w a (WalrasianAllOrNothing.runFlips on s₁) s₂
+'WalrasianAllOrNothing.flipUp_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.flipsAllMasks_append : ∀ {n : ℕ} {P : (Fin n → Bool) → Prop} {on : Fin n → Bool}
+  {s₁ s₂ : List (Fin n × Bool)},
+  WalrasianAllOrNothing.FlipsAllMasks P on s₁ →
+    WalrasianAllOrNothing.FlipsAllMasks P (WalrasianAllOrNothing.runFlips on s₁) s₂ →
+      WalrasianAllOrNothing.FlipsAllMasks P on (s₁ ++ s₂)
+'WalrasianAllOrNothing.flipsAllMasks_append' does not depend on any axioms
+WalrasianAllOrNothing.fullSharpSteps_spec : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ),
+  1 ≤ b →
+    have w := WalrasianAllOrNothing.buyerWeight d' counts b;
+    have val := WalrasianAllOrNothing.buyerValNat d' counts b;
+    have on₀ := WalrasianAllOrNothing.initMask d' counts b;
+    have steps := WalrasianAllOrNothing.fullSharpSteps d' counts b;
+    WalrasianAllOrNothing.ValidFlips w val (WalrasianAllOrNothing.perm0Idx d' counts b)
+        (WalrasianAllOrNothing.perm1Idx d' counts b) on₀ steps ∧
+      (∀ i ≤ d',
+          WalrasianAllOrNothing.flipUp w (WalrasianAllOrNothing.tierValNat d' counts b i) on₀ steps + 1 =
+            WalrasianAllOrNothing.sufProd d' counts i d') ∧
+        (∀ i ≤ d',
+            WalrasianAllOrNothing.flipDown w (WalrasianAllOrNothing.tierValNat d' counts b i) on₀ steps =
+              WalrasianAllOrNothing.sufProd d' counts i d') ∧
+          (∀ (u : Fin b),
+              WalrasianAllOrNothing.flipDecs (WalrasianAllOrNothing.botIdx d' counts b u) steps =
+                WalrasianAllOrNothing.sufProd d' counts 0 d') ∧
+            (∀ (p : ℕ) (hp : p < WalrasianAllOrNothing.totalPairs d' counts),
+                WalrasianAllOrNothing.flipDecs (WalrasianAllOrNothing.rightIdx d' counts b p hp) steps =
+                  WalrasianAllOrNothing.sufProd d' counts (WalrasianAllOrNothing.pairTier d' counts p + 1) d') ∧
+              WalrasianAllOrNothing.FlipsAllMasks
+                (fun m =>
+                  ∀ i ≤ d', WalrasianAllOrNothing.activeWeight w m ≠ WalrasianAllOrNothing.tierValNat d' counts b i)
+                on₀ steps
+'WalrasianAllOrNothing.fullSharpSteps_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.gridPrice_le_iff : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ {k₁ k₂ : ℕ}, WalrasianAllOrNothing.gridPrice M k₁ ≤ WalrasianAllOrNothing.gridPrice M k₂ ↔ k₁ ≤ k₂
+'WalrasianAllOrNothing.gridPrice_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.gridPrice_mono : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ {k₁ k₂ : ℕ}, k₁ ≤ k₂ → WalrasianAllOrNothing.gridPrice M k₁ ≤ WalrasianAllOrNothing.gridPrice M k₂
+'WalrasianAllOrNothing.gridPrice_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.gridPrice_pos : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M → ∀ {k : ℕ}, 1 ≤ k → 0 < WalrasianAllOrNothing.gridPrice M k
+'WalrasianAllOrNothing.gridPrice_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.gridPrice_strictMono : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ {k₁ k₂ : ℕ}, k₁ < k₂ → WalrasianAllOrNothing.gridPrice M k₁ < WalrasianAllOrNothing.gridPrice M k₂
+'WalrasianAllOrNothing.gridPrice_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.initSteps_spec : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ),
+  1 ≤ b →
+    have w := WalrasianAllOrNothing.buyerWeight d' counts b;
+    have val := WalrasianAllOrNothing.buyerValNat d' counts b;
+    have on₀ := WalrasianAllOrNothing.initMask d' counts b;
+    have steps := WalrasianAllOrNothing.initSteps d' counts b;
+    WalrasianAllOrNothing.ValidFlips w val (WalrasianAllOrNothing.perm0Idx d' counts b)
+        (WalrasianAllOrNothing.perm1Idx d' counts b) on₀ steps ∧
+      (WalrasianAllOrNothing.runFlips on₀ steps = WalrasianAllOrNothing.balMask d' counts b fun x => false) ∧
+        (∀ i ≤ d', WalrasianAllOrNothing.flipUp w (WalrasianAllOrNothing.tierValNat d' counts b i) on₀ steps = 0) ∧
+          (∀ i ≤ d', WalrasianAllOrNothing.flipDown w (WalrasianAllOrNothing.tierValNat d' counts b i) on₀ steps = 1) ∧
+            (∀ (u : Fin b), WalrasianAllOrNothing.flipDecs (WalrasianAllOrNothing.botIdx d' counts b u) steps = 1) ∧
+              (∀ (p : ℕ) (hp : p < WalrasianAllOrNothing.totalPairs d' counts),
+                  WalrasianAllOrNothing.flipDecs (WalrasianAllOrNothing.rightIdx d' counts b p hp) steps = 1) ∧
+                WalrasianAllOrNothing.FlipsAllMasks
+                  (fun m =>
+                    ∀ i ≤ d', WalrasianAllOrNothing.activeWeight w m ≠ WalrasianAllOrNothing.tierValNat d' counts b i)
+                  on₀ steps
+'WalrasianAllOrNothing.initSteps_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.isEnvyFreePrice_iff : ∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n) (s : Fin n → ℝ) (p : ℝ),
+  WalrasianAllOrNothing.IsEnvyFreePrice M s p ↔
+    (∑ i, if p < s i then WalrasianAllOrNothing.demand M i p else 0) ≤ M.supply
+'WalrasianAllOrNothing.isEnvyFreePrice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.log_one_add_div_eight : ∀ {x : ℝ}, 0 ≤ x → 1 / 8 * Real.log (1 + x) ≤ Real.log (1 + x / 8)
+'WalrasianAllOrNothing.log_one_add_div_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.losing_vs_winning_ineq : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ {s₁ s₂ : Fin n → ℝ} {i : Fin n},
+      (∀ (j : Fin n), j ≠ i → s₂ j = s₁ j) →
+        WalrasianAllOrNothing.aonAlloc M s₁ i = 0 →
+          0 < WalrasianAllOrNothing.aonAlloc M s₂ i →
+            s₁ i ≤ WalrasianAllOrNothing.aonPrice M s₁ ∧
+              WalrasianAllOrNothing.aonPrice M s₁ ≤ WalrasianAllOrNothing.aonPrice M s₂ ∧
+                WalrasianAllOrNothing.aonPrice M s₂ ≤ s₂ i ∧ s₁ i < s₂ i
+'WalrasianAllOrNothing.losing_vs_winning_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.maxGridIndex_spec : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    1 ≤ WalrasianAllOrNothing.maxGridIndex M ∧
+      ∑ i, WalrasianAllOrNothing.demand M i (WalrasianAllOrNothing.gridPrice M (WalrasianAllOrNothing.maxGridIndex M)) ≤
+        M.supply
+'WalrasianAllOrNothing.maxGridIndex_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.mem_botList_iff : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ)
+  (i : Fin (WalrasianAllOrNothing.totBuyers d' counts b)),
+  i ∈ WalrasianAllOrNothing.botList d' counts b ↔ 2 ≤ ↑i ∧ ↑i < b + 2
+'WalrasianAllOrNothing.mem_botList_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.mem_lowerLeftList_iff : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b j : ℕ) (hj : j ≤ d')
+  (i : Fin (WalrasianAllOrNothing.totBuyers d' counts b)),
+  i ∈ WalrasianAllOrNothing.lowerLeftList d' counts b j hj ↔
+    b + 3 ≤ ↑i ∧ ↑i < b + 3 + WalrasianAllOrNothing.cPref d' counts j
+'WalrasianAllOrNothing.mem_lowerLeftList_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.mem_lowerRightList_iff : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b j : ℕ) (hj : j ≤ d')
+  (i : Fin (WalrasianAllOrNothing.totBuyers d' counts b)),
+  i ∈ WalrasianAllOrNothing.lowerRightList d' counts b j hj ↔
+    WalrasianAllOrNothing.lowCount d' counts b ≤ ↑i ∧
+      ↑i < WalrasianAllOrNothing.lowCount d' counts b + WalrasianAllOrNothing.cPref d' counts j
+'WalrasianAllOrNothing.mem_lowerRightList_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.minEFIndex_le : ∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n) (s : Fin n → ℝ) {k : ℕ},
+  1 ≤ k →
+    WalrasianAllOrNothing.IsEnvyFreePrice M s (WalrasianAllOrNothing.gridPrice M k) →
+      WalrasianAllOrNothing.minEFIndex M s ≤ k
+'WalrasianAllOrNothing.minEFIndex_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.minEFIndex_le_maxGridIndex : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ (s : Fin n → ℝ), WalrasianAllOrNothing.minEFIndex M s ≤ WalrasianAllOrNothing.maxGridIndex M
+'WalrasianAllOrNothing.minEFIndex_le_maxGridIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.minEFIndex_le_of_winner : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ {s₁ s₂ : Fin n → ℝ} {i : Fin n},
+      (∀ (j : Fin n), j ≠ i → s₂ j = s₁ j) →
+        0 < WalrasianAllOrNothing.aonAlloc M s₁ i →
+          WalrasianAllOrNothing.minEFIndex M s₂ ≤ WalrasianAllOrNothing.minEFIndex M s₁
+'WalrasianAllOrNothing.minEFIndex_le_of_winner' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.minEFIndex_spec : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ (s : Fin n → ℝ),
+      1 ≤ WalrasianAllOrNothing.minEFIndex M s ∧
+        WalrasianAllOrNothing.IsEnvyFreePrice M s (WalrasianAllOrNothing.aonPrice M s)
+'WalrasianAllOrNothing.minEFIndex_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.move_bid_ne : ∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},
+      WalrasianAllOrNothing.IsImprovePath M states movers →
+        ∀ {t : Fin L},
+          states t.castSucc (movers t) < states t.succ (movers t) ∨
+            states t.succ (movers t) < states t.castSucc (movers t)
+'WalrasianAllOrNothing.move_bid_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.nodup_step2List : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b j : ℕ) (hj : j ≤ d'),
+  (WalrasianAllOrNothing.step2List d' counts b j hj).Nodup
+'WalrasianAllOrNothing.nodup_step2List' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.nodup_step4List : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b j : ℕ) (hj : j ≤ d'),
+  (WalrasianAllOrNothing.step4List d' counts b j hj).Nodup
+'WalrasianAllOrNothing.nodup_step4List' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.one_add_sum_mul_suffix_prod : ∀ (S : Finset ℝ) (c : ℝ → ℕ),
+  1 + ∑ v ∈ S, c v * ∏ w ∈ S with v < w, (1 + c w) = ∏ v ∈ S, (1 + c v)
+'WalrasianAllOrNothing.one_add_sum_mul_suffix_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.orderSteps_spec : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ),
+  1 ≤ b →
+    ∀ (j : ℕ) (hj : j ≤ d') (side : ℕ → Bool),
+      (∀ p < WalrasianAllOrNothing.cPref d' counts j, side p = false) →
+        have w := WalrasianAllOrNothing.buyerWeight d' counts b;
+        have val := WalrasianAllOrNothing.buyerValNat d' counts b;
+        have on₀ := WalrasianAllOrNothing.balMask d' counts b side;
+        have steps := WalrasianAllOrNothing.orderSteps d' counts b j hj;
+        WalrasianAllOrNothing.ValidFlips w val (WalrasianAllOrNothing.perm0Idx d' counts b)
+            (WalrasianAllOrNothing.perm1Idx d' counts b) on₀ steps ∧
+          WalrasianAllOrNothing.runFlips on₀ steps =
+              WalrasianAllOrNothing.balMask d' counts b
+                (WalrasianAllOrNothing.setSideBelow (WalrasianAllOrNothing.cPref d' counts j) side) ∧
+            (∀ i ≤ d',
+                WalrasianAllOrNothing.flipUp w (WalrasianAllOrNothing.tierValNat d' counts b i) on₀ steps =
+                  WalrasianAllOrNothing.sufProd d' counts i j - 1) ∧
+              (∀ i ≤ d',
+                  WalrasianAllOrNothing.flipDown w (WalrasianAllOrNothing.tierValNat d' counts b i) on₀ steps =
+                    WalrasianAllOrNothing.sufProd d' counts i j - 1) ∧
+                (∀ (u : Fin b),
+                    WalrasianAllOrNothing.flipDecs (WalrasianAllOrNothing.botIdx d' counts b u) steps =
+                      WalrasianAllOrNothing.sufProd d' counts 0 j - 1) ∧
+                  (∀ (p : ℕ) (hp : p < WalrasianAllOrNothing.totalPairs d' counts),
+                      WalrasianAllOrNothing.flipDecs (WalrasianAllOrNothing.rightIdx d' counts b p hp) steps =
+                        if WalrasianAllOrNothing.pairTier d' counts p < j then
+                          WalrasianAllOrNothing.sufProd d' counts (WalrasianAllOrNothing.pairTier d' counts p + 1) j - 1
+                        else 0) ∧
+                    WalrasianAllOrNothing.FlipsAllMasks
+                      (fun m =>
+                        ∀ i ≤ d',
+                          WalrasianAllOrNothing.activeWeight w m ≠ WalrasianAllOrNothing.tierValNat d' counts b i)
+                      on₀ steps
+'WalrasianAllOrNothing.orderSteps_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.pairTier_eq_iff : ∀ (d' : ℕ) (counts : Fin d' → ℕ) {p j : ℕ},
+  j < d' →
+    (p < WalrasianAllOrNothing.totalPairs d' counts ∧ WalrasianAllOrNothing.pairTier d' counts p = j ↔
+      WalrasianAllOrNothing.cPref d' counts j ≤ p ∧ p < WalrasianAllOrNothing.cPref d' counts (j + 1))
+'WalrasianAllOrNothing.pairTier_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.pairTier_spec : ∀ (d' : ℕ) (counts : Fin d' → ℕ) {p : ℕ},
+  p < WalrasianAllOrNothing.totalPairs d' counts →
+    WalrasianAllOrNothing.pairTier d' counts p < d' ∧
+      WalrasianAllOrNothing.cPref d' counts (WalrasianAllOrNothing.pairTier d' counts p) ≤ p ∧
+        p < WalrasianAllOrNothing.cPref d' counts (WalrasianAllOrNothing.pairTier d' counts p + 1)
+'WalrasianAllOrNothing.pairTier_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.pair_weights_sum : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b k : ℕ),
+  k ≤ d' →
+    ∑ p ∈ Finset.range (WalrasianAllOrNothing.cPref d' counts k),
+        WalrasianAllOrNothing.tierW d' counts b (WalrasianAllOrNothing.pairTier d' counts p + 1) =
+      WalrasianAllOrNothing.tierS d' counts b k - b
+'WalrasianAllOrNothing.pair_weights_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.path_length_le : ∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},
+      WalrasianAllOrNothing.IsImprovePath M states movers →
+        L ≤ 2 * WalrasianAllOrNothing.maxGridIndex M * (WalrasianAllOrNothing.totalProd M - 1)
+'WalrasianAllOrNothing.path_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.prod_one_add_le_amgm : ∀ (S : Finset ℝ) (c : ℝ → ℕ) {n d : ℕ},
+  S.card = d → 1 ≤ d → ∑ v ∈ S, c v = n → ↑(∏ v ∈ S, (1 + c v)) ≤ (1 + ↑n / ↑d) ^ d
+'WalrasianAllOrNothing.prod_one_add_le_amgm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.rawDemand_antitone : ∀ {B p q : ℝ},
+  0 ≤ B → 0 < p → p ≤ q → WalrasianAllOrNothing.rawDemand B q ≤ WalrasianAllOrNothing.rawDemand B p
+'WalrasianAllOrNothing.rawDemand_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.rawDemand_eq_zero_of_lt : ∀ {B p : ℝ}, 0 ≤ B → B < p → WalrasianAllOrNothing.rawDemand B p = 0
+'WalrasianAllOrNothing.rawDemand_eq_zero_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.rawDemand_mul_le : ∀ {B p : ℝ}, 0 ≤ B → 0 < p → ↑(WalrasianAllOrNothing.rawDemand B p) * p ≤ B
+'WalrasianAllOrNothing.rawDemand_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.rawDemand_nat_div : ∀ (a k : ℕ), 0 < k → WalrasianAllOrNothing.rawDemand ↑a ↑k = a / k
+'WalrasianAllOrNothing.rawDemand_nat_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.runFlips_activateList : ∀ {n : ℕ} (xs : List (Fin n)) (on : Fin n → Bool) (i : Fin n),
+  WalrasianAllOrNothing.runFlips on (WalrasianAllOrNothing.activateList xs) i = if i ∈ xs then true else on i
+'WalrasianAllOrNothing.runFlips_activateList' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.runFlips_append : ∀ {n : ℕ} (init : Fin n → Bool) (s₁ s₂ : List (Fin n × Bool)),
+  WalrasianAllOrNothing.runFlips init (s₁ ++ s₂) =
+    WalrasianAllOrNothing.runFlips (WalrasianAllOrNothing.runFlips init s₁) s₂
+'WalrasianAllOrNothing.runFlips_append' depends on axioms: [propext, Quot.sound]
+@WalrasianAllOrNothing.runFlips_cons : ∀ {n : ℕ} (init : Fin n → Bool) (p : Fin n × Bool) (rest : List (Fin n × Bool)),
+  WalrasianAllOrNothing.runFlips init (p :: rest) = WalrasianAllOrNothing.runFlips (Function.update init p.1 p.2) rest
+'WalrasianAllOrNothing.runFlips_cons' does not depend on any axioms
+@WalrasianAllOrNothing.runFlips_deactivateList : ∀ {n : ℕ} (xs : List (Fin n)) (on : Fin n → Bool) (i : Fin n),
+  WalrasianAllOrNothing.runFlips on (WalrasianAllOrNothing.deactivateList xs) i = if i ∈ xs then false else on i
+'WalrasianAllOrNothing.runFlips_deactivateList' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.runFlips_nil : ∀ {n : ℕ} (init : Fin n → Bool), WalrasianAllOrNothing.runFlips init [] = init
+'WalrasianAllOrNothing.runFlips_nil' does not depend on any axioms
+@WalrasianAllOrNothing.scanTies_invariants : ∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n) (s : Fin n → ℝ) (p : ℝ),
+  (∑ i, if p < s i then WalrasianAllOrNothing.demand M i p else 0) ≤ M.supply →
+    ∀ (j : ℕ),
+      have st := WalrasianAllOrNothing.scanTies M s p j;
+      st.1 + ∑ i, st.2 i = M.supply ∧
+        (∀ (i : Fin n), p < s i → st.2 i = WalrasianAllOrNothing.demand M i p) ∧
+          (∀ (i : Fin n), s i < p → st.2 i = 0) ∧
+            (∀ (i : Fin n), s i = p → j ≤ ↑i → st.2 i = 0) ∧
+              ∀ (i : Fin n), st.2 i = 0 ∨ st.2 i = WalrasianAllOrNothing.demand M i p
+'WalrasianAllOrNothing.scanTies_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.setSideBelow_zero : ∀ (side : ℕ → Bool), WalrasianAllOrNothing.setSideBelow 0 side = side
+'WalrasianAllOrNothing.setSideBelow_zero' depends on axioms: [propext, Quot.sound]
+WalrasianAllOrNothing.sharpMarket_value_facts : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ),
+  (∀ (j : Fin d'), 1 ≤ counts j) →
+    1 ≤ b →
+      ∀ (capTie : Bool),
+        have M :=
+          WalrasianAllOrNothing.weightMarket (WalrasianAllOrNothing.buyerWeight d' counts b)
+            (WalrasianAllOrNothing.buyerValNat d' counts b) capTie;
+        have t := fun k => ↑(WalrasianAllOrNothing.tierValNat d' counts b ↑k);
+        StrictMono t ∧
+          WalrasianAllOrNothing.valueSet M = Finset.image t Finset.univ ∧
+            WalrasianAllOrNothing.valueMult M (t 0) = WalrasianAllOrNothing.lowCount d' counts b ∧
+              (∀ (j : Fin d'), WalrasianAllOrNothing.valueMult M (t j.succ) = counts j) ∧
+                ∀ (k : Fin (d' + 1)),
+                  WalrasianAllOrNothing.tierProd M (t k) = WalrasianAllOrNothing.sufProd d' counts (↑k) d'
+'WalrasianAllOrNothing.sharpMarket_value_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.sufProd_of_ge : ∀ (d' : ℕ) (counts : Fin d' → ℕ) {k j : ℕ},
+  j ≤ k → WalrasianAllOrNothing.sufProd d' counts k j = 1
+'WalrasianAllOrNothing.sufProd_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.sufProd_pos : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (k j : ℕ),
+  1 ≤ WalrasianAllOrNothing.sufProd d' counts k j
+'WalrasianAllOrNothing.sufProd_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.sufProd_self : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (k : ℕ),
+  WalrasianAllOrNothing.sufProd d' counts k k = 1
+'WalrasianAllOrNothing.sufProd_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.sufProd_succ_right : ∀ (d' : ℕ) (counts : Fin d' → ℕ) {k j : ℕ},
+  k ≤ j →
+    WalrasianAllOrNothing.sufProd d' counts k (j + 1) =
+      (1 + WalrasianAllOrNothing.cNat d' counts j) * WalrasianAllOrNothing.sufProd d' counts k j
+'WalrasianAllOrNothing.sufProd_succ_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.sum_valueMult_eq_n : ∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n),
+  ∑ v ∈ WalrasianAllOrNothing.valueSet M, WalrasianAllOrNothing.valueMult M v = n
+'WalrasianAllOrNothing.sum_valueMult_eq_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.sum_weights_activate_nodup : ∀ {n : ℕ} (w : Fin n → ℕ) (xs : List (Fin n)),
+  xs.Nodup →
+    ∀ (on : Fin n → Bool),
+      (∀ i ∈ xs, on i = false) →
+        WalrasianAllOrNothing.activeWeight w
+            (WalrasianAllOrNothing.runFlips on (WalrasianAllOrNothing.activateList xs)) =
+          WalrasianAllOrNothing.activeWeight w on + (List.map w xs).sum
+'WalrasianAllOrNothing.sum_weights_activate_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.sum_weights_botList : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ),
+  (List.map (WalrasianAllOrNothing.buyerWeight d' counts b) (WalrasianAllOrNothing.botList d' counts b)).sum = b
+'WalrasianAllOrNothing.sum_weights_botList' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.sum_weights_lowerLeftList : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b j : ℕ) (hj : j ≤ d'),
+  (List.map (WalrasianAllOrNothing.buyerWeight d' counts b)
+        (WalrasianAllOrNothing.lowerLeftList d' counts b j hj)).sum =
+    WalrasianAllOrNothing.tierS d' counts b j - b
+'WalrasianAllOrNothing.sum_weights_lowerLeftList' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.sum_weights_lowerRightList : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b j : ℕ) (hj : j ≤ d'),
+  (List.map (WalrasianAllOrNothing.buyerWeight d' counts b)
+        (WalrasianAllOrNothing.lowerRightList d' counts b j hj)).sum =
+    WalrasianAllOrNothing.tierS d' counts b j - b
+'WalrasianAllOrNothing.sum_weights_lowerRightList' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.sum_weights_nodup : ∀ {n : ℕ} (w : Fin n → ℕ) (xs : List (Fin n)),
+  xs.Nodup →
+    ∀ (on : Fin n → Bool),
+      (∀ i ∈ xs, on i = true) →
+        WalrasianAllOrNothing.activeWeight w
+              (WalrasianAllOrNothing.runFlips on (WalrasianAllOrNothing.deactivateList xs)) +
+            (List.map w xs).sum =
+          WalrasianAllOrNothing.activeWeight w on
+'WalrasianAllOrNothing.sum_weights_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.sum_weights_step2List : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b j : ℕ) (hj : j ≤ d'),
+  (List.map (WalrasianAllOrNothing.buyerWeight d' counts b) (WalrasianAllOrNothing.step2List d' counts b j hj)).sum =
+    WalrasianAllOrNothing.tierS d' counts b j
+'WalrasianAllOrNothing.sum_weights_step2List' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.sum_weights_step4List : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b j : ℕ) (hj : j ≤ d'),
+  (List.map (WalrasianAllOrNothing.buyerWeight d' counts b) (WalrasianAllOrNothing.step4List d' counts b j hj)).sum =
+    WalrasianAllOrNothing.tierS d' counts b j
+'WalrasianAllOrNothing.sum_weights_step4List' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.tieRequest_eq_demand_of_le_supply : ∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n) (i : Fin n)
+  (p : ℝ),
+  WalrasianAllOrNothing.tieRequest M i p ≤ M.supply →
+    WalrasianAllOrNothing.tieRequest M i p = WalrasianAllOrNothing.demand M i p
+'WalrasianAllOrNothing.tieRequest_eq_demand_of_le_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalrasianAllOrNothing.tierS_ge_b : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b j : ℕ),
+  b ≤ WalrasianAllOrNothing.tierS d' counts b j
+'WalrasianAllOrNothing.tierS_ge_b' depends on axioms: [propext, Quot.sound]
+WalrasianAllOrNothing.tierS_succ : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b j : ℕ),
+  WalrasianAllOrNothing.tierS d' counts b (j + 1) =
+    WalrasianAllOrNothing.tierS d' counts b j +
+      WalrasianAllOrNothing.cNat d' counts j * WalrasianAllOrNothing.tierW d' counts b (j + 1)
+'WalrasianAllOrNothing.tierS_succ' does not depend on any axioms
+WalrasianAllOrNothing.tierS_zero : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ),
+  WalrasianAllOrNothing.tierS d' counts b 0 = b
+'WalrasianAllOrNothing.tierS_zero' does not depend on any axioms
+WalrasianAllOrNothing.tierValNat_strictMono : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ),
+  StrictMono (WalrasianAllOrNothing.tierValNat d' counts b)
+'WalrasianAllOrNothing.tierValNat_strictMono' depends on axioms: [propext, Quot.sound]
+WalrasianAllOrNothing.tierW_pos : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ) {j : ℕ},
+  1 ≤ j → 1 ≤ WalrasianAllOrNothing.tierW d' counts b j
+'WalrasianAllOrNothing.tierW_pos' depends on axioms: [propext, Quot.sound]
+WalrasianAllOrNothing.tierW_strictMono : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ),
+  StrictMono (WalrasianAllOrNothing.tierW d' counts b)
+'WalrasianAllOrNothing.tierW_strictMono' depends on axioms: [propext, Quot.sound]
+WalrasianAllOrNothing.tierW_succ : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b j : ℕ),
+  WalrasianAllOrNothing.tierW d' counts b (j + 1) =
+    WalrasianAllOrNothing.tierS d' counts b j + WalrasianAllOrNothing.tierW d' counts b j + 2
+'WalrasianAllOrNothing.tierW_succ' does not depend on any axioms
+WalrasianAllOrNothing.tierW_zero : ∀ (d' : ℕ) (counts : Fin d' → ℕ) (b : ℕ),
+  WalrasianAllOrNothing.tierW d' counts b 0 = 0
+'WalrasianAllOrNothing.tierW_zero' does not depend on any axioms
+WalrasianAllOrNothing.totalPairs_eq_sum : ∀ (d' : ℕ) (counts : Fin d' → ℕ),
+  WalrasianAllOrNothing.totalPairs d' counts = ∑ j, counts j
+'WalrasianAllOrNothing.totalPairs_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.totalProd_eq_one_add_sum : ∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n),
+  WalrasianAllOrNothing.totalProd M =
+    1 + ∑ v ∈ WalrasianAllOrNothing.valueSet M, WalrasianAllOrNothing.valueMult M v * WalrasianAllOrNothing.tierProd M v
+'WalrasianAllOrNothing.totalProd_eq_one_add_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.two_le_activeWeight : ∀ {n : ℕ} {w : Fin n → ℕ},
+  (∀ (i : Fin n), 1 ≤ w i) →
+    ∀ {on : Fin n → Bool} {i₁ i₂ : Fin n},
+      i₁ ≠ i₂ → on i₁ = true → on i₂ = true → 2 ≤ WalrasianAllOrNothing.activeWeight w on
+'WalrasianAllOrNothing.two_le_activeWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.two_le_totalProd : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M → 2 ≤ WalrasianAllOrNothing.totalProd M
+'WalrasianAllOrNothing.two_le_totalProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.upCrossing_step_is_entry : ∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},
+      WalrasianAllOrNothing.IsImprovePath M states movers →
+        ∀ {a : ℝ} {t : Fin L},
+          WalrasianAllOrNothing.aonPrice M (states t.castSucc) ≤ a ∧
+              a < WalrasianAllOrNothing.aonPrice M (states t.succ) →
+            WalrasianAllOrNothing.aonAlloc M (states t.castSucc) (movers t) = 0 ∧
+              0 < WalrasianAllOrNothing.aonAlloc M (states t.succ) (movers t) ∧
+                states t.castSucc (movers t) ≤ WalrasianAllOrNothing.aonPrice M (states t.castSucc) ∧
+                  WalrasianAllOrNothing.aonPrice M (states t.castSucc) ≤
+                      WalrasianAllOrNothing.aonPrice M (states t.succ) ∧
+                    WalrasianAllOrNothing.aonPrice M (states t.succ) ≤ states t.succ (movers t) ∧
+                      states t.castSucc (movers t) < states t.succ (movers t) ∧
+                        WalrasianAllOrNothing.aonPrice M (states t.succ) < M.value (movers t)
+'WalrasianAllOrNothing.upCrossing_step_is_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.upCrossings_le_sum_buyers : ∀ {n L : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ {states : Fin (L + 1) → Fin n → ℝ} {movers : Fin L → Fin n},
+      WalrasianAllOrNothing.IsImprovePath M states movers →
+        ∀ (a : ℝ),
+          WalrasianAllOrNothing.upCrossings M states a ≤
+            ∑ v ∈ WalrasianAllOrNothing.valueSet M with a < v,
+              WalrasianAllOrNothing.valueMult M v * (1 + WalrasianAllOrNothing.upCrossings M states v)
+'WalrasianAllOrNothing.upCrossings_le_sum_buyers' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.validFlips_activateList : ∀ {n : ℕ} {w val : Fin n → ℕ} {i₁ i₂ : Fin n} (xs : List (Fin n)),
+  xs.Nodup →
+    ∀ (on : Fin n → Bool),
+      on i₁ = true →
+        on i₂ = true →
+          (∀ i ∈ xs, i ≠ i₁) →
+            (∀ i ∈ xs, i ≠ i₂) →
+              (∀ i ∈ xs, on i = false) →
+                (∀ i ∈ xs, WalrasianAllOrNothing.activeWeight w on + (List.map w xs).sum < val i) →
+                  WalrasianAllOrNothing.ValidFlips w val i₁ i₂ on (WalrasianAllOrNothing.activateList xs) ∧
+                    (∀ (a : ℕ),
+                        a < WalrasianAllOrNothing.activeWeight w on ∨
+                            WalrasianAllOrNothing.activeWeight w on + (List.map w xs).sum ≤ a →
+                          WalrasianAllOrNothing.flipUp w a on (WalrasianAllOrNothing.activateList xs) = 0 ∧
+                            WalrasianAllOrNothing.flipDown w a on (WalrasianAllOrNothing.activateList xs) = 0) ∧
+                      ∀ (P : ℕ → Prop),
+                        (∀ (W : ℕ),
+                            WalrasianAllOrNothing.activeWeight w on ≤ W →
+                              W ≤ WalrasianAllOrNothing.activeWeight w on + (List.map w xs).sum → P W) →
+                          WalrasianAllOrNothing.FlipsAllMasks (fun m => P (WalrasianAllOrNothing.activeWeight w m)) on
+                            (WalrasianAllOrNothing.activateList xs)
+'WalrasianAllOrNothing.validFlips_activateList' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.validFlips_append : ∀ {n : ℕ} {w val : Fin n → ℕ} {i₁ i₂ : Fin n} {on : Fin n → Bool}
+  {s₁ s₂ : List (Fin n × Bool)},
+  WalrasianAllOrNothing.ValidFlips w val i₁ i₂ on s₁ →
+    WalrasianAllOrNothing.ValidFlips w val i₁ i₂ (WalrasianAllOrNothing.runFlips on s₁) s₂ →
+      WalrasianAllOrNothing.ValidFlips w val i₁ i₂ on (s₁ ++ s₂)
+'WalrasianAllOrNothing.validFlips_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.validFlips_deactivateList : ∀ {n : ℕ} {w val : Fin n → ℕ} {i₁ i₂ : Fin n} (xs : List (Fin n)),
+  xs.Nodup →
+    ∀ (on : Fin n → Bool),
+      on i₁ = true →
+        on i₂ = true →
+          (∀ i ∈ xs, i ≠ i₁) →
+            (∀ i ∈ xs, i ≠ i₂) →
+              (∀ i ∈ xs, on i = true) →
+                (∀ i ∈ xs, val i + (List.map w xs).sum < WalrasianAllOrNothing.activeWeight w on) →
+                  WalrasianAllOrNothing.ValidFlips w val i₁ i₂ on (WalrasianAllOrNothing.deactivateList xs) ∧
+                    (∀ (a : ℕ),
+                        a < WalrasianAllOrNothing.activeWeight w on - (List.map w xs).sum ∨
+                            WalrasianAllOrNothing.activeWeight w on ≤ a →
+                          WalrasianAllOrNothing.flipUp w a on (WalrasianAllOrNothing.deactivateList xs) = 0 ∧
+                            WalrasianAllOrNothing.flipDown w a on (WalrasianAllOrNothing.deactivateList xs) = 0) ∧
+                      ∀ (P : ℕ → Prop),
+                        (∀ (W : ℕ),
+                            WalrasianAllOrNothing.activeWeight w on - (List.map w xs).sum ≤ W →
+                              W ≤ WalrasianAllOrNothing.activeWeight w on → P W) →
+                          WalrasianAllOrNothing.FlipsAllMasks (fun m => P (WalrasianAllOrNothing.activeWeight w m)) on
+                            (WalrasianAllOrNothing.deactivateList xs)
+'WalrasianAllOrNothing.validFlips_deactivateList' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.validFlips_end_perm : ∀ {n : ℕ} {w val : Fin n → ℕ} {i₁ i₂ : Fin n} {on : Fin n → Bool}
+  {steps : List (Fin n × Bool)},
+  WalrasianAllOrNothing.ValidFlips w val i₁ i₂ on steps →
+    WalrasianAllOrNothing.runFlips on steps i₁ = true ∧ WalrasianAllOrNothing.runFlips on steps i₂ = true
+'WalrasianAllOrNothing.validFlips_end_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.validFlips_scale_invariance : ∀ {n : ℕ} {w₀ val₀ off : Fin n → ℕ} {s : ℕ},
+  1 ≤ s →
+    (∀ (i : Fin n), off i < s) →
+      ∀ {i₁ i₂ : Fin n} (init : Fin n → Bool) (steps : List (Fin n × Bool)),
+        WalrasianAllOrNothing.ValidFlips w₀ val₀ i₁ i₂ init steps →
+          WalrasianAllOrNothing.FlipsAllMasks (fun m => ∀ (q : Fin n), WalrasianAllOrNothing.activeWeight w₀ m ≠ val₀ q)
+              init steps →
+            have w₁ := fun i => s * w₀ i;
+            have val₁ := fun i => s * val₀ i + off i;
+            WalrasianAllOrNothing.ValidFlips w₁ val₁ i₁ i₂ init steps ∧
+              ∀ (q : Fin n),
+                WalrasianAllOrNothing.flipDown w₁ (val₁ q) init steps =
+                  WalrasianAllOrNothing.flipDown w₀ (val₀ q) init steps
+'WalrasianAllOrNothing.validFlips_scale_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.validFlips_to_improvePath : ∀ {n : ℕ},
+  0 < n →
+    ∀ {w : Fin n → ℕ},
+      (∀ (i : Fin n), 1 ≤ w i) →
+        ∀ (val : Fin n → ℕ) (capTie : Bool) {i₁ i₂ : Fin n},
+          i₁ ≠ i₂ →
+            ∀ (init : Fin n → Bool) (steps : List (Fin n × Bool)),
+              WalrasianAllOrNothing.ValidFlips w val i₁ i₂ init steps →
+                have M := WalrasianAllOrNothing.weightMarket w val capTie;
+                ∃ states movers,
+                  WalrasianAllOrNothing.IsImprovePath M states movers ∧
+                    WalrasianAllOrNothing.UsesTwoIntBids states ∧
+                      WalrasianAllOrNothing.NoTiesOnPath M states ∧
+                        (∀ (a : ℕ),
+                            WalrasianAllOrNothing.upCrossings M states ↑a =
+                              WalrasianAllOrNothing.flipUp w a init steps) ∧
+                          (∀ (a : ℕ),
+                              WalrasianAllOrNothing.downCrossings M states ↑a =
+                                WalrasianAllOrNothing.flipDown w a init steps) ∧
+                            ∀ (i : Fin n),
+                              WalrasianAllOrNothing.decRunCount states movers i = WalrasianAllOrNothing.flipDecs i steps
+'WalrasianAllOrNothing.validFlips_to_improvePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.weightMarket_activate_step : ∀ {n : ℕ},
+  0 < n →
+    ∀ {w : Fin n → ℕ},
+      (∀ (i : Fin n), 1 ≤ w i) →
+        ∀ (val : Fin n → ℕ) (capTie : Bool) {on : Fin n → Bool} {i₁ i₂ : Fin n},
+          i₁ ≠ i₂ →
+            on i₁ = true →
+              on i₂ = true →
+                ∀ (i : Fin n),
+                  on i = false →
+                    WalrasianAllOrNothing.activeWeight w on + w i < val i →
+                      WalrasianAllOrNothing.IsStrictImproveStep (WalrasianAllOrNothing.weightMarket w val capTie)
+                        (WalrasianAllOrNothing.activeBid w on)
+                        (WalrasianAllOrNothing.activeBid w (Function.update on i true)) i
+'WalrasianAllOrNothing.weightMarket_activate_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.weightMarket_deactivate_step : ∀ {n : ℕ},
+  0 < n →
+    ∀ {w : Fin n → ℕ},
+      (∀ (i : Fin n), 1 ≤ w i) →
+        ∀ (val : Fin n → ℕ) (capTie : Bool) {on : Fin n → Bool} {i₁ i₂ : Fin n},
+          i₁ ≠ i₂ →
+            on i₁ = true →
+              on i₂ = true →
+                ∀ (i : Fin n),
+                  i ≠ i₁ →
+                    i ≠ i₂ →
+                      on i = true →
+                        val i < WalrasianAllOrNothing.activeWeight w on →
+                          WalrasianAllOrNothing.IsStrictImproveStep (WalrasianAllOrNothing.weightMarket w val capTie)
+                            (WalrasianAllOrNothing.activeBid w on)
+                            (WalrasianAllOrNothing.activeBid w (Function.update on i false)) i
+'WalrasianAllOrNothing.weightMarket_deactivate_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.weightMarket_isUnitTickInt : ∀ {n : ℕ} (w val : Fin n → ℕ) (capTie : Bool),
+  WalrasianAllOrNothing.IsUnitTickIntMarket (WalrasianAllOrNothing.weightMarket w val capTie)
+'WalrasianAllOrNothing.weightMarket_isUnitTickInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.weightMarket_outcome : ∀ {n : ℕ},
+  0 < n →
+    ∀ {w : Fin n → ℕ},
+      (∀ (i : Fin n), 1 ≤ w i) →
+        ∀ (val : Fin n → ℕ) (capTie : Bool) {on : Fin n → Bool} {i₁ i₂ : Fin n},
+          i₁ ≠ i₂ →
+            on i₁ = true →
+              on i₂ = true →
+                have M := WalrasianAllOrNothing.weightMarket w val capTie;
+                have s := WalrasianAllOrNothing.activeBid w on;
+                have W := WalrasianAllOrNothing.activeWeight w on;
+                WalrasianAllOrNothing.minEFIndex M s = W ∧
+                  WalrasianAllOrNothing.aonPrice M s = ↑W ∧
+                    (∀ (i : Fin n), s i ≠ WalrasianAllOrNothing.aonPrice M s) ∧
+                      (∀ (i : Fin n), on i = true → 0 < WalrasianAllOrNothing.aonAlloc M s i) ∧
+                        ∀ (i : Fin n), on i = false → WalrasianAllOrNothing.aonAlloc M s i = 0
+'WalrasianAllOrNothing.weightMarket_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.weightMarket_valid : ∀ {n : ℕ},
+  0 < n →
+    ∀ (w : Fin n → ℕ),
+      (∀ (i : Fin n), 1 ≤ w i) →
+        ∀ (val : Fin n → ℕ) (capTie : Bool),
+          WalrasianAllOrNothing.ValidMarket (WalrasianAllOrNothing.weightMarket w val capTie)
+'WalrasianAllOrNothing.weightMarket_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.weight_lt_activeWeight_of_two_active : ∀ {n : ℕ} {w : Fin n → ℕ},
+  (∀ (i : Fin n), 1 ≤ w i) →
+    ∀ {on : Fin n → Bool} {i₁ i₂ : Fin n},
+      i₁ ≠ i₂ →
+        on i₁ = true → on i₂ = true → ∀ (i : Fin n), on i = true → w i + 1 ≤ WalrasianAllOrNothing.activeWeight w on
+'WalrasianAllOrNothing.weight_lt_activeWeight_of_two_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WalrasianAllOrNothing.winning_bids_same_outcome : ∀ {n : ℕ} {M : WalrasianAllOrNothing.Market n},
+  WalrasianAllOrNothing.ValidMarket M →
+    ∀ {s₁ s₂ : Fin n → ℝ} {i : Fin n},
+      (∀ (j : Fin n), j ≠ i → s₂ j = s₁ j) →
+        0 < WalrasianAllOrNothing.aonAlloc M s₁ i →
+          0 < WalrasianAllOrNothing.aonAlloc M s₂ i →
+            WalrasianAllOrNothing.aonPrice M s₁ = WalrasianAllOrNothing.aonPrice M s₂ ∧
+              WalrasianAllOrNothing.aonAlloc M s₁ i = WalrasianAllOrNothing.aonAlloc M s₂ i ∧
+                WalrasianAllOrNothing.aonUtility M s₁ i = WalrasianAllOrNothing.aonUtility M s₂ i
+'WalrasianAllOrNothing.winning_bids_same_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WalrasianAllOrNothing.strictImprove_is_strictBestResponse",
+    "WalrasianAllOrNothing.threshold_crossings_le",
+    "WalrasianAllOrNothing.total_crossings_le",
+    "WalrasianAllOrNothing.buyer_runs_le",
+    "WalrasianAllOrNothing.path_length_le_and_nash_termination",
+    "WalrasianAllOrNothing.simultaneous_sharpness_construction",
+    "WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper",
+    "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

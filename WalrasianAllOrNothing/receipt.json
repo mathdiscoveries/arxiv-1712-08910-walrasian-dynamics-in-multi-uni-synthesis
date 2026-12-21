@@ -1,0 +1,2872 @@
+{
+  "status": "PASS",
+  "verify_file": "WalrasianAllOrNothing/Verify.lean",
+  "print_axioms_statements": 134,
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 118,
+      "kind": "nat_truncating_sub",
+      "declaration": "WalrasianAllOrNothing.aonUtility",
+      "snippet": "(M.value i - aonPrice M s) * (aonAlloc M s i : ℝ)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 225,
+      "kind": "junk_value_api",
+      "declaration": "WalrasianAllOrNothing.maxDownwardCrossings",
+      "api": "sSup",
+      "snippet": "sSup {c : ℕ | IsAttainableDownCount n d c}",
+      "details": [
+        "sSup",
+        "SupSet.sSup"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 305,
+      "kind": "division_operator",
+      "declaration": "WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper",
+      "snippet": "((1 + maxDownwardCrossings n d : ℕ) : ℝ) ≤ (1 + (n : ℝ) / (d : ℝ)) ^ d",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 312,
+      "kind": "division_operator",
+      "declaration": "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower",
+      "snippet": "let r : ℕ := min d (n / 4)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 319,
+      "kind": "junk_value_api",
+      "declaration": "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower",
+      "api": "Real.log",
+      "snippet": "(d : ℝ) / 64 * Real.log (1 + (n : ℝ) / (d : ℝ)) ≤",
+      "details": [
+        "Real.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 89,
+      "kind": "junk_value_api",
+      "declaration": "WalrasianAllOrNothing.maxGridIndex",
+      "api": "sInf",
+      "snippet": "sInf {k : ℕ | 1 ≤ k ∧ (∑ i : Fin n, demand M i (gridPrice M k)) ≤ M.supply}",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 81,
+      "kind": "junk_value_api",
+      "declaration": "WalrasianAllOrNothing.minEFIndex",
+      "api": "sInf",
+      "snippet": "sInf {k : ℕ | 1 ≤ k ∧ IsEnvyFreePrice M s (gridPrice M k)}",
+      "details": [
+        "sInf",
+        "InfSet.sInf"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 270,
+      "kind": "nat_truncating_sub",
+      "declaration": "WalrasianAllOrNothing.path_length_le_and_nash_termination",
+      "snippet": "IsImprovePath M states movers → L ≤ 2 * maxGridIndex M * (totalProd M - 1)) ∧",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 58,
+      "kind": "division_operator",
+      "declaration": "WalrasianAllOrNothing.rawDemand",
+      "snippet": "Nat.floor (B / p)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 106,
+      "kind": "nat_truncating_sub",
+      "declaration": "WalrasianAllOrNothing.scanTies",
+      "snippet": "(prev.1 - req, Function.update prev.2 idx req)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 8,
+    "exact_lean_claims": 8,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 8,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "target": "WalrasianAllOrNothing",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "WalrasianAllOrNothing/Sanity.lean",
+  "source_files": 9,
+  "sources_sha256": "c38f024691d01da539109b650f73de4fade73f0ce64f0b47105c0163eb822802",
+  "per_file_sha256": {
+    "WalrasianAllOrNothing.lean": "605c893220ad78cef6a8d655a562815da79f62c5af86ecc0ab061847a93b5b74",
+    "WalrasianAllOrNothing/Asymptotics.lean": "6fb91ccd6077dcf4620e9513735d785ecb3e51714249f8218e0d060b1a7ed710",
+    "WalrasianAllOrNothing/Crossings.lean": "1cef7091f5b98102c64fe6b4476d1c11dd7a5c42d00405696e3beb8f2e6dbee6",
+    "WalrasianAllOrNothing/Defs.lean": "f1da112204eeb750f969523c7be5de682f7d8d287abc5eb5b845d1d139c60426",
+    "WalrasianAllOrNothing/Mechanism.lean": "2c2c608466baac674507cfafffda96305a8bcb749e87c15b25087fd173030938",
+    "WalrasianAllOrNothing/PathBound.lean": "c1ccf8274c45926513423ac9a3518808b37c71f46b73d4c68beb5505b6e7173b",
+    "WalrasianAllOrNothing/Sanity.lean": "74acf41454cc6988b14de0ff6996e3dcf328b15573e1a55cbca029a2df11015e",
+    "WalrasianAllOrNothing/Tightness.lean": "16506dd57cda0a11fb3ed9970d383a88f6eb1f151e2295a43bbfc0de8c42b1d9",
+    "WalrasianAllOrNothing/Verify.lean": "10b6e286a602e7a307d0e639122585f46cd134edea79ed56cf584ba58ce057f1"
+  },
+  "inputs_sha256": {
+    "WalrasianAllOrNothing/Verify.lean": "10b6e286a602e7a307d0e639122585f46cd134edea79ed56cf584ba58ce057f1",
+    "WalrasianAllOrNothing.lean": "605c893220ad78cef6a8d655a562815da79f62c5af86ecc0ab061847a93b5b74",
+    "WalrasianAllOrNothing/Asymptotics.lean": "6fb91ccd6077dcf4620e9513735d785ecb3e51714249f8218e0d060b1a7ed710",
+    "WalrasianAllOrNothing/Crossings.lean": "1cef7091f5b98102c64fe6b4476d1c11dd7a5c42d00405696e3beb8f2e6dbee6",
+    "WalrasianAllOrNothing/Defs.lean": "f1da112204eeb750f969523c7be5de682f7d8d287abc5eb5b845d1d139c60426",
+    "WalrasianAllOrNothing/Mechanism.lean": "2c2c608466baac674507cfafffda96305a8bcb749e87c15b25087fd173030938",
+    "WalrasianAllOrNothing/PathBound.lean": "c1ccf8274c45926513423ac9a3518808b37c71f46b73d4c68beb5505b6e7173b",
+    "WalrasianAllOrNothing/Tightness.lean": "16506dd57cda0a11fb3ed9970d383a88f6eb1f151e2295a43bbfc0de8c42b1d9",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "a93855e2530f94dbf9209a87cc0319c770263c3d95dd18650292a60328f6524a"
+  },
+  "per_file_code_signatures": {
+    "WalrasianAllOrNothing.lean": {
+      "code_sha256": "a62870224e79c0e3fee497ad5ef6af828451a97d5d38bbb08a5df663c63aac0a",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WalrasianAllOrNothing/Asymptotics.lean": {
+      "code_sha256": "c9c17dff4ff65b33c1a9383544b138e09766c7eb7a18d4e685dc463a393e1f5b",
+      "code_lines": 564,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "mod_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          267,
+          false,
+          "decl_doc"
+        ],
+        [
+          281,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WalrasianAllOrNothing/Crossings.lean": {
+      "code_sha256": "b97254feab4dd49aa2cca743ee33e08f1a225963dbf8a96f9949a238e589f7ee",
+      "code_lines": 435,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          386,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WalrasianAllOrNothing/Defs.lean": {
+      "code_sha256": "865991f27d49f027629cc8fbba2b5a68cf629224cabd1e82eac9540cbc87213f",
+      "code_lines": 129,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WalrasianAllOrNothing/Mechanism.lean": {
+      "code_sha256": "0dd5f5f934f18b77b83099c70b399a3c6be45d172a89f0bf40218d7114502a99",
+      "code_lines": 379,
+      "doc_slots": [
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          252,
+          false,
+          "decl_doc"
+        ],
+        [
+          273,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WalrasianAllOrNothing/PathBound.lean": {
+      "code_sha256": "a12657008d38c9cd1afc5467886e88283042e463b5567dd9bb9ffa69c79d3b23",
+      "code_lines": 673,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          593,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WalrasianAllOrNothing/Sanity.lean": {
+      "code_sha256": "de90515e1d3b665ef6d7573bd5f446b50f9ad79986c693250ed4d1d80b8fe48e",
+      "code_lines": 402,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "mod_doc"
+        ],
+        [
+          369,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WalrasianAllOrNothing/Tightness.lean": {
+      "code_sha256": "eb661ba2757e144e29e985aed01bcd6155cf4b1504a907e95b2f501f45d5f8a7",
+      "code_lines": 2672,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          295,
+          false,
+          "decl_doc"
+        ],
+        [
+          320,
+          false,
+          "mod_doc"
+        ],
+        [
+          320,
+          false,
+          "decl_doc"
+        ],
+        [
+          328,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          362,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          391,
+          false,
+          "decl_doc"
+        ],
+        [
+          404,
+          false,
+          "decl_doc"
+        ],
+        [
+          752,
+          false,
+          "mod_doc"
+        ],
+        [
+          754,
+          false,
+          "decl_doc"
+        ],
+        [
+          756,
+          false,
+          "decl_doc"
+        ],
+        [
+          759,
+          false,
+          "decl_doc"
+        ],
+        [
+          780,
+          false,
+          "decl_doc"
+        ],
+        [
+          805,
+          false,
+          "decl_doc"
+        ],
+        [
+          806,
+          false,
+          "decl_doc"
+        ],
+        [
+          812,
+          false,
+          "decl_doc"
+        ],
+        [
+          864,
+          false,
+          "decl_doc"
+        ],
+        [
+          865,
+          false,
+          "decl_doc"
+        ],
+        [
+          866,
+          false,
+          "decl_doc"
+        ],
+        [
+          873,
+          false,
+          "decl_doc"
+        ],
+        [
+          883,
+          false,
+          "decl_doc"
+        ],
+        [
+          892,
+          false,
+          "decl_doc"
+        ],
+        [
+          897,
+          false,
+          "decl_doc"
+        ],
+        [
+          924,
+          false,
+          "decl_doc"
+        ],
+        [
+          982,
+          false,
+          "decl_doc"
+        ],
+        [
+          984,
+          false,
+          "decl_doc"
+        ],
+        [
+          1222,
+          false,
+          "decl_doc"
+        ],
+        [
+          1349,
+          false,
+          "decl_doc"
+        ],
+        [
+          1364,
+          false,
+          "decl_doc"
+        ],
+        [
+          1380,
+          false,
+          "decl_doc"
+        ],
+        [
+          1384,
+          false,
+          "decl_doc"
+        ],
+        [
+          2075,
+          false,
+          "decl_doc"
+        ],
+        [
+          2079,
+          false,
+          "decl_doc"
+        ],
+        [
+          2115,
+          false,
+          "decl_doc"
+        ],
+        [
+          2365,
+          false,
+          "decl_doc"
+        ],
+        [
+          2544,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "WalrasianAllOrNothing/Verify.lean": {
+      "code_sha256": "f2f933979a5ae14559772c7d80ac87e8d6dabd849aa13259687aa364f911db83",
+      "code_lines": 270,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "a93855e2530f94dbf9209a87cc0319c770263c3d95dd18650292a60328f6524a",
+    "lakefile.toml": "883319a95c29f64163516445f687989fe2ea6cd9cc6fd795bcdf23ffe47ecee8"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "WalrasianAllOrNothing.Sanity.isImprovePath_neg",
+      "WalrasianAllOrNothing.Sanity.isStrictImproveStep_neg",
+      "WalrasianAllOrNothing.Sanity.totalProd_pos",
+      "WalrasianAllOrNothing.Sanity.upCrossings_neg",
+      "WalrasianAllOrNothing.Sanity.isUnitTickIntMarket_pos",
+      "WalrasianAllOrNothing.Sanity.toyMarket1_minEF_two",
+      "WalrasianAllOrNothing.Sanity.toyMarket1_alloc_zero",
+      "WalrasianAllOrNothing.Sanity.nonvac_maxDownwardCrossings_asymptotic_lower",
+      "WalrasianAllOrNothing.Sanity.isStrictBestResponseStep_pos",
+      "WalrasianAllOrNothing.Sanity.rawDemand_pos",
+      "WalrasianAllOrNothing.Sanity.totalUpCrossings_pos",
+      "WalrasianAllOrNothing.Sanity.usesTwoIntBids_pos",
+      "WalrasianAllOrNothing.Sanity.scanTies_pos",
+      "WalrasianAllOrNothing.Sanity.valueMult_neg",
+      "WalrasianAllOrNothing.Sanity.toyMarket1_util_two",
+      "WalrasianAllOrNothing.Sanity.minEFIndex_neg",
+      "WalrasianAllOrNothing.Sanity.toyMarket1_price_two",
+      "WalrasianAllOrNothing.Sanity.incRunCount_neg",
+      "WalrasianAllOrNothing.Sanity.toyMarket1_step",
+      "WalrasianAllOrNothing.Sanity.demand_neg",
+      "WalrasianAllOrNothing.Sanity.isEnvyFreePrice_neg",
+      "WalrasianAllOrNothing.Sanity.noTiesOnPath_neg",
+      "WalrasianAllOrNothing.Sanity.isStrictBestResponseStep_neg",
+      "WalrasianAllOrNothing.Sanity.tieRequest_neg",
+      "WalrasianAllOrNothing.Sanity.incRunCount_pos",
+      "WalrasianAllOrNothing.Sanity.nonvac_maxDownwardCrossings_amgm_upper",
+      "WalrasianAllOrNothing.Sanity.valueSet_neg",
+      "WalrasianAllOrNothing.Sanity.minEFIndex_pos",
+      "WalrasianAllOrNothing.Sanity.aonAlloc_neg",
+      "WalrasianAllOrNothing.Sanity.noTiesOnPath_pos",
+      "WalrasianAllOrNothing.Sanity.aonUtility_neg",
+      "WalrasianAllOrNothing.Sanity.market_neg",
+      "WalrasianAllOrNothing.Sanity.totalUpCrossings_neg",
+      "WalrasianAllOrNothing.Sanity.toyMarket1_valid",
+      "WalrasianAllOrNothing.Sanity.aonAlloc_pos",
+      "WalrasianAllOrNothing.Sanity.isPureNashEquilibrium_pos",
+      "WalrasianAllOrNothing.Sanity.scanTies_neg",
+      "WalrasianAllOrNothing.Sanity.nonvac_threshold_crossings_le",
+      "WalrasianAllOrNothing.Sanity.nonvac_buyer_runs_le",
+      "WalrasianAllOrNothing.Sanity.demand_pos",
+      "WalrasianAllOrNothing.Sanity.nonnegBids_neg",
+      "WalrasianAllOrNothing.Sanity.decRunCount_pos",
+      "WalrasianAllOrNothing.Sanity.validMarket_neg",
+      "WalrasianAllOrNothing.Sanity.valueSet_pos",
+      "WalrasianAllOrNothing.Sanity.gridPrice_pos",
+      "WalrasianAllOrNothing.Sanity.aonPrice_pos",
+      "WalrasianAllOrNothing.Sanity.isAttainableDownCount_neg",
+      "WalrasianAllOrNothing.Sanity.nonvac_path_length_le_and_nash_termination",
+      "WalrasianAllOrNothing.Sanity.gridPrice_neg",
+      "WalrasianAllOrNothing.Sanity.tierProd_pos",
+      "WalrasianAllOrNothing.Sanity.isAttainableDownCount_pos",
+      "WalrasianAllOrNothing.Sanity.nonnegBids_pos",
+      "WalrasianAllOrNothing.Sanity.totalProd_neg",
+      "WalrasianAllOrNothing.Sanity.usesTwoIntBids_neg",
+      "WalrasianAllOrNothing.Sanity.isEnvyFreePrice_pos",
+      "WalrasianAllOrNothing.Sanity.validMarket_pos",
+      "WalrasianAllOrNothing.Sanity.nonvac_simultaneous_sharpness_construction",
+      "WalrasianAllOrNothing.Sanity.toyMarket1_util_zero",
+      "WalrasianAllOrNothing.Sanity.upCrossings_pos",
+      "WalrasianAllOrNothing.Sanity.maxGridIndex_pos",
+      "WalrasianAllOrNothing.Sanity.market_pos",
+      "WalrasianAllOrNothing.Sanity.downCrossings_pos",
+      "WalrasianAllOrNothing.Sanity.toyMarket1_minEF_zero",
+      "WalrasianAllOrNothing.Sanity.rawDemand_neg",
+      "WalrasianAllOrNothing.Sanity.valueMult_pos",
+      "WalrasianAllOrNothing.Sanity.isUnitTickIntMarket_neg",
+      "WalrasianAllOrNothing.Sanity.downCrossings_neg",
+      "WalrasianAllOrNothing.Sanity.nonvac_strictImprove_is_strictBestResponse",
+      "WalrasianAllOrNothing.Sanity.nonvac_total_crossings_le",
+      "WalrasianAllOrNothing.Sanity.aonPrice_neg",
+      "WalrasianAllOrNothing.Sanity.toyMarket1_alloc_two",
+      "WalrasianAllOrNothing.Sanity.maxGridIndex_neg",
+      "WalrasianAllOrNothing.Sanity.tierProd_neg",
+      "WalrasianAllOrNothing.Sanity.isPureNashEquilibrium_neg",
+      "WalrasianAllOrNothing.Sanity.isStrictImproveStep_pos",
+      "WalrasianAllOrNothing.Sanity.isImprovePath_pos",
+      "WalrasianAllOrNothing.Sanity.decRunCount_neg",
+      "WalrasianAllOrNothing.Sanity.toyMarket1_path",
+      "WalrasianAllOrNothing.Sanity.tieRequest_pos",
+      "WalrasianAllOrNothing.Sanity.totalDownCrossings_neg",
+      "WalrasianAllOrNothing.Sanity.toyMarket1_price_zero",
+      "WalrasianAllOrNothing.Sanity.maxDownwardCrossings_neg",
+      "WalrasianAllOrNothing.Sanity.totalDownCrossings_pos",
+      "WalrasianAllOrNothing.Sanity.aonUtility_pos",
+      "WalrasianAllOrNothing.Sanity.maxDownwardCrossings_pos"
+    ],
+    "nonvacuous_witnesses": 8,
+    "positive_tests": 44,
+    "negative_tests": 33,
+    "errors": []
+  },
+  "declarations_verified": 134,
+  "axioms_stdout_sha256": "6dec1af83f69df1eab6ccc775a83b19b89ef94eb807be488e1de1fc425b7d4ff",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "WalrasianAllOrNothing.activateList_cons": "∀ {n : Nat} (x : Fin n) (rest : List (Fin n)),   Eq (WalrasianAllOrNothing.activateList (List.cons x rest))     (List.cons { fst := x, snd := Bool.true } (WalrasianAllOrNothing.activateList rest))",
+      "WalrasianAllOrNothing.activateList_nil": "∀ {n : Nat}, Eq (WalrasianAllOrNothing.activateList List.nil) List.nil",
+      "WalrasianAllOrNothing.deactivateList_cons": "∀ {n : Nat} (x : Fin n) (rest : List (Fin n)),   Eq (WalrasianAllOrNothing.deactivateList (List.cons x rest))     (List.cons { fst := x, snd := Bool.false } (WalrasianAllOrNothing.deactivateList rest))",
+      "WalrasianAllOrNothing.deactivateList_nil": "∀ {n : Nat}, Eq (WalrasianAllOrNothing.deactivateList List.nil) List.nil",
+      "WalrasianAllOrNothing.flipsAllMasks_append": "∀ {n : Nat} {P : (Fin n → Bool) → Prop} {on : Fin n → Bool} {s₁ s₂ : List (Prod (Fin n) Bool)},   WalrasianAllOrNothing.FlipsAllMasks P on s₁ →     WalrasianAllOrNothing.FlipsAllMasks P (WalrasianAllOrNothing.runFlips on s₁) s₂ →       WalrasianAllOrNothing.FlipsAllMasks P on (instHAppendOfAppend.hAppend s₁ s₂)",
+      "WalrasianAllOrNothing.runFlips_cons": "∀ {n : Nat} (init : Fin n → Bool) (p : Prod (Fin n) Bool) (rest : List (Prod (Fin n) Bool)),   Eq (WalrasianAllOrNothing.runFlips init (List.cons p rest))     (WalrasianAllOrNothing.runFlips (Function.update init p.fst p.snd) rest)",
+      "WalrasianAllOrNothing.runFlips_nil": "∀ {n : Nat} (init : Fin n → Bool), Eq (WalrasianAllOrNothing.runFlips init List.nil) init",
+      "WalrasianAllOrNothing.tierS_succ": "∀ (d' : Nat) (counts : Fin d' → Nat) (b j : Nat),   Eq (WalrasianAllOrNothing.tierS d' counts b (instHAdd.hAdd j 1))     (instHAdd.hAdd (WalrasianAllOrNothing.tierS d' counts b j)       (instHMul.hMul (WalrasianAllOrNothing.cNat d' counts j)         (WalrasianAllOrNothing.tierW d' counts b (instHAdd.hAdd j 1))))",
+      "WalrasianAllOrNothing.tierS_zero": "∀ (d' : Nat) (counts : Fin d' → Nat) (b : Nat), Eq (WalrasianAllOrNothing.tierS d' counts b 0) b",
+      "WalrasianAllOrNothing.tierW_succ": "∀ (d' : Nat) (counts : Fin d' → Nat) (b j : Nat),   Eq (WalrasianAllOrNothing.tierW d' counts b (instHAdd.hAdd j 1))     (instHAdd.hAdd       (instHAdd.hAdd (WalrasianAllOrNothing.tierS d' counts b j) (WalrasianAllOrNothing.tierW d' counts b j)) 2)",
+      "WalrasianAllOrNothing.tierW_zero": "∀ (d' : Nat) (counts : Fin d' → Nat) (b : Nat), Eq (WalrasianAllOrNothing.tierW d' counts b 0) 0",
+      "WalrasianAllOrNothing.strictImprove_is_strictBestResponse": "∀ {n : Nat} (M : WalrasianAllOrNothing.Market n),   WalrasianAllOrNothing.ValidMarket M →     ∀ (s s' : Fin n → Real) (i : Fin n),       WalrasianAllOrNothing.IsStrictImproveStep M s s' i →         And (WalrasianAllOrNothing.IsStrictBestResponseStep M s s' i)           (Or             (And (Eq (WalrasianAllOrNothing.aonAlloc M s i) 0)               (And (instLTNat.lt 0 (WalrasianAllOrNothing.aonAlloc M s' i))                 (And (Real.instLE.le (s i) (WalrasianAllOrNothing.aonPrice M s))                   (And (Real.instLE.le (WalrasianAllOrNothing.aonPrice M s) (WalrasianAllOrNothing.aonPrice M s'))                     (And (Real.instLE.le (WalrasianAllOrNothing.aonPrice M s') (s' i))                       (And (Real.instLT.lt (s i) (s' i))                         (Real.instLT.lt (WalrasianAllOrNothing.aonPrice M s') (M.value i))))))))             (And (instLTNat.lt 0 (WalrasianAllOrNothing.aonAlloc M s i))               (And (Eq (WalrasianAllOrNothing.aonAlloc M s' i) 0)                 (And (Real.instLE.le (s' i) (WalrasianAllOrNothing.aonPrice M s'))                   (And (Real.instLE.le (WalrasianAllOrNothing.aonPrice M s') (WalrasianAllOrNothing.aonPrice M s))                     (And (Real.instLE.le (WalrasianAllOrNothing.aonPrice M s) (s i))                       (And (Real.instLT.lt (s' i) (s i))                         (Real.instLT.lt (M.value i) (WalrasianAllOrNothing.aonPrice M s)))))))))",
+      "WalrasianAllOrNothing.threshold_crossings_le": "∀ {n L : Nat} (M : WalrasianAllOrNothing.Market n),   WalrasianAllOrNothing.ValidMarket M →     ∀ (states : Fin (instHAdd.hAdd L 1) → Fin n → Real) (movers : Fin L → Fin n),       WalrasianAllOrNothing.IsImprovePath M states movers →         ∀ (a : Real),           And             (instLENat.le (instHAdd.hAdd (WalrasianAllOrNothing.upCrossings M states a) 1)               (WalrasianAllOrNothing.tierProd M a))             (instLENat.le (WalrasianAllOrNothing.downCrossings M states a) (WalrasianAllOrNothing.tierProd M a))",
+      "WalrasianAllOrNothing.total_crossings_le": "∀ {n L : Nat} (M : WalrasianAllOrNothing.Market n),   WalrasianAllOrNothing.ValidMarket M →     ∀ (states : Fin (instHAdd.hAdd L 1) → Fin n → Real) (movers : Fin L → Fin n),       WalrasianAllOrNothing.IsImprovePath M states movers →         And           (instLENat.le (instHAdd.hAdd (WalrasianAllOrNothing.totalDownCrossings M states) 1)             (WalrasianAllOrNothing.totalProd M))           (instLENat.le (instHAdd.hAdd (instHAdd.hAdd (WalrasianAllOrNothing.totalUpCrossings M states) n) 1)             (WalrasianAllOrNothing.totalProd M))",
+      "WalrasianAllOrNothing.buyer_runs_le": "∀ {n L : Nat} (M : WalrasianAllOrNothing.Market n),   WalrasianAllOrNothing.ValidMarket M →     ∀ (states : Fin (instHAdd.hAdd L 1) → Fin n → Real) (movers : Fin L → Fin n),       WalrasianAllOrNothing.IsImprovePath M states movers →         ∀ (i : Fin n),           And             (instLENat.le (WalrasianAllOrNothing.incRunCount states movers i)               (WalrasianAllOrNothing.tierProd M (M.value i)))             (instLENat.le (WalrasianAllOrNothing.decRunCount states movers i)               (WalrasianAllOrNothing.tierProd M (M.value i)))",
+      "WalrasianAllOrNothing.path_length_le_and_nash_termination": "∀ {n : Nat} (M : WalrasianAllOrNothing.Market n),   WalrasianAllOrNothing.ValidMarket M →     And (instLENat.le 1 (WalrasianAllOrNothing.maxGridIndex M))       (And (instLENat.le 2 (WalrasianAllOrNothing.totalProd M))         (And           (∀ (L : Nat) (states : Fin (instHAdd.hAdd L 1) → Fin n → Real) (movers : Fin L → Fin n),             WalrasianAllOrNothing.IsImprovePath M states movers →               instLENat.le L                 (instHMul.hMul (instHMul.hMul 2 (WalrasianAllOrNothing.maxGridIndex M))                   (instHSub.hSub (WalrasianAllOrNothing.totalProd M) 1)))           (∀ (s₀ : Fin n → Real),             WalrasianAllOrNothing.NonnegBids s₀ →               Exists fun L =>                 Exists fun states =>                   Exists fun movers =>                     And (WalrasianAllOrNothing.IsImprovePath M states movers)                       (And (Eq (states 0) s₀)                         (And                           (instLENat.le L                             (instHMul.hMul (instHMul.hMul 2 (WalrasianAllOrNothing.maxGridIndex M))                               (instHSub.hSub (WalrasianAllOrNothing.totalProd M) 1)))                           (WalrasianAllOrNothing.IsPureNashEquilibrium M (states (Fin.last L))))))))",
+      "WalrasianAllOrNothing.simultaneous_sharpness_construction": "∀ (d' : Nat) (counts : Fin d' → Nat),   (∀ (j : Fin d'), instLENat.le 1 (counts j)) →     ∀ (b : Nat),       instLENat.le 1 b →         ∀ (capTie : Bool),           have n₁ := instHAdd.hAdd (instHAdd.hAdd b 3) (Finset.univ.sum fun j => counts j);           have n := instHAdd.hAdd n₁ (Finset.univ.sum fun j => counts j);           Exists fun M =>             Exists fun t =>               Exists fun L =>                 Exists fun states =>                   Exists fun movers =>                     And (WalrasianAllOrNothing.ValidMarket M)                       (And (WalrasianAllOrNothing.IsUnitTickIntMarket M)                         (And (Eq M.capTie capTie)                           (And (StrictMono t)                             (And (Eq (WalrasianAllOrNothing.valueSet M) (Finset.image t Finset.univ))                               (And (Eq (WalrasianAllOrNothing.valueMult M (t 0)) n₁)                                 (And (∀ (j : Fin d'), Eq (WalrasianAllOrNothing.valueMult M (t j.succ)) (counts j))                                   (And (WalrasianAllOrNothing.IsImprovePath M states movers)                                     (And (WalrasianAllOrNothing.UsesTwoIntBids states)                                       (And (WalrasianAllOrNothing.NoTiesOnPath M states)                                         (And                                           (∀ (v : Real),                                             SetLike.instMembership.mem (WalrasianAllOrNothing.valueSet M) v →                                               And                                                 (Eq (instHAdd.hAdd (WalrasianAllOrNothing.upCrossings M states v) 1)                                                   (WalrasianAllOrNothing.tierProd M v))                                                 (Eq (WalrasianAllOrNothing.downCrossings M states v)                                                   (WalrasianAllOrNothing.tierProd M v)))                                           (And                                             (Eq (instHAdd.hAdd (WalrasianAllOrNothing.totalDownCrossings M states) 1)                                               (WalrasianAllOrNothing.totalProd M))                                             (And                                               (Eq                                                 (instHAdd.hAdd                                                   (instHAdd.hAdd (WalrasianAllOrNothing.totalUpCrossings M states) n) 1)                                                 (WalrasianAllOrNothing.totalProd M))                                               (And                                                 (∀ (i : Fin n),                                                   Real.instLT.lt (t 0) (M.value i) →                                                     Eq (WalrasianAllOrNothing.decRunCount states movers i)                                                       (WalrasianAllOrNothing.tierProd M (M.value i)))                                                 (instLENat.le b                                                   (Finset.filter                                                       (fun i =>                                                         And (Eq (M.value i) (t 0))                                                           (Eq (WalrasianAllOrNothing.decRunCount states movers i)                                                             (WalrasianAllOrNothing.tierProd M (t 0))))                                                       Finset.univ).card))))))))))))))",
+      "WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper": "∀ (n d : Nat),   instLENat.le 1 d →     instLENat.le d n →       And (WalrasianAllOrNothing.IsAttainableDownCount n d (WalrasianAllOrNothing.maxDownwardCrossings n d))         (And           (∀ (c : Nat),             WalrasianAllOrNothing.IsAttainableDownCount n d c →               instLENat.le c (WalrasianAllOrNothing.maxDownwardCrossings n d))           (Real.instLE.le (instHAdd.hAdd 1 (WalrasianAllOrNothing.maxDownwardCrossings n d)).cast             (instHPow.hPow (instHAdd.hAdd 1 (instHDiv.hDiv n.cast d.cast)) d)))",
+      "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower": "∀ (n d : Nat),   instLENat.le 8 n →     instLENat.le 1 d →       instLENat.le d n →         have r := instMinNat.min d (instHDiv.hDiv n 4);         have k := instHDiv.hDiv n (instHMul.hMul 4 r);         And           (Exists fun M =>             Exists fun L =>               Exists fun states =>                 Exists fun movers =>                   And (WalrasianAllOrNothing.ValidMarket M)                     (And (WalrasianAllOrNothing.IsUnitTickIntMarket M)                       (And (Eq (WalrasianAllOrNothing.valueSet M).card d)                         (And (WalrasianAllOrNothing.IsImprovePath M states movers)                           (And (WalrasianAllOrNothing.UsesTwoIntBids states)                             (And (WalrasianAllOrNothing.NoTiesOnPath M states)                               (instLENat.le (instHPow.hPow (instHAdd.hAdd 1 k) r)                                 (instHAdd.hAdd 1 (WalrasianAllOrNothing.totalDownCrossings M states)))))))))           (And             (instLENat.le (instHPow.hPow (instHAdd.hAdd 1 k) r)               (instHAdd.hAdd 1 (WalrasianAllOrNothing.maxDownwardCrossings n d)))             (And               (Real.instLE.le                 (instHMul.hMul (instHDiv.hDiv d.cast 64) (Real.log (instHAdd.hAdd 1 (instHDiv.hDiv n.cast d.cast))))                 (Real.log (instHAdd.hAdd 1 (WalrasianAllOrNothing.maxDownwardCrossings n d).cast)))               (And                 (Real.instLE.le (Real.log (instHAdd.hAdd 1 (WalrasianAllOrNothing.maxDownwardCrossings n d).cast))                   (instHMul.hMul d.cast (Real.log (instHAdd.hAdd 1 (instHDiv.hDiv n.cast d.cast)))))                 (instLENat.le (instHMul.hMul 8 d) n →                   And                     (Real.instLE.le (instHPow.hPow (instHDiv.hDiv n.cast (instHMul.hMul 8 d.cast)) d)                       (instHAdd.hAdd 1 (WalrasianAllOrNothing.maxDownwardCrossings n d).cast))                     (Real.instLE.le (instHAdd.hAdd 1 (WalrasianAllOrNothing.maxDownwardCrossings n d).cast)                       (instHPow.hPow (instHDiv.hDiv (instHMul.hMul 2 n.cast) d.cast) d))))))",
+      "WalrasianAllOrNothing.activeBid_nonneg": "∀ {n : Nat} (w : Fin n → Nat) (on : Fin n → Bool),   WalrasianAllOrNothing.NonnegBids (WalrasianAllOrNothing.activeBid w on)",
+      "WalrasianAllOrNothing.activeWeight_balMask": "∀ (d' : Nat) (counts : Fin d' → Nat) (b : Nat) (side : Nat → Bool),   Eq     (WalrasianAllOrNothing.activeWeight (WalrasianAllOrNothing.buyerWeight d' counts b)       (WalrasianAllOrNothing.balMask d' counts b side))     (WalrasianAllOrNothing.balWeight d' counts b)",
+      "WalrasianAllOrNothing.activeWeight_initMask": "∀ (d' : Nat) (counts : Fin d' → Nat) (b : Nat),   Eq     (WalrasianAllOrNothing.activeWeight (WalrasianAllOrNothing.buyerWeight d' counts b)       (WalrasianAllOrNothing.initMask d' counts b))     (instHAdd.hAdd (WalrasianAllOrNothing.balWeight d' counts b)       (instHAdd.hAdd (WalrasianAllOrNothing.tierValNat d' counts b d') 1))",
+      "WalrasianAllOrNothing.activeWeight_le_total": "∀ {n : Nat} (w : Fin n → Nat) (on : Fin n → Bool),   instLENat.le (WalrasianAllOrNothing.activeWeight w on) (WalrasianAllOrNothing.totalWeight w)",
+      "WalrasianAllOrNothing.aonAlloc_affordable": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ (s : Fin n → Real) (i : Fin n),       Real.instLE.le (instHMul.hMul (WalrasianAllOrNothing.aonAlloc M s i).cast (WalrasianAllOrNothing.aonPrice M s))         (M.budget i)",
+      "WalrasianAllOrNothing.aonAlloc_eq_demand_of_gt": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ (s : Fin n → Real) (i : Fin n),       Real.instLT.lt (WalrasianAllOrNothing.aonPrice M s) (s i) →         Eq (WalrasianAllOrNothing.aonAlloc M s i)           (WalrasianAllOrNothing.demand M i (WalrasianAllOrNothing.aonPrice M s))",
+      "WalrasianAllOrNothing.aonAlloc_eq_demand_of_pos": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ (s : Fin n → Real) (i : Fin n),       instLTNat.lt 0 (WalrasianAllOrNothing.aonAlloc M s i) →         Eq (WalrasianAllOrNothing.aonAlloc M s i)           (WalrasianAllOrNothing.demand M i (WalrasianAllOrNothing.aonPrice M s))",
+      "WalrasianAllOrNothing.aonAlloc_eq_zero_of_lt": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ (s : Fin n → Real) (i : Fin n),       Real.instLT.lt (s i) (WalrasianAllOrNothing.aonPrice M s) → Eq (WalrasianAllOrNothing.aonAlloc M s i) 0",
+      "WalrasianAllOrNothing.aonAlloc_sum_le": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ (s : Fin n → Real), instLENat.le (Finset.univ.sum fun i => WalrasianAllOrNothing.aonAlloc M s i) M.supply",
+      "WalrasianAllOrNothing.aonAlloc_zero_or_demand": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ (s : Fin n → Real) (i : Fin n),       Or (Eq (WalrasianAllOrNothing.aonAlloc M s i) 0)         (Eq (WalrasianAllOrNothing.aonAlloc M s i)           (WalrasianAllOrNothing.demand M i (WalrasianAllOrNothing.aonPrice M s)))",
+      "WalrasianAllOrNothing.aonPrice_le_bid_of_pos": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ (s : Fin n → Real) (i : Fin n),       instLTNat.lt 0 (WalrasianAllOrNothing.aonAlloc M s i) → Real.instLE.le (WalrasianAllOrNothing.aonPrice M s) (s i)",
+      "WalrasianAllOrNothing.aonPrice_le_of_winner": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {s₁ s₂ : Fin n → Real} {i : Fin n},       (∀ (j : Fin n), Ne j i → Eq (s₂ j) (s₁ j)) →         instLTNat.lt 0 (WalrasianAllOrNothing.aonAlloc M s₁ i) →           Real.instLE.le (WalrasianAllOrNothing.aonPrice M s₂) (WalrasianAllOrNothing.aonPrice M s₁)",
+      "WalrasianAllOrNothing.aonPrice_pos": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M → ∀ (s : Fin n → Real), Real.instLT.lt 0 (WalrasianAllOrNothing.aonPrice M s)",
+      "WalrasianAllOrNothing.attainable_le_amgm": "∀ {n d c : Nat},   instLENat.le 1 d →     WalrasianAllOrNothing.IsAttainableDownCount n d c →       Real.instLE.le (instHAdd.hAdd 1 c).cast (instHPow.hPow (instHAdd.hAdd 1 (instHDiv.hDiv n.cast d.cast)) d)",
+      "WalrasianAllOrNothing.attainable_zero": "∀ (n d : Nat), instLENat.le 1 d → instLENat.le d n → WalrasianAllOrNothing.IsAttainableDownCount n d 0",
+      "WalrasianAllOrNothing.bidCode_le_two": "∀ (p b : Real), instLENat.le (WalrasianAllOrNothing.bidCode p b) 2",
+      "WalrasianAllOrNothing.bidCode_mono": "∀ (p : Real) {b₁ b₂ : Real},   Real.instLE.le b₁ b₂ → instLENat.le (WalrasianAllOrNothing.bidCode p b₁) (WalrasianAllOrNothing.bidCode p b₂)",
+      "WalrasianAllOrNothing.bidCode_strict_of_straddle": "∀ {p b₁ b₂ : Real},   Real.instLE.le b₁ p →     Real.instLE.le p b₂ →       Real.instLT.lt b₁ b₂ → instLTNat.lt (WalrasianAllOrNothing.bidCode p b₁) (WalrasianAllOrNothing.bidCode p b₂)",
+      "WalrasianAllOrNothing.bid_ge_of_no_inc_between": "∀ {n L : Nat} {M : WalrasianAllOrNothing.Market n} {states : Fin (instHAdd.hAdd L 1) → Fin n → Real}   {movers : Fin L → Fin n},   WalrasianAllOrNothing.IsImprovePath M states movers →     ∀ (i : Fin n) {r₁ r₂ : Fin (instHAdd.hAdd L 1)},       instLEFin.le r₁ r₂ →         (∀ (t : Fin L),             instLENat.le r₁.val t.val →               instLTNat.lt t.val r₂.val → Eq (movers t) i → Real.instLE.le (states t.succ i) (states t.castSucc i)) →           Real.instLE.le (states r₂ i) (states r₁ i)",
+      "WalrasianAllOrNothing.bid_le_of_no_dec_between": "∀ {n L : Nat} {M : WalrasianAllOrNothing.Market n} {states : Fin (instHAdd.hAdd L 1) → Fin n → Real}   {movers : Fin L → Fin n},   WalrasianAllOrNothing.IsImprovePath M states movers →     ∀ (i : Fin n) {r₁ r₂ : Fin (instHAdd.hAdd L 1)},       instLEFin.le r₁ r₂ →         (∀ (t : Fin L),             instLENat.le r₁.val t.val →               instLTNat.lt t.val r₂.val → Eq (movers t) i → Real.instLE.le (states t.castSucc i) (states t.succ i)) →           Real.instLE.le (states r₁ i) (states r₂ i)",
+      "WalrasianAllOrNothing.buyerWeight_pos": "∀ (d' : Nat) (counts : Fin d' → Nat) (b : Nat) (i : Fin (WalrasianAllOrNothing.totBuyers d' counts b)),   instLENat.le 1 (WalrasianAllOrNothing.buyerWeight d' counts b i)",
+      "WalrasianAllOrNothing.buyer_decMoves_le": "∀ {n L : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {states : Fin (instHAdd.hAdd L 1) → Fin n → Real} {movers : Fin L → Fin n},       WalrasianAllOrNothing.IsImprovePath M states movers →         ∀ (i : Fin n),           have aboveIdx :=             Finset.filter (fun k => Real.instLT.lt (M.value i) (WalrasianAllOrNothing.gridPrice M k))               (Finset.Icc 1 (WalrasianAllOrNothing.maxGridIndex M));           instLENat.le             (Finset.filter (fun t => And (Eq (movers t) i) (Real.instLT.lt (states t.succ i) (states t.castSucc i)))                 Finset.univ).card             (instHMul.hMul (instHMul.hMul 2 aboveIdx.card) (WalrasianAllOrNothing.decRunCount states movers i))",
+      "WalrasianAllOrNothing.buyer_incMoves_le": "∀ {n L : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {states : Fin (instHAdd.hAdd L 1) → Fin n → Real} {movers : Fin L → Fin n},       WalrasianAllOrNothing.IsImprovePath M states movers →         ∀ (i : Fin n),           have belowIdx :=             Finset.filter (fun k => Real.instLT.lt (WalrasianAllOrNothing.gridPrice M k) (M.value i))               (Finset.Icc 1 (WalrasianAllOrNothing.maxGridIndex M));           instLENat.le             (Finset.filter (fun t => And (Eq (movers t) i) (Real.instLT.lt (states t.castSucc i) (states t.succ i)))                 Finset.univ).card             (instHMul.hMul (instHMul.hMul 2 belowIdx.card) (WalrasianAllOrNothing.incRunCount states movers i))",
+      "WalrasianAllOrNothing.buyer_upCrossings_le": "∀ {n L : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {states : Fin (instHAdd.hAdd L 1) → Fin n → Real} {movers : Fin L → Fin n},       WalrasianAllOrNothing.IsImprovePath M states movers →         ∀ (a : Real) (i : Fin n),           instLENat.le             (Finset.filter                 (fun t =>                   And (Eq (movers t) i)                     (And (Real.instLE.le (WalrasianAllOrNothing.aonPrice M (states t.castSucc)) a)                       (Real.instLT.lt a (WalrasianAllOrNothing.aonPrice M (states t.succ)))))                 Finset.univ).card             (instHAdd.hAdd 1 (WalrasianAllOrNothing.upCrossings M states (M.value i)))",
+      "WalrasianAllOrNothing.cPref_eq_sum_lt": "∀ (d' : Nat) (counts : Fin d' → Nat) (j : Nat),   instLENat.le j d' →     Eq (WalrasianAllOrNothing.cPref d' counts j)       ((Finset.filter (fun r => instLTNat.lt r.val j) Finset.univ).sum fun r => counts r)",
+      "WalrasianAllOrNothing.cPref_mono": "∀ (d' : Nat) (counts : Fin d' → Nat) {j₁ j₂ : Nat},   instLENat.le j₁ j₂ →     instLENat.le (WalrasianAllOrNothing.cPref d' counts j₁) (WalrasianAllOrNothing.cPref d' counts j₂)",
+      "WalrasianAllOrNothing.card_le_succ_of_between": "∀ {L : Nat} {S T : Finset (Fin L)},   (∀ (x : Fin L),       SetLike.instMembership.mem S x →         ∀ (y : Fin L),           SetLike.instMembership.mem S y →             instLTFin.lt x y →               Exists fun u => And (SetLike.instMembership.mem T u) (And (instLTFin.lt x u) (instLTFin.lt u y))) →     instLENat.le S.card (instHAdd.hAdd 1 T.card)",
+      "WalrasianAllOrNothing.demand_antitone": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ (i : Fin n) {p q : Real},       Real.instLT.lt 0 p →         Real.instLE.le p q → instLENat.le (WalrasianAllOrNothing.demand M i q) (WalrasianAllOrNothing.demand M i p)",
+      "WalrasianAllOrNothing.demand_le_raw": "∀ {n : Nat} (M : WalrasianAllOrNothing.Market n) (i : Fin n) (p : Real),   instLENat.le (WalrasianAllOrNothing.demand M i p) (WalrasianAllOrNothing.rawDemand (M.budget i) p)",
+      "WalrasianAllOrNothing.demand_le_supply": "∀ {n : Nat} (M : WalrasianAllOrNothing.Market n) (i : Fin n) (p : Real),   instLENat.le (WalrasianAllOrNothing.demand M i p) M.supply",
+      "WalrasianAllOrNothing.downCrossings_le_succ_upCrossings": "∀ {n L : Nat} (M : WalrasianAllOrNothing.Market n) (states : Fin (instHAdd.hAdd L 1) → Fin n → Real) (a : Real),   instLENat.le (WalrasianAllOrNothing.downCrossings M states a)     (instHAdd.hAdd 1 (WalrasianAllOrNothing.upCrossings M states a))",
+      "WalrasianAllOrNothing.exists_bid_drop_between": "∀ {n L : Nat} {M : WalrasianAllOrNothing.Market n} {states : Fin (instHAdd.hAdd L 1) → Fin n → Real}   {movers : Fin L → Fin n},   WalrasianAllOrNothing.IsImprovePath M states movers →     ∀ (i : Fin n) {r₁ r₂ : Fin (instHAdd.hAdd L 1)},       instLEFin.le r₁ r₂ →         Real.instLT.lt (states r₂ i) (states r₁ i) →           Exists fun t =>             And (instLENat.le r₁.val t.val)               (And (instLTNat.lt t.val r₂.val)                 (And (Eq (movers t) i) (Real.instLT.lt (states t.succ i) (states t.castSucc i))))",
+      "WalrasianAllOrNothing.exists_ef_index": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ (s : Fin n → Real),       Exists fun k =>         And (instLENat.le 1 k) (WalrasianAllOrNothing.IsEnvyFreePrice M s (WalrasianAllOrNothing.gridPrice M k))",
+      "WalrasianAllOrNothing.exists_imm_prev_move": "∀ {n L : Nat} (movers : Fin L → Fin n) (i : Fin n) {t : Fin L},   (Exists fun t' => And (instLTFin.lt t' t) (Eq (movers t') i)) →     Exists fun t' =>       And (instLTFin.lt t' t)         (And (Eq (movers t') i) (∀ (t'' : Fin L), instLTFin.lt t' t'' → instLTFin.lt t'' t → Ne (movers t'') i))",
+      "WalrasianAllOrNothing.exists_maxGridIndex_mem": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     Exists fun k =>       And (instLENat.le 1 k)         (instLENat.le (Finset.univ.sum fun i => WalrasianAllOrNothing.demand M i (WalrasianAllOrNothing.gridPrice M k))           M.supply)",
+      "WalrasianAllOrNothing.exists_split_offsets": "∀ {n d : Nat} (val₀ : Fin n → Nat),   instLENat.le (Finset.image val₀ Finset.univ).card d →     instLENat.le d n →       Exists fun off =>         And (∀ (i : Fin n), instLTNat.lt (off i) n)           (Eq             (Finset.image (fun i => instHAdd.hAdd (instHMul.hMul (instHAdd.hAdd n 1) (val₀ i)) (off i))                 Finset.univ).card             d)",
+      "WalrasianAllOrNothing.exists_upCrossing_between": "∀ {L : Nat} (f : Fin (instHAdd.hAdd L 1) → Real) (a : Real) {r₁ r₂ : Fin (instHAdd.hAdd L 1)},   instLEFin.le r₁ r₂ →     Real.instLE.le (f r₁) a →       Real.instLT.lt a (f r₂) →         Exists fun t =>           And (instLENat.le r₁.val t.val)             (And (instLTNat.lt t.val r₂.val) (And (Real.instLE.le (f t.castSucc) a) (Real.instLT.lt a (f t.succ))))",
+      "WalrasianAllOrNothing.flipDecs_activateList": "∀ {n : Nat} (xs : List (Fin n)) (i : Fin n),   Eq (WalrasianAllOrNothing.flipDecs i (WalrasianAllOrNothing.activateList xs)) 0",
+      "WalrasianAllOrNothing.flipDecs_append": "∀ {n : Nat} (i : Fin n) (s₁ s₂ : List (Prod (Fin n) Bool)),   Eq (WalrasianAllOrNothing.flipDecs i (instHAppendOfAppend.hAppend s₁ s₂))     (instHAdd.hAdd (WalrasianAllOrNothing.flipDecs i s₁) (WalrasianAllOrNothing.flipDecs i s₂))",
+      "WalrasianAllOrNothing.flipDecs_deactivateList": "∀ {n : Nat} (xs : List (Fin n)),   xs.Nodup →     ∀ (i : Fin n),       Eq (WalrasianAllOrNothing.flipDecs i (WalrasianAllOrNothing.deactivateList xs))         (ite (List.instMembership.mem xs i) 1 0)",
+      "WalrasianAllOrNothing.flipDown_append": "∀ {n : Nat} (w : Fin n → Nat) (a : Nat) (on : Fin n → Bool) (s₁ s₂ : List (Prod (Fin n) Bool)),   Eq (WalrasianAllOrNothing.flipDown w a on (instHAppendOfAppend.hAppend s₁ s₂))     (instHAdd.hAdd (WalrasianAllOrNothing.flipDown w a on s₁)       (WalrasianAllOrNothing.flipDown w a (WalrasianAllOrNothing.runFlips on s₁) s₂))",
+      "WalrasianAllOrNothing.flipUp_append": "∀ {n : Nat} (w : Fin n → Nat) (a : Nat) (on : Fin n → Bool) (s₁ s₂ : List (Prod (Fin n) Bool)),   Eq (WalrasianAllOrNothing.flipUp w a on (instHAppendOfAppend.hAppend s₁ s₂))     (instHAdd.hAdd (WalrasianAllOrNothing.flipUp w a on s₁)       (WalrasianAllOrNothing.flipUp w a (WalrasianAllOrNothing.runFlips on s₁) s₂))",
+      "WalrasianAllOrNothing.fullSharpSteps_spec": "∀ (d' : Nat) (counts : Fin d' → Nat) (b : Nat),   instLENat.le 1 b →     have w := WalrasianAllOrNothing.buyerWeight d' counts b;     have val := WalrasianAllOrNothing.buyerValNat d' counts b;     have on₀ := WalrasianAllOrNothing.initMask d' counts b;     have steps := WalrasianAllOrNothing.fullSharpSteps d' counts b;     And       (WalrasianAllOrNothing.ValidFlips w val (WalrasianAllOrNothing.perm0Idx d' counts b)         (WalrasianAllOrNothing.perm1Idx d' counts b) on₀ steps)       (And         (∀ (i : Nat),           instLENat.le i d' →             Eq               (instHAdd.hAdd (WalrasianAllOrNothing.flipUp w (WalrasianAllOrNothing.tierValNat d' counts b i) on₀ steps)                 1)               (WalrasianAllOrNothing.sufProd d' counts i d'))         (And           (∀ (i : Nat),             instLENat.le i d' →               Eq (WalrasianAllOrNothing.flipDown w (WalrasianAllOrNothing.tierValNat d' counts b i) on₀ steps)                 (WalrasianAllOrNothing.sufProd d' counts i d'))           (And             (∀ (u : Fin b),               Eq (WalrasianAllOrNothing.flipDecs (WalrasianAllOrNothing.botIdx d' counts b u) steps)                 (WalrasianAllOrNothing.sufProd d' counts 0 d'))             (And               (∀ (p : Nat) (hp : instLTNat.lt p (WalrasianAllOrNothing.totalPairs d' counts)),                 Eq (WalrasianAllOrNothing.flipDecs (WalrasianAllOrNothing.rightIdx d' counts b p hp) steps)                   (WalrasianAllOrNothing.sufProd d' counts                     (instHAdd.hAdd (WalrasianAllOrNothing.pairTier d' counts p) 1) d'))               (WalrasianAllOrNothing.FlipsAllMasks                 (fun m =>                   ∀ (i : Nat),                     instLENat.le i d' →                       Ne (WalrasianAllOrNothing.activeWeight w m) (WalrasianAllOrNothing.tierValNat d' counts b i))                 on₀ steps)))))",
+      "WalrasianAllOrNothing.gridPrice_le_iff": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {k₁ k₂ : Nat},       Iff (Real.instLE.le (WalrasianAllOrNothing.gridPrice M k₁) (WalrasianAllOrNothing.gridPrice M k₂))         (instLENat.le k₁ k₂)",
+      "WalrasianAllOrNothing.gridPrice_mono": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {k₁ k₂ : Nat},       instLENat.le k₁ k₂ → Real.instLE.le (WalrasianAllOrNothing.gridPrice M k₁) (WalrasianAllOrNothing.gridPrice M k₂)",
+      "WalrasianAllOrNothing.gridPrice_pos": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {k : Nat}, instLENat.le 1 k → Real.instLT.lt 0 (WalrasianAllOrNothing.gridPrice M k)",
+      "WalrasianAllOrNothing.gridPrice_strictMono": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {k₁ k₂ : Nat},       instLTNat.lt k₁ k₂ → Real.instLT.lt (WalrasianAllOrNothing.gridPrice M k₁) (WalrasianAllOrNothing.gridPrice M k₂)",
+      "WalrasianAllOrNothing.initSteps_spec": "∀ (d' : Nat) (counts : Fin d' → Nat) (b : Nat),   instLENat.le 1 b →     have w := WalrasianAllOrNothing.buyerWeight d' counts b;     have val := WalrasianAllOrNothing.buyerValNat d' counts b;     have on₀ := WalrasianAllOrNothing.initMask d' counts b;     have steps := WalrasianAllOrNothing.initSteps d' counts b;     And       (WalrasianAllOrNothing.ValidFlips w val (WalrasianAllOrNothing.perm0Idx d' counts b)         (WalrasianAllOrNothing.perm1Idx d' counts b) on₀ steps)       (And         (Eq (WalrasianAllOrNothing.runFlips on₀ steps) (WalrasianAllOrNothing.balMask d' counts b fun x => Bool.false))         (And           (∀ (i : Nat),             instLENat.le i d' →               Eq (WalrasianAllOrNothing.flipUp w (WalrasianAllOrNothing.tierValNat d' counts b i) on₀ steps) 0)           (And             (∀ (i : Nat),               instLENat.le i d' →                 Eq (WalrasianAllOrNothing.flipDown w (WalrasianAllOrNothing.tierValNat d' counts b i) on₀ steps) 1)             (And               (∀ (u : Fin b), Eq (WalrasianAllOrNothing.flipDecs (WalrasianAllOrNothing.botIdx d' counts b u) steps) 1)               (And                 (∀ (p : Nat) (hp : instLTNat.lt p (WalrasianAllOrNothing.totalPairs d' counts)),                   Eq (WalrasianAllOrNothing.flipDecs (WalrasianAllOrNothing.rightIdx d' counts b p hp) steps) 1)                 (WalrasianAllOrNothing.FlipsAllMasks                   (fun m =>                     ∀ (i : Nat),                       instLENat.le i d' →                         Ne (WalrasianAllOrNothing.activeWeight w m) (WalrasianAllOrNothing.tierValNat d' counts b i))                   on₀ steps))))))",
+      "WalrasianAllOrNothing.isEnvyFreePrice_iff": "∀ {n : Nat} (M : WalrasianAllOrNothing.Market n) (s : Fin n → Real) (p : Real),   Iff (WalrasianAllOrNothing.IsEnvyFreePrice M s p)     (instLENat.le (Finset.univ.sum fun i => ite (Real.instLT.lt p (s i)) (WalrasianAllOrNothing.demand M i p) 0)       M.supply)",
+      "WalrasianAllOrNothing.log_one_add_div_eight": "∀ {x : Real},   Real.instLE.le 0 x →     Real.instLE.le (instHMul.hMul (1 / 8) (Real.log (instHAdd.hAdd 1 x)))       (Real.log (instHAdd.hAdd 1 (instHDiv.hDiv x 8)))",
+      "WalrasianAllOrNothing.losing_vs_winning_ineq": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {s₁ s₂ : Fin n → Real} {i : Fin n},       (∀ (j : Fin n), Ne j i → Eq (s₂ j) (s₁ j)) →         Eq (WalrasianAllOrNothing.aonAlloc M s₁ i) 0 →           instLTNat.lt 0 (WalrasianAllOrNothing.aonAlloc M s₂ i) →             And (Real.instLE.le (s₁ i) (WalrasianAllOrNothing.aonPrice M s₁))               (And (Real.instLE.le (WalrasianAllOrNothing.aonPrice M s₁) (WalrasianAllOrNothing.aonPrice M s₂))                 (And (Real.instLE.le (WalrasianAllOrNothing.aonPrice M s₂) (s₂ i)) (Real.instLT.lt (s₁ i) (s₂ i))))",
+      "WalrasianAllOrNothing.maxGridIndex_spec": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     And (instLENat.le 1 (WalrasianAllOrNothing.maxGridIndex M))       (instLENat.le         (Finset.univ.sum fun i =>           WalrasianAllOrNothing.demand M i (WalrasianAllOrNothing.gridPrice M (WalrasianAllOrNothing.maxGridIndex M)))         M.supply)",
+      "WalrasianAllOrNothing.mem_botList_iff": "∀ (d' : Nat) (counts : Fin d' → Nat) (b : Nat) (i : Fin (WalrasianAllOrNothing.totBuyers d' counts b)),   Iff (List.instMembership.mem (WalrasianAllOrNothing.botList d' counts b) i)     (And (instLENat.le 2 i.val) (instLTNat.lt i.val (instHAdd.hAdd b 2)))",
+      "WalrasianAllOrNothing.mem_lowerLeftList_iff": "∀ (d' : Nat) (counts : Fin d' → Nat) (b j : Nat) (hj : instLENat.le j d')   (i : Fin (WalrasianAllOrNothing.totBuyers d' counts b)),   Iff (List.instMembership.mem (WalrasianAllOrNothing.lowerLeftList d' counts b j hj) i)     (And (instLENat.le (instHAdd.hAdd b 3) i.val)       (instLTNat.lt i.val (instHAdd.hAdd (instHAdd.hAdd b 3) (WalrasianAllOrNothing.cPref d' counts j))))",
+      "WalrasianAllOrNothing.mem_lowerRightList_iff": "∀ (d' : Nat) (counts : Fin d' → Nat) (b j : Nat) (hj : instLENat.le j d')   (i : Fin (WalrasianAllOrNothing.totBuyers d' counts b)),   Iff (List.instMembership.mem (WalrasianAllOrNothing.lowerRightList d' counts b j hj) i)     (And (instLENat.le (WalrasianAllOrNothing.lowCount d' counts b) i.val)       (instLTNat.lt i.val         (instHAdd.hAdd (WalrasianAllOrNothing.lowCount d' counts b) (WalrasianAllOrNothing.cPref d' counts j))))",
+      "WalrasianAllOrNothing.minEFIndex_le": "∀ {n : Nat} (M : WalrasianAllOrNothing.Market n) (s : Fin n → Real) {k : Nat},   instLENat.le 1 k →     WalrasianAllOrNothing.IsEnvyFreePrice M s (WalrasianAllOrNothing.gridPrice M k) →       instLENat.le (WalrasianAllOrNothing.minEFIndex M s) k",
+      "WalrasianAllOrNothing.minEFIndex_le_maxGridIndex": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ (s : Fin n → Real), instLENat.le (WalrasianAllOrNothing.minEFIndex M s) (WalrasianAllOrNothing.maxGridIndex M)",
+      "WalrasianAllOrNothing.minEFIndex_le_of_winner": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {s₁ s₂ : Fin n → Real} {i : Fin n},       (∀ (j : Fin n), Ne j i → Eq (s₂ j) (s₁ j)) →         instLTNat.lt 0 (WalrasianAllOrNothing.aonAlloc M s₁ i) →           instLENat.le (WalrasianAllOrNothing.minEFIndex M s₂) (WalrasianAllOrNothing.minEFIndex M s₁)",
+      "WalrasianAllOrNothing.minEFIndex_spec": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ (s : Fin n → Real),       And (instLENat.le 1 (WalrasianAllOrNothing.minEFIndex M s))         (WalrasianAllOrNothing.IsEnvyFreePrice M s (WalrasianAllOrNothing.aonPrice M s))",
+      "WalrasianAllOrNothing.move_bid_ne": "∀ {n L : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {states : Fin (instHAdd.hAdd L 1) → Fin n → Real} {movers : Fin L → Fin n},       WalrasianAllOrNothing.IsImprovePath M states movers →         ∀ {t : Fin L},           Or (Real.instLT.lt (states t.castSucc (movers t)) (states t.succ (movers t)))             (Real.instLT.lt (states t.succ (movers t)) (states t.castSucc (movers t)))",
+      "WalrasianAllOrNothing.nodup_step2List": "∀ (d' : Nat) (counts : Fin d' → Nat) (b j : Nat) (hj : instLENat.le j d'),   (WalrasianAllOrNothing.step2List d' counts b j hj).Nodup",
+      "WalrasianAllOrNothing.nodup_step4List": "∀ (d' : Nat) (counts : Fin d' → Nat) (b j : Nat) (hj : instLENat.le j d'),   (WalrasianAllOrNothing.step4List d' counts b j hj).Nodup",
+      "WalrasianAllOrNothing.one_add_sum_mul_suffix_prod": "∀ (S : Finset Real) (c : Real → Nat),   Eq     (instHAdd.hAdd 1       (S.sum fun v =>         instHMul.hMul (c v) ((Finset.filter (fun w => Real.instLT.lt v w) S).prod fun w => instHAdd.hAdd 1 (c w))))     (S.prod fun v => instHAdd.hAdd 1 (c v))",
+      "WalrasianAllOrNothing.orderSteps_spec": "∀ (d' : Nat) (counts : Fin d' → Nat) (b : Nat),   instLENat.le 1 b →     ∀ (j : Nat) (hj : instLENat.le j d') (side : Nat → Bool),       (∀ (p : Nat), instLTNat.lt p (WalrasianAllOrNothing.cPref d' counts j) → Eq (side p) Bool.false) →         have w := WalrasianAllOrNothing.buyerWeight d' counts b;         have val := WalrasianAllOrNothing.buyerValNat d' counts b;         have on₀ := WalrasianAllOrNothing.balMask d' counts b side;         have steps := WalrasianAllOrNothing.orderSteps d' counts b j hj;         And           (WalrasianAllOrNothing.ValidFlips w val (WalrasianAllOrNothing.perm0Idx d' counts b)             (WalrasianAllOrNothing.perm1Idx d' counts b) on₀ steps)           (And             (Eq (WalrasianAllOrNothing.runFlips on₀ steps)               (WalrasianAllOrNothing.balMask d' counts b                 (WalrasianAllOrNothing.setSideBelow (WalrasianAllOrNothing.cPref d' counts j) side)))             (And               (∀ (i : Nat),                 instLENat.le i d' →                   Eq (WalrasianAllOrNothing.flipUp w (WalrasianAllOrNothing.tierValNat d' counts b i) on₀ steps)                     (instHSub.hSub (WalrasianAllOrNothing.sufProd d' counts i j) 1))               (And                 (∀ (i : Nat),                   instLENat.le i d' →                     Eq (WalrasianAllOrNothing.flipDown w (WalrasianAllOrNothing.tierValNat d' counts b i) on₀ steps)                       (instHSub.hSub (WalrasianAllOrNothing.sufProd d' counts i j) 1))                 (And                   (∀ (u : Fin b),                     Eq (WalrasianAllOrNothing.flipDecs (WalrasianAllOrNothing.botIdx d' counts b u) steps)                       (instHSub.hSub (WalrasianAllOrNothing.sufProd d' counts 0 j) 1))                   (And                     (∀ (p : Nat) (hp : instLTNat.lt p (WalrasianAllOrNothing.totalPairs d' counts)),                       Eq (WalrasianAllOrNothing.flipDecs (WalrasianAllOrNothing.rightIdx d' counts b p hp) steps)                         (ite (instLTNat.lt (WalrasianAllOrNothing.pairTier d' counts p) j)                           (instHSub.hSub                             (WalrasianAllOrNothing.sufProd d' counts                               (instHAdd.hAdd (WalrasianAllOrNothing.pairTier d' counts p) 1) j)                             1)                           0))                     (WalrasianAllOrNothing.FlipsAllMasks                       (fun m =>                         ∀ (i : Nat),                           instLENat.le i d' →                             Ne (WalrasianAllOrNothing.activeWeight w m)                               (WalrasianAllOrNothing.tierValNat d' counts b i))                       on₀ steps))))))",
+      "WalrasianAllOrNothing.pairTier_eq_iff": "∀ (d' : Nat) (counts : Fin d' → Nat) {p j : Nat},   instLTNat.lt j d' →     Iff       (And (instLTNat.lt p (WalrasianAllOrNothing.totalPairs d' counts))         (Eq (WalrasianAllOrNothing.pairTier d' counts p) j))       (And (instLENat.le (WalrasianAllOrNothing.cPref d' counts j) p)         (instLTNat.lt p (WalrasianAllOrNothing.cPref d' counts (instHAdd.hAdd j 1))))",
+      "WalrasianAllOrNothing.pairTier_spec": "∀ (d' : Nat) (counts : Fin d' → Nat) {p : Nat},   instLTNat.lt p (WalrasianAllOrNothing.totalPairs d' counts) →     And (instLTNat.lt (WalrasianAllOrNothing.pairTier d' counts p) d')       (And (instLENat.le (WalrasianAllOrNothing.cPref d' counts (WalrasianAllOrNothing.pairTier d' counts p)) p)         (instLTNat.lt p           (WalrasianAllOrNothing.cPref d' counts (instHAdd.hAdd (WalrasianAllOrNothing.pairTier d' counts p) 1))))",
+      "WalrasianAllOrNothing.pair_weights_sum": "∀ (d' : Nat) (counts : Fin d' → Nat) (b k : Nat),   instLENat.le k d' →     Eq       ((Finset.range (WalrasianAllOrNothing.cPref d' counts k)).sum fun p =>         WalrasianAllOrNothing.tierW d' counts b (instHAdd.hAdd (WalrasianAllOrNothing.pairTier d' counts p) 1))       (instHSub.hSub (WalrasianAllOrNothing.tierS d' counts b k) b)",
+      "WalrasianAllOrNothing.path_length_le": "∀ {n L : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {states : Fin (instHAdd.hAdd L 1) → Fin n → Real} {movers : Fin L → Fin n},       WalrasianAllOrNothing.IsImprovePath M states movers →         instLENat.le L           (instHMul.hMul (instHMul.hMul 2 (WalrasianAllOrNothing.maxGridIndex M))             (instHSub.hSub (WalrasianAllOrNothing.totalProd M) 1))",
+      "WalrasianAllOrNothing.prod_one_add_le_amgm": "∀ (S : Finset Real) (c : Real → Nat) {n d : Nat},   Eq S.card d →     instLENat.le 1 d →       Eq (S.sum fun v => c v) n →         Real.instLE.le (S.prod fun v => instHAdd.hAdd 1 (c v)).cast           (instHPow.hPow (instHAdd.hAdd 1 (instHDiv.hDiv n.cast d.cast)) d)",
+      "WalrasianAllOrNothing.rawDemand_antitone": "∀ {B p q : Real},   Real.instLE.le 0 B →     Real.instLT.lt 0 p →       Real.instLE.le p q → instLENat.le (WalrasianAllOrNothing.rawDemand B q) (WalrasianAllOrNothing.rawDemand B p)",
+      "WalrasianAllOrNothing.rawDemand_eq_zero_of_lt": "∀ {B p : Real}, Real.instLE.le 0 B → Real.instLT.lt B p → Eq (WalrasianAllOrNothing.rawDemand B p) 0",
+      "WalrasianAllOrNothing.rawDemand_mul_le": "∀ {B p : Real},   Real.instLE.le 0 B →     Real.instLT.lt 0 p → Real.instLE.le (instHMul.hMul (WalrasianAllOrNothing.rawDemand B p).cast p) B",
+      "WalrasianAllOrNothing.rawDemand_nat_div": "∀ (a k : Nat), instLTNat.lt 0 k → Eq (WalrasianAllOrNothing.rawDemand a.cast k.cast) (instHDiv.hDiv a k)",
+      "WalrasianAllOrNothing.runFlips_activateList": "∀ {n : Nat} (xs : List (Fin n)) (on : Fin n → Bool) (i : Fin n),   Eq (WalrasianAllOrNothing.runFlips on (WalrasianAllOrNothing.activateList xs) i)     (ite (List.instMembership.mem xs i) Bool.true (on i))",
+      "WalrasianAllOrNothing.runFlips_append": "∀ {n : Nat} (init : Fin n → Bool) (s₁ s₂ : List (Prod (Fin n) Bool)),   Eq (WalrasianAllOrNothing.runFlips init (instHAppendOfAppend.hAppend s₁ s₂))     (WalrasianAllOrNothing.runFlips (WalrasianAllOrNothing.runFlips init s₁) s₂)",
+      "WalrasianAllOrNothing.runFlips_deactivateList": "∀ {n : Nat} (xs : List (Fin n)) (on : Fin n → Bool) (i : Fin n),   Eq (WalrasianAllOrNothing.runFlips on (WalrasianAllOrNothing.deactivateList xs) i)     (ite (List.instMembership.mem xs i) Bool.false (on i))",
+      "WalrasianAllOrNothing.scanTies_invariants": "∀ {n : Nat} (M : WalrasianAllOrNothing.Market n) (s : Fin n → Real) (p : Real),   instLENat.le (Finset.univ.sum fun i => ite (Real.instLT.lt p (s i)) (WalrasianAllOrNothing.demand M i p) 0) M.supply →     ∀ (j : Nat),       have st := WalrasianAllOrNothing.scanTies M s p j;       And (Eq (instHAdd.hAdd st.fst (Finset.univ.sum fun i => st.snd i)) M.supply)         (And (∀ (i : Fin n), Real.instLT.lt p (s i) → Eq (st.snd i) (WalrasianAllOrNothing.demand M i p))           (And (∀ (i : Fin n), Real.instLT.lt (s i) p → Eq (st.snd i) 0)             (And (∀ (i : Fin n), Eq (s i) p → instLENat.le j i.val → Eq (st.snd i) 0)               (∀ (i : Fin n), Or (Eq (st.snd i) 0) (Eq (st.snd i) (WalrasianAllOrNothing.demand M i p))))))",
+      "WalrasianAllOrNothing.setSideBelow_zero": "∀ (side : Nat → Bool), Eq (WalrasianAllOrNothing.setSideBelow 0 side) side",
+      "WalrasianAllOrNothing.sharpMarket_value_facts": "∀ (d' : Nat) (counts : Fin d' → Nat) (b : Nat),   (∀ (j : Fin d'), instLENat.le 1 (counts j)) →     instLENat.le 1 b →       ∀ (capTie : Bool),         have M :=           WalrasianAllOrNothing.weightMarket (WalrasianAllOrNothing.buyerWeight d' counts b)             (WalrasianAllOrNothing.buyerValNat d' counts b) capTie;         have t := fun k => (WalrasianAllOrNothing.tierValNat d' counts b k.val).cast;         And (StrictMono t)           (And (Eq (WalrasianAllOrNothing.valueSet M) (Finset.image t Finset.univ))             (And (Eq (WalrasianAllOrNothing.valueMult M (t 0)) (WalrasianAllOrNothing.lowCount d' counts b))               (And (∀ (j : Fin d'), Eq (WalrasianAllOrNothing.valueMult M (t j.succ)) (counts j))                 (∀ (k : Fin (instHAdd.hAdd d' 1)),                   Eq (WalrasianAllOrNothing.tierProd M (t k)) (WalrasianAllOrNothing.sufProd d' counts k.val d')))))",
+      "WalrasianAllOrNothing.sufProd_of_ge": "∀ (d' : Nat) (counts : Fin d' → Nat) {k j : Nat}, instLENat.le j k → Eq (WalrasianAllOrNothing.sufProd d' counts k j) 1",
+      "WalrasianAllOrNothing.sufProd_pos": "∀ (d' : Nat) (counts : Fin d' → Nat) (k j : Nat), instLENat.le 1 (WalrasianAllOrNothing.sufProd d' counts k j)",
+      "WalrasianAllOrNothing.sufProd_self": "∀ (d' : Nat) (counts : Fin d' → Nat) (k : Nat), Eq (WalrasianAllOrNothing.sufProd d' counts k k) 1",
+      "WalrasianAllOrNothing.sufProd_succ_right": "∀ (d' : Nat) (counts : Fin d' → Nat) {k j : Nat},   instLENat.le k j →     Eq (WalrasianAllOrNothing.sufProd d' counts k (instHAdd.hAdd j 1))       (instHMul.hMul (instHAdd.hAdd 1 (WalrasianAllOrNothing.cNat d' counts j))         (WalrasianAllOrNothing.sufProd d' counts k j))",
+      "WalrasianAllOrNothing.sum_valueMult_eq_n": "∀ {n : Nat} (M : WalrasianAllOrNothing.Market n),   Eq ((WalrasianAllOrNothing.valueSet M).sum fun v => WalrasianAllOrNothing.valueMult M v) n",
+      "WalrasianAllOrNothing.sum_weights_activate_nodup": "∀ {n : Nat} (w : Fin n → Nat) (xs : List (Fin n)),   xs.Nodup →     ∀ (on : Fin n → Bool),       (∀ (i : Fin n), List.instMembership.mem xs i → Eq (on i) Bool.false) →         Eq           (WalrasianAllOrNothing.activeWeight w             (WalrasianAllOrNothing.runFlips on (WalrasianAllOrNothing.activateList xs)))           (instHAdd.hAdd (WalrasianAllOrNothing.activeWeight w on) (List.map w xs).sum)",
+      "WalrasianAllOrNothing.sum_weights_botList": "∀ (d' : Nat) (counts : Fin d' → Nat) (b : Nat),   Eq (List.map (WalrasianAllOrNothing.buyerWeight d' counts b) (WalrasianAllOrNothing.botList d' counts b)).sum b",
+      "WalrasianAllOrNothing.sum_weights_lowerLeftList": "∀ (d' : Nat) (counts : Fin d' → Nat) (b j : Nat) (hj : instLENat.le j d'),   Eq     (List.map (WalrasianAllOrNothing.buyerWeight d' counts b)         (WalrasianAllOrNothing.lowerLeftList d' counts b j hj)).sum     (instHSub.hSub (WalrasianAllOrNothing.tierS d' counts b j) b)",
+      "WalrasianAllOrNothing.sum_weights_lowerRightList": "∀ (d' : Nat) (counts : Fin d' → Nat) (b j : Nat) (hj : instLENat.le j d'),   Eq     (List.map (WalrasianAllOrNothing.buyerWeight d' counts b)         (WalrasianAllOrNothing.lowerRightList d' counts b j hj)).sum     (instHSub.hSub (WalrasianAllOrNothing.tierS d' counts b j) b)",
+      "WalrasianAllOrNothing.sum_weights_nodup": "∀ {n : Nat} (w : Fin n → Nat) (xs : List (Fin n)),   xs.Nodup →     ∀ (on : Fin n → Bool),       (∀ (i : Fin n), List.instMembership.mem xs i → Eq (on i) Bool.true) →         Eq           (instHAdd.hAdd             (WalrasianAllOrNothing.activeWeight w               (WalrasianAllOrNothing.runFlips on (WalrasianAllOrNothing.deactivateList xs)))             (List.map w xs).sum)           (WalrasianAllOrNothing.activeWeight w on)",
+      "WalrasianAllOrNothing.sum_weights_step2List": "∀ (d' : Nat) (counts : Fin d' → Nat) (b j : Nat) (hj : instLENat.le j d'),   Eq (List.map (WalrasianAllOrNothing.buyerWeight d' counts b) (WalrasianAllOrNothing.step2List d' counts b j hj)).sum     (WalrasianAllOrNothing.tierS d' counts b j)",
+      "WalrasianAllOrNothing.sum_weights_step4List": "∀ (d' : Nat) (counts : Fin d' → Nat) (b j : Nat) (hj : instLENat.le j d'),   Eq (List.map (WalrasianAllOrNothing.buyerWeight d' counts b) (WalrasianAllOrNothing.step4List d' counts b j hj)).sum     (WalrasianAllOrNothing.tierS d' counts b j)",
+      "WalrasianAllOrNothing.tieRequest_eq_demand_of_le_supply": "∀ {n : Nat} (M : WalrasianAllOrNothing.Market n) (i : Fin n) (p : Real),   instLENat.le (WalrasianAllOrNothing.tieRequest M i p) M.supply →     Eq (WalrasianAllOrNothing.tieRequest M i p) (WalrasianAllOrNothing.demand M i p)",
+      "WalrasianAllOrNothing.tierS_ge_b": "∀ (d' : Nat) (counts : Fin d' → Nat) (b j : Nat), instLENat.le b (WalrasianAllOrNothing.tierS d' counts b j)",
+      "WalrasianAllOrNothing.tierValNat_strictMono": "∀ (d' : Nat) (counts : Fin d' → Nat) (b : Nat), StrictMono (WalrasianAllOrNothing.tierValNat d' counts b)",
+      "WalrasianAllOrNothing.tierW_pos": "∀ (d' : Nat) (counts : Fin d' → Nat) (b : Nat) {j : Nat},   instLENat.le 1 j → instLENat.le 1 (WalrasianAllOrNothing.tierW d' counts b j)",
+      "WalrasianAllOrNothing.tierW_strictMono": "∀ (d' : Nat) (counts : Fin d' → Nat) (b : Nat), StrictMono (WalrasianAllOrNothing.tierW d' counts b)",
+      "WalrasianAllOrNothing.totalPairs_eq_sum": "∀ (d' : Nat) (counts : Fin d' → Nat),   Eq (WalrasianAllOrNothing.totalPairs d' counts) (Finset.univ.sum fun j => counts j)",
+      "WalrasianAllOrNothing.totalProd_eq_one_add_sum": "∀ {n : Nat} (M : WalrasianAllOrNothing.Market n),   Eq (WalrasianAllOrNothing.totalProd M)     (instHAdd.hAdd 1       ((WalrasianAllOrNothing.valueSet M).sum fun v =>         instHMul.hMul (WalrasianAllOrNothing.valueMult M v) (WalrasianAllOrNothing.tierProd M v)))",
+      "WalrasianAllOrNothing.two_le_activeWeight": "∀ {n : Nat} {w : Fin n → Nat},   (∀ (i : Fin n), instLENat.le 1 (w i)) →     ∀ {on : Fin n → Bool} {i₁ i₂ : Fin n},       Ne i₁ i₂ → Eq (on i₁) Bool.true → Eq (on i₂) Bool.true → instLENat.le 2 (WalrasianAllOrNothing.activeWeight w on)",
+      "WalrasianAllOrNothing.two_le_totalProd": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M → instLENat.le 2 (WalrasianAllOrNothing.totalProd M)",
+      "WalrasianAllOrNothing.upCrossing_step_is_entry": "∀ {n L : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {states : Fin (instHAdd.hAdd L 1) → Fin n → Real} {movers : Fin L → Fin n},       WalrasianAllOrNothing.IsImprovePath M states movers →         ∀ {a : Real} {t : Fin L},           And (Real.instLE.le (WalrasianAllOrNothing.aonPrice M (states t.castSucc)) a)               (Real.instLT.lt a (WalrasianAllOrNothing.aonPrice M (states t.succ))) →             And (Eq (WalrasianAllOrNothing.aonAlloc M (states t.castSucc) (movers t)) 0)               (And (instLTNat.lt 0 (WalrasianAllOrNothing.aonAlloc M (states t.succ) (movers t)))                 (And                   (Real.instLE.le (states t.castSucc (movers t)) (WalrasianAllOrNothing.aonPrice M (states t.castSucc)))                   (And                     (Real.instLE.le (WalrasianAllOrNothing.aonPrice M (states t.castSucc))                       (WalrasianAllOrNothing.aonPrice M (states t.succ)))                     (And (Real.instLE.le (WalrasianAllOrNothing.aonPrice M (states t.succ)) (states t.succ (movers t)))                       (And (Real.instLT.lt (states t.castSucc (movers t)) (states t.succ (movers t)))                         (Real.instLT.lt (WalrasianAllOrNothing.aonPrice M (states t.succ)) (M.value (movers t))))))))",
+      "WalrasianAllOrNothing.upCrossings_le_sum_buyers": "∀ {n L : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {states : Fin (instHAdd.hAdd L 1) → Fin n → Real} {movers : Fin L → Fin n},       WalrasianAllOrNothing.IsImprovePath M states movers →         ∀ (a : Real),           instLENat.le (WalrasianAllOrNothing.upCrossings M states a)             ((Finset.filter (fun v => Real.instLT.lt a v) (WalrasianAllOrNothing.valueSet M)).sum fun v =>               instHMul.hMul (WalrasianAllOrNothing.valueMult M v)                 (instHAdd.hAdd 1 (WalrasianAllOrNothing.upCrossings M states v)))",
+      "WalrasianAllOrNothing.validFlips_activateList": "∀ {n : Nat} {w val : Fin n → Nat} {i₁ i₂ : Fin n} (xs : List (Fin n)),   xs.Nodup →     ∀ (on : Fin n → Bool),       Eq (on i₁) Bool.true →         Eq (on i₂) Bool.true →           (∀ (i : Fin n), List.instMembership.mem xs i → Ne i i₁) →             (∀ (i : Fin n), List.instMembership.mem xs i → Ne i i₂) →               (∀ (i : Fin n), List.instMembership.mem xs i → Eq (on i) Bool.false) →                 (∀ (i : Fin n),                     List.instMembership.mem xs i →                       instLTNat.lt (instHAdd.hAdd (WalrasianAllOrNothing.activeWeight w on) (List.map w xs).sum)                         (val i)) →                   And (WalrasianAllOrNothing.ValidFlips w val i₁ i₂ on (WalrasianAllOrNothing.activateList xs))                     (And                       (∀ (a : Nat),                         Or (instLTNat.lt a (WalrasianAllOrNothing.activeWeight w on))                             (instLENat.le (instHAdd.hAdd (WalrasianAllOrNothing.activeWeight w on) (List.map w xs).sum)                               a) →                           And (Eq (WalrasianAllOrNothing.flipUp w a on (WalrasianAllOrNothing.activateList xs)) 0)                             (Eq (WalrasianAllOrNothing.flipDown w a on (WalrasianAllOrNothing.activateList xs)) 0))                       (∀ (P : Nat → Prop),                         (∀ (W : Nat),                             instLENat.le (WalrasianAllOrNothing.activeWeight w on) W →                               instLENat.le W                                   (instHAdd.hAdd (WalrasianAllOrNothing.activeWeight w on) (List.map w xs).sum) →                                 P W) →                           WalrasianAllOrNothing.FlipsAllMasks (fun m => P (WalrasianAllOrNothing.activeWeight w m)) on                             (WalrasianAllOrNothing.activateList xs)))",
+      "WalrasianAllOrNothing.validFlips_append": "∀ {n : Nat} {w val : Fin n → Nat} {i₁ i₂ : Fin n} {on : Fin n → Bool} {s₁ s₂ : List (Prod (Fin n) Bool)},   WalrasianAllOrNothing.ValidFlips w val i₁ i₂ on s₁ →     WalrasianAllOrNothing.ValidFlips w val i₁ i₂ (WalrasianAllOrNothing.runFlips on s₁) s₂ →       WalrasianAllOrNothing.ValidFlips w val i₁ i₂ on (instHAppendOfAppend.hAppend s₁ s₂)",
+      "WalrasianAllOrNothing.validFlips_deactivateList": "∀ {n : Nat} {w val : Fin n → Nat} {i₁ i₂ : Fin n} (xs : List (Fin n)),   xs.Nodup →     ∀ (on : Fin n → Bool),       Eq (on i₁) Bool.true →         Eq (on i₂) Bool.true →           (∀ (i : Fin n), List.instMembership.mem xs i → Ne i i₁) →             (∀ (i : Fin n), List.instMembership.mem xs i → Ne i i₂) →               (∀ (i : Fin n), List.instMembership.mem xs i → Eq (on i) Bool.true) →                 (∀ (i : Fin n),                     List.instMembership.mem xs i →                       instLTNat.lt (instHAdd.hAdd (val i) (List.map w xs).sum)                         (WalrasianAllOrNothing.activeWeight w on)) →                   And (WalrasianAllOrNothing.ValidFlips w val i₁ i₂ on (WalrasianAllOrNothing.deactivateList xs))                     (And                       (∀ (a : Nat),                         Or                             (instLTNat.lt a                               (instHSub.hSub (WalrasianAllOrNothing.activeWeight w on) (List.map w xs).sum))                             (instLENat.le (WalrasianAllOrNothing.activeWeight w on) a) →                           And (Eq (WalrasianAllOrNothing.flipUp w a on (WalrasianAllOrNothing.deactivateList xs)) 0)                             (Eq (WalrasianAllOrNothing.flipDown w a on (WalrasianAllOrNothing.deactivateList xs)) 0))                       (∀ (P : Nat → Prop),                         (∀ (W : Nat),                             instLENat.le (instHSub.hSub (WalrasianAllOrNothing.activeWeight w on) (List.map w xs).sum)                                 W →                               instLENat.le W (WalrasianAllOrNothing.activeWeight w on) → P W) →                           WalrasianAllOrNothing.FlipsAllMasks (fun m => P (WalrasianAllOrNothing.activeWeight w m)) on                             (WalrasianAllOrNothing.deactivateList xs)))",
+      "WalrasianAllOrNothing.validFlips_end_perm": "∀ {n : Nat} {w val : Fin n → Nat} {i₁ i₂ : Fin n} {on : Fin n → Bool} {steps : List (Prod (Fin n) Bool)},   WalrasianAllOrNothing.ValidFlips w val i₁ i₂ on steps →     And (Eq (WalrasianAllOrNothing.runFlips on steps i₁) Bool.true)       (Eq (WalrasianAllOrNothing.runFlips on steps i₂) Bool.true)",
+      "WalrasianAllOrNothing.validFlips_scale_invariance": "∀ {n : Nat} {w₀ val₀ off : Fin n → Nat} {s : Nat},   instLENat.le 1 s →     (∀ (i : Fin n), instLTNat.lt (off i) s) →       ∀ {i₁ i₂ : Fin n} (init : Fin n → Bool) (steps : List (Prod (Fin n) Bool)),         WalrasianAllOrNothing.ValidFlips w₀ val₀ i₁ i₂ init steps →           WalrasianAllOrNothing.FlipsAllMasks               (fun m => ∀ (q : Fin n), Ne (WalrasianAllOrNothing.activeWeight w₀ m) (val₀ q)) init steps →             have w₁ := fun i => instHMul.hMul s (w₀ i);             have val₁ := fun i => instHAdd.hAdd (instHMul.hMul s (val₀ i)) (off i);             And (WalrasianAllOrNothing.ValidFlips w₁ val₁ i₁ i₂ init steps)               (∀ (q : Fin n),                 Eq (WalrasianAllOrNothing.flipDown w₁ (val₁ q) init steps)                   (WalrasianAllOrNothing.flipDown w₀ (val₀ q) init steps))",
+      "WalrasianAllOrNothing.validFlips_to_improvePath": "∀ {n : Nat},   instLTNat.lt 0 n →     ∀ {w : Fin n → Nat},       (∀ (i : Fin n), instLENat.le 1 (w i)) →         ∀ (val : Fin n → Nat) (capTie : Bool) {i₁ i₂ : Fin n},           Ne i₁ i₂ →             ∀ (init : Fin n → Bool) (steps : List (Prod (Fin n) Bool)),               WalrasianAllOrNothing.ValidFlips w val i₁ i₂ init steps →                 have M := WalrasianAllOrNothing.weightMarket w val capTie;                 Exists fun states =>                   Exists fun movers =>                     And (WalrasianAllOrNothing.IsImprovePath M states movers)                       (And (WalrasianAllOrNothing.UsesTwoIntBids states)                         (And (WalrasianAllOrNothing.NoTiesOnPath M states)                           (And                             (∀ (a : Nat),                               Eq (WalrasianAllOrNothing.upCrossings M states a.cast)                                 (WalrasianAllOrNothing.flipUp w a init steps))                             (And                               (∀ (a : Nat),                                 Eq (WalrasianAllOrNothing.downCrossings M states a.cast)                                   (WalrasianAllOrNothing.flipDown w a init steps))                               (∀ (i : Fin n),                                 Eq (WalrasianAllOrNothing.decRunCount states movers i)                                   (WalrasianAllOrNothing.flipDecs i steps))))))",
+      "WalrasianAllOrNothing.weightMarket_activate_step": "∀ {n : Nat},   instLTNat.lt 0 n →     ∀ {w : Fin n → Nat},       (∀ (i : Fin n), instLENat.le 1 (w i)) →         ∀ (val : Fin n → Nat) (capTie : Bool) {on : Fin n → Bool} {i₁ i₂ : Fin n},           Ne i₁ i₂ →             Eq (on i₁) Bool.true →               Eq (on i₂) Bool.true →                 ∀ (i : Fin n),                   Eq (on i) Bool.false →                     instLTNat.lt (instHAdd.hAdd (WalrasianAllOrNothing.activeWeight w on) (w i)) (val i) →                       WalrasianAllOrNothing.IsStrictImproveStep (WalrasianAllOrNothing.weightMarket w val capTie)                         (WalrasianAllOrNothing.activeBid w on)                         (WalrasianAllOrNothing.activeBid w (Function.update on i Bool.true)) i",
+      "WalrasianAllOrNothing.weightMarket_deactivate_step": "∀ {n : Nat},   instLTNat.lt 0 n →     ∀ {w : Fin n → Nat},       (∀ (i : Fin n), instLENat.le 1 (w i)) →         ∀ (val : Fin n → Nat) (capTie : Bool) {on : Fin n → Bool} {i₁ i₂ : Fin n},           Ne i₁ i₂ →             Eq (on i₁) Bool.true →               Eq (on i₂) Bool.true →                 ∀ (i : Fin n),                   Ne i i₁ →                     Ne i i₂ →                       Eq (on i) Bool.true →                         instLTNat.lt (val i) (WalrasianAllOrNothing.activeWeight w on) →                           WalrasianAllOrNothing.IsStrictImproveStep (WalrasianAllOrNothing.weightMarket w val capTie)                             (WalrasianAllOrNothing.activeBid w on)                             (WalrasianAllOrNothing.activeBid w (Function.update on i Bool.false)) i",
+      "WalrasianAllOrNothing.weightMarket_isUnitTickInt": "∀ {n : Nat} (w val : Fin n → Nat) (capTie : Bool),   WalrasianAllOrNothing.IsUnitTickIntMarket (WalrasianAllOrNothing.weightMarket w val capTie)",
+      "WalrasianAllOrNothing.weightMarket_outcome": "∀ {n : Nat},   instLTNat.lt 0 n →     ∀ {w : Fin n → Nat},       (∀ (i : Fin n), instLENat.le 1 (w i)) →         ∀ (val : Fin n → Nat) (capTie : Bool) {on : Fin n → Bool} {i₁ i₂ : Fin n},           Ne i₁ i₂ →             Eq (on i₁) Bool.true →               Eq (on i₂) Bool.true →                 have M := WalrasianAllOrNothing.weightMarket w val capTie;                 have s := WalrasianAllOrNothing.activeBid w on;                 have W := WalrasianAllOrNothing.activeWeight w on;                 And (Eq (WalrasianAllOrNothing.minEFIndex M s) W)                   (And (Eq (WalrasianAllOrNothing.aonPrice M s) W.cast)                     (And (∀ (i : Fin n), Ne (s i) (WalrasianAllOrNothing.aonPrice M s))                       (And (∀ (i : Fin n), Eq (on i) Bool.true → instLTNat.lt 0 (WalrasianAllOrNothing.aonAlloc M s i))                         (∀ (i : Fin n), Eq (on i) Bool.false → Eq (WalrasianAllOrNothing.aonAlloc M s i) 0))))",
+      "WalrasianAllOrNothing.weightMarket_valid": "∀ {n : Nat},   instLTNat.lt 0 n →     ∀ (w : Fin n → Nat),       (∀ (i : Fin n), instLENat.le 1 (w i)) →         ∀ (val : Fin n → Nat) (capTie : Bool),           WalrasianAllOrNothing.ValidMarket (WalrasianAllOrNothing.weightMarket w val capTie)",
+      "WalrasianAllOrNothing.weight_lt_activeWeight_of_two_active": "∀ {n : Nat} {w : Fin n → Nat},   (∀ (i : Fin n), instLENat.le 1 (w i)) →     ∀ {on : Fin n → Bool} {i₁ i₂ : Fin n},       Ne i₁ i₂ →         Eq (on i₁) Bool.true →           Eq (on i₂) Bool.true →             ∀ (i : Fin n),               Eq (on i) Bool.true → instLENat.le (instHAdd.hAdd (w i) 1) (WalrasianAllOrNothing.activeWeight w on)",
+      "WalrasianAllOrNothing.winning_bids_same_outcome": "∀ {n : Nat} {M : WalrasianAllOrNothing.Market n},   WalrasianAllOrNothing.ValidMarket M →     ∀ {s₁ s₂ : Fin n → Real} {i : Fin n},       (∀ (j : Fin n), Ne j i → Eq (s₂ j) (s₁ j)) →         instLTNat.lt 0 (WalrasianAllOrNothing.aonAlloc M s₁ i) →           instLTNat.lt 0 (WalrasianAllOrNothing.aonAlloc M s₂ i) →             And (Eq (WalrasianAllOrNothing.aonPrice M s₁) (WalrasianAllOrNothing.aonPrice M s₂))               (And (Eq (WalrasianAllOrNothing.aonAlloc M s₁ i) (WalrasianAllOrNothing.aonAlloc M s₂ i))                 (Eq (WalrasianAllOrNothing.aonUtility M s₁ i) (WalrasianAllOrNothing.aonUtility M s₂ i)))"
+    },
+    "verify_axiom_queries_count": 134,
+    "trusted_definition_surface": [
+      "WalrasianAllOrNothing.FlipsAllMasks (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.FlipsAllMasks._f (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.IsAttainableDownCount (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.IsEnvyFreePrice (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.IsImprovePath (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.IsImprovePath._proof_1 (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.IsPureNashEquilibrium (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.IsStrictBestResponseStep (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.IsStrictImproveStep (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.IsUnitTickIntMarket (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.Market (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.Market.budget (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.Market.capTie (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.Market.mk (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.Market.supply (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.Market.tick (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.Market.value (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.NoTiesOnPath (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.NonnegBids (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.UsesTwoIntBids (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.ValidFlips (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.ValidFlips._f (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.ValidFlips.match_1 (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.ValidMarket (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.activateList (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.activeBid (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.activeWeight (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.aonAlloc (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.aonPrice (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.aonUtility (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.balMask (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.balWeight (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.bidCode (WalrasianAllOrNothing.PathBound)",
+      "WalrasianAllOrNothing.botIdx (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.botIdx._proof_2 (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.botList (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.buyerValNat (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.buyerWeight (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.cNat (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.cPref (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.cPref._f (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.cPref.match_1 (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.deactivateList (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.decRunCount (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.demand (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.downCrossings (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.extraIdx (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.extraIdx._proof_2 (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.flipDecs (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.flipDown (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.flipDown._f (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.flipUp (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.flipUp._f (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.fullSharpSteps (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.gridPrice (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.incRunCount (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.initMask (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.initSteps (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.leftIdx (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.leftIdx._proof_2 (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.lowCount (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.lowerLeftList (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.lowerRightList (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.lowerRightList._proof_1 (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.maxDownwardCrossings (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.maxGridIndex (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.minEFIndex (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.orderSteps (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.orderSteps._f (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.orderSteps._proof_7 (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.orderSteps.match_1 (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.pairTier (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.perm0Idx (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.perm0Idx._proof_2 (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.perm1Idx (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.perm1Idx._proof_2 (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.rawDemand (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.rightIdx (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.rightIdx._proof_2 (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.runFlips (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.scanTies (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.scanTies._f (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.scanTies.match_1 (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.setSideBelow (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.step2List (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.step4List (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.sufProd (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.tieRequest (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.tierProd (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.tierS (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.tierValNat (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.tierW (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.tierWS (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.tierWS._f (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.totBuyers (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.totalDownCrossings (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.totalPairs (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.totalProd (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.totalUpCrossings (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.totalWeight (WalrasianAllOrNothing.Tightness)",
+      "WalrasianAllOrNothing.upCrossings (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.valueMult (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.valueSet (WalrasianAllOrNothing.Defs)",
+      "WalrasianAllOrNothing.weightMarket (WalrasianAllOrNothing.Tightness)"
+    ],
+    "custom_definition_count": 104,
+    "spec_comparator_checked": 49,
+    "spec_comparator_theorems_checked": 8,
+    "spec_comparator_definitions_checked": 41,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "WalrasianAllOrNothing.strictImprove_is_strictBestResponse": "∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n), WalrasianAllOrNothing.ValidMarket M → ∀ (s s' : Fin n → ℝ) (i : Fin n), WalrasianAllOrNothing.IsStrictImproveStep M s s' i → WalrasianAllOrNothing.IsStrictBestResponseStep M s s' i ∧ (WalrasianAllOrNothing.aonAlloc M s i = 0 ∧ 0 < WalrasianAllOrNothing.aonAlloc M s' i ∧ s i ≤ WalrasianAllOrNothing.aonPrice M s ∧ WalrasianAllOrNothing.aonPrice M s ≤ WalrasianAllOrNothing.aonPrice M s' ∧ WalrasianAllOrNothing.aonPrice M s' ≤ s' i ∧ s i < s' i ∧ WalrasianAllOrNothing.aonPrice M s' < M.value i ∨ 0 < WalrasianAllOrNothing.aonAlloc M s i ∧ WalrasianAllOrNothing.aonAlloc M s' i = 0 ∧ s' i ≤ WalrasianAllOrNothing.aonPrice M s' ∧ WalrasianAllOrNothing.aonPrice M s' ≤ WalrasianAllOrNothing.aonPrice M s ∧ WalrasianAllOrNothing.aonPrice M s ≤ s i ∧ s' i < s i ∧ M.value i < WalrasianAllOrNothing.aonPrice M s)",
+      "WalrasianAllOrNothing.threshold_crossings_le": "∀ {n L : ℕ} (M : WalrasianAllOrNothing.Market n), WalrasianAllOrNothing.ValidMarket M → ∀ (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n), WalrasianAllOrNothing.IsImprovePath M states movers → ∀ (a : ℝ), WalrasianAllOrNothing.upCrossings M states a + 1 ≤ WalrasianAllOrNothing.tierProd M a ∧ WalrasianAllOrNothing.downCrossings M states a ≤ WalrasianAllOrNothing.tierProd M a",
+      "WalrasianAllOrNothing.total_crossings_le": "∀ {n L : ℕ} (M : WalrasianAllOrNothing.Market n), WalrasianAllOrNothing.ValidMarket M → ∀ (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n), WalrasianAllOrNothing.IsImprovePath M states movers → WalrasianAllOrNothing.totalDownCrossings M states + 1 ≤ WalrasianAllOrNothing.totalProd M ∧ WalrasianAllOrNothing.totalUpCrossings M states + n + 1 ≤ WalrasianAllOrNothing.totalProd M",
+      "WalrasianAllOrNothing.buyer_runs_le": "∀ {n L : ℕ} (M : WalrasianAllOrNothing.Market n), WalrasianAllOrNothing.ValidMarket M → ∀ (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n), WalrasianAllOrNothing.IsImprovePath M states movers → ∀ (i : Fin n), WalrasianAllOrNothing.incRunCount states movers i ≤ WalrasianAllOrNothing.tierProd M (M.value i) ∧ WalrasianAllOrNothing.decRunCount states movers i ≤ WalrasianAllOrNothing.tierProd M (M.value i)",
+      "WalrasianAllOrNothing.path_length_le_and_nash_termination": "∀ {n : ℕ} (M : WalrasianAllOrNothing.Market n), WalrasianAllOrNothing.ValidMarket M → 1 ≤ WalrasianAllOrNothing.maxGridIndex M ∧ 2 ≤ WalrasianAllOrNothing.totalProd M ∧ (∀ (L : ℕ) (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n), WalrasianAllOrNothing.IsImprovePath M states movers → L ≤ 2 * WalrasianAllOrNothing.maxGridIndex M * (WalrasianAllOrNothing.totalProd M - 1)) ∧ ∀ (s₀ : Fin n → ℝ), WalrasianAllOrNothing.NonnegBids s₀ → ∃ (L : ℕ) (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n), WalrasianAllOrNothing.IsImprovePath M states movers ∧ states 0 = s₀ ∧ L ≤ 2 * WalrasianAllOrNothing.maxGridIndex M * (WalrasianAllOrNothing.totalProd M - 1) ∧ WalrasianAllOrNothing.IsPureNashEquilibrium M (states (Fin.last L))",
+      "WalrasianAllOrNothing.simultaneous_sharpness_construction": "∀ (d' : ℕ) (counts : Fin d' → ℕ),\n  (∀ (j : Fin d'), 1 ≤ counts j) →\n    ∀ (b : ℕ),\n      1 ≤ b →\n        ∀ (capTie : Bool),\n          have n₁ := b + 3 + ∑ j : Fin d', counts j;\n          have n := n₁ + ∑ j : Fin d', counts j;\n          ∃ (M : WalrasianAllOrNothing.Market n) (t : Fin (d' + 1) → ℝ) (L : ℕ) (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n), WalrasianAllOrNothing.ValidMarket M ∧ WalrasianAllOrNothing.IsUnitTickIntMarket M ∧ M.capTie = capTie ∧ StrictMono t ∧ WalrasianAllOrNothing.valueSet M = Finset.image t Finset.univ ∧ WalrasianAllOrNothing.valueMult M (t 0) = n₁ ∧ (∀ (j : Fin d'), WalrasianAllOrNothing.valueMult M (t j.succ) = counts j) ∧ WalrasianAllOrNothing.IsImprovePath M states movers ∧ WalrasianAllOrNothing.UsesTwoIntBids states ∧ WalrasianAllOrNothing.NoTiesOnPath M states ∧ (∀ v ∈ WalrasianAllOrNothing.valueSet M, WalrasianAllOrNothing.upCrossings M states v + 1 = WalrasianAllOrNothing.tierProd M v ∧ WalrasianAllOrNothing.downCrossings M states v = WalrasianAllOrNothing.tierProd M v) ∧ WalrasianAllOrNothing.totalDownCrossings M states + 1 = WalrasianAllOrNothing.totalProd M ∧ WalrasianAllOrNothing.totalUpCrossings M states + n + 1 = WalrasianAllOrNothing.totalProd M ∧ (∀ (i : Fin n), t 0 < M.value i → WalrasianAllOrNothing.decRunCount states movers i = WalrasianAllOrNothing.tierProd M (M.value i)) ∧ b ≤ {i : Fin n | M.value i = t 0 ∧ WalrasianAllOrNothing.decRunCount states movers i = WalrasianAllOrNothing.tierProd M (t 0)}.card",
+      "WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper": "∀ (n d : ℕ), 1 ≤ d → d ≤ n → WalrasianAllOrNothing.IsAttainableDownCount n d (WalrasianAllOrNothing.maxDownwardCrossings n d) ∧ (∀ (c : ℕ), WalrasianAllOrNothing.IsAttainableDownCount n d c → c ≤ WalrasianAllOrNothing.maxDownwardCrossings n d) ∧ ↑(1 + WalrasianAllOrNothing.maxDownwardCrossings n d) ≤ (1 + ↑n / ↑d) ^ d",
+      "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower": "∀ (n d : ℕ),\n  8 ≤ n →\n    1 ≤ d →\n      d ≤ n →\n        have r := min d (n / 4);\n        have k := n / (4 * r);\n        (∃ (M : WalrasianAllOrNothing.Market n) (L : ℕ) (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n), WalrasianAllOrNothing.ValidMarket M ∧ WalrasianAllOrNothing.IsUnitTickIntMarket M ∧ (WalrasianAllOrNothing.valueSet M).card = d ∧ WalrasianAllOrNothing.IsImprovePath M states movers ∧ WalrasianAllOrNothing.UsesTwoIntBids states ∧ WalrasianAllOrNothing.NoTiesOnPath M states ∧ (1 + k) ^ r ≤ 1 + WalrasianAllOrNothing.totalDownCrossings M states) ∧ (1 + k) ^ r ≤ 1 + WalrasianAllOrNothing.maxDownwardCrossings n d ∧ ↑d / 64 * Real.log (1 + ↑n / ↑d) ≤ Real.log (1 + ↑(WalrasianAllOrNothing.maxDownwardCrossings n d)) ∧ Real.log (1 + ↑(WalrasianAllOrNothing.maxDownwardCrossings n d)) ≤ ↑d * Real.log (1 + ↑n / ↑d) ∧ (8 * d ≤ n → (↑n / (8 * ↑d)) ^ d ≤ 1 + ↑(WalrasianAllOrNothing.maxDownwardCrossings n d) ∧ 1 + ↑(WalrasianAllOrNothing.maxDownwardCrossings n d) ≤ (2 * ↑n / ↑d) ^ d)"
+    },
+    "statement_sha256": {
+      "WalrasianAllOrNothing.strictImprove_is_strictBestResponse": "0fa96096eacdece2c2248f519846a07683bdad23c57dd81f38cdd84496bf300d",
+      "WalrasianAllOrNothing.threshold_crossings_le": "ff592423b0f1269d83cffa5e2cfa08b87c7244d315d60a3f9e86428329f8ad49",
+      "WalrasianAllOrNothing.total_crossings_le": "02eaa90cce332619c50dd80e51a3ae89d68db5f3b2c365667c5dd6c875b0a4ec",
+      "WalrasianAllOrNothing.buyer_runs_le": "9a74cdb9d8827869889f9d21b98919538e4cc23f7a6a563eac817dae22dddb96",
+      "WalrasianAllOrNothing.path_length_le_and_nash_termination": "d52f961e432e0d8dd297dea990a9d131458601e651c5dbf9b9247c5912e37640",
+      "WalrasianAllOrNothing.simultaneous_sharpness_construction": "74800c3d345ded94479c2f29b37af801e7c3727b11d386ef50672862910d504e",
+      "WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper": "6a427cf286d9487c85012267db8acc85bce7af67e9d4ce7c6a12a70e33097f49",
+      "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower": "846564ab29c7c8ebe4ab2eb3bb65da89323ab88b5bea3b3e26e0ba9b63709764"
+    },
+    "binders": {
+      "WalrasianAllOrNothing.strictImprove_is_strictBestResponse": 7,
+      "WalrasianAllOrNothing.threshold_crossings_le": 8,
+      "WalrasianAllOrNothing.total_crossings_le": 7,
+      "WalrasianAllOrNothing.buyer_runs_le": 8,
+      "WalrasianAllOrNothing.path_length_le_and_nash_termination": 3,
+      "WalrasianAllOrNothing.simultaneous_sharpness_construction": 6,
+      "WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper": 4,
+      "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower": 5
+    },
+    "witness_coverage": {
+      "WalrasianAllOrNothing.strictImprove_is_strictBestResponse": "required",
+      "WalrasianAllOrNothing.threshold_crossings_le": "required",
+      "WalrasianAllOrNothing.total_crossings_le": "required",
+      "WalrasianAllOrNothing.buyer_runs_le": "required",
+      "WalrasianAllOrNothing.path_length_le_and_nash_termination": "required",
+      "WalrasianAllOrNothing.simultaneous_sharpness_construction": "required",
+      "WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper": "required",
+      "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower": "required"
+    },
+    "nonvacuity": {
+      "WalrasianAllOrNothing.strictImprove_is_strictBestResponse": "∃ (n : ℕ) (M : WalrasianAllOrNothing.Market n) (_ : WalrasianAllOrNothing.ValidMarket M) (s : Fin n → ℝ) (s' : Fin n → ℝ) (i : Fin n) (_ : WalrasianAllOrNothing.IsStrictImproveStep M s s' i), True",
+      "WalrasianAllOrNothing.threshold_crossings_le": "∃ (n : ℕ) (L : ℕ) (M : WalrasianAllOrNothing.Market n) (_ : WalrasianAllOrNothing.ValidMarket M) (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n) (_ : WalrasianAllOrNothing.IsImprovePath M states movers) (a : ℝ), True",
+      "WalrasianAllOrNothing.total_crossings_le": "∃ (n : ℕ) (L : ℕ) (M : WalrasianAllOrNothing.Market n) (_ : WalrasianAllOrNothing.ValidMarket M) (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n) (_ : WalrasianAllOrNothing.IsImprovePath M states movers), True",
+      "WalrasianAllOrNothing.buyer_runs_le": "∃ (n : ℕ) (L : ℕ) (M : WalrasianAllOrNothing.Market n) (_ : WalrasianAllOrNothing.ValidMarket M) (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n) (_ : WalrasianAllOrNothing.IsImprovePath M states movers) (i : Fin n), True",
+      "WalrasianAllOrNothing.path_length_le_and_nash_termination": "∃ (n : ℕ) (M : WalrasianAllOrNothing.Market n) (_ : WalrasianAllOrNothing.ValidMarket M), True",
+      "WalrasianAllOrNothing.simultaneous_sharpness_construction": "∃ (d' : ℕ) (counts : Fin d' → ℕ) (_ : ∀ (j : Fin d'), 1 ≤ counts j) (b : ℕ) (_ : 1 ≤ b) (capTie : Bool), True",
+      "WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper": "∃ (n : ℕ) (d : ℕ) (_ : 1 ≤ d) (_ : d ≤ n), True",
+      "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower": "∃ (n : ℕ) (d : ℕ) (_ : 8 ≤ n) (_ : 1 ≤ d) (_ : d ≤ n), True"
+    },
+    "witnesses": {
+      "WalrasianAllOrNothing.buyer_runs_le": [
+        "WalrasianAllOrNothing.Sanity.nonvac_buyer_runs_le"
+      ],
+      "WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper": [
+        "WalrasianAllOrNothing.Sanity.nonvac_maxDownwardCrossings_amgm_upper"
+      ],
+      "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower": [
+        "WalrasianAllOrNothing.Sanity.nonvac_maxDownwardCrossings_asymptotic_lower"
+      ],
+      "WalrasianAllOrNothing.path_length_le_and_nash_termination": [
+        "WalrasianAllOrNothing.Sanity.nonvac_path_length_le_and_nash_termination"
+      ],
+      "WalrasianAllOrNothing.simultaneous_sharpness_construction": [
+        "WalrasianAllOrNothing.Sanity.nonvac_simultaneous_sharpness_construction"
+      ],
+      "WalrasianAllOrNothing.strictImprove_is_strictBestResponse": [
+        "WalrasianAllOrNothing.Sanity.nonvac_strictImprove_is_strictBestResponse"
+      ],
+      "WalrasianAllOrNothing.threshold_crossings_le": [
+        "WalrasianAllOrNothing.Sanity.nonvac_threshold_crossings_le"
+      ],
+      "WalrasianAllOrNothing.total_crossings_le": [
+        "WalrasianAllOrNothing.Sanity.nonvac_total_crossings_le"
+      ]
+    },
+    "surface": [
+      "WalrasianAllOrNothing.Market",
+      "WalrasianAllOrNothing.Market.mk",
+      "WalrasianAllOrNothing.aonPrice",
+      "WalrasianAllOrNothing.minEFIndex",
+      "WalrasianAllOrNothing.gridPrice",
+      "WalrasianAllOrNothing.IsEnvyFreePrice",
+      "WalrasianAllOrNothing.demand",
+      "WalrasianAllOrNothing.rawDemand",
+      "WalrasianAllOrNothing.aonAlloc",
+      "WalrasianAllOrNothing.scanTies",
+      "WalrasianAllOrNothing.tieRequest",
+      "WalrasianAllOrNothing.IsStrictBestResponseStep",
+      "WalrasianAllOrNothing.aonUtility",
+      "WalrasianAllOrNothing.IsStrictImproveStep",
+      "WalrasianAllOrNothing.NonnegBids",
+      "WalrasianAllOrNothing.ValidMarket",
+      "WalrasianAllOrNothing.downCrossings",
+      "WalrasianAllOrNothing.tierProd",
+      "WalrasianAllOrNothing.valueMult",
+      "WalrasianAllOrNothing.valueSet",
+      "WalrasianAllOrNothing.upCrossings",
+      "WalrasianAllOrNothing.IsImprovePath",
+      "WalrasianAllOrNothing.totalUpCrossings",
+      "WalrasianAllOrNothing.totalProd",
+      "WalrasianAllOrNothing.totalDownCrossings",
+      "WalrasianAllOrNothing.decRunCount",
+      "WalrasianAllOrNothing.incRunCount",
+      "WalrasianAllOrNothing.IsPureNashEquilibrium",
+      "WalrasianAllOrNothing.maxGridIndex",
+      "WalrasianAllOrNothing.NoTiesOnPath",
+      "WalrasianAllOrNothing.UsesTwoIntBids",
+      "WalrasianAllOrNothing.IsUnitTickIntMarket",
+      "WalrasianAllOrNothing.maxDownwardCrossings",
+      "WalrasianAllOrNothing.IsAttainableDownCount"
+    ],
+    "domain_model_surface": [
+      "WalrasianAllOrNothing.Market",
+      "WalrasianAllOrNothing.aonPrice",
+      "WalrasianAllOrNothing.minEFIndex",
+      "WalrasianAllOrNothing.gridPrice",
+      "WalrasianAllOrNothing.IsEnvyFreePrice",
+      "WalrasianAllOrNothing.demand",
+      "WalrasianAllOrNothing.rawDemand",
+      "WalrasianAllOrNothing.aonAlloc",
+      "WalrasianAllOrNothing.scanTies",
+      "WalrasianAllOrNothing.tieRequest",
+      "WalrasianAllOrNothing.IsStrictBestResponseStep",
+      "WalrasianAllOrNothing.aonUtility",
+      "WalrasianAllOrNothing.IsStrictImproveStep",
+      "WalrasianAllOrNothing.NonnegBids",
+      "WalrasianAllOrNothing.ValidMarket",
+      "WalrasianAllOrNothing.downCrossings",
+      "WalrasianAllOrNothing.tierProd",
+      "WalrasianAllOrNothing.valueMult",
+      "WalrasianAllOrNothing.valueSet",
+      "WalrasianAllOrNothing.upCrossings",
+      "WalrasianAllOrNothing.IsImprovePath",
+      "WalrasianAllOrNothing.totalUpCrossings",
+      "WalrasianAllOrNothing.totalProd",
+      "WalrasianAllOrNothing.totalDownCrossings",
+      "WalrasianAllOrNothing.decRunCount",
+      "WalrasianAllOrNothing.incRunCount",
+      "WalrasianAllOrNothing.IsPureNashEquilibrium",
+      "WalrasianAllOrNothing.maxGridIndex",
+      "WalrasianAllOrNothing.NoTiesOnPath",
+      "WalrasianAllOrNothing.UsesTwoIntBids",
+      "WalrasianAllOrNothing.IsUnitTickIntMarket",
+      "WalrasianAllOrNothing.maxDownwardCrossings",
+      "WalrasianAllOrNothing.IsAttainableDownCount"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "WalrasianAllOrNothing.maxDownwardCrossings",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WalrasianAllOrNothing.maxDownwardCrossings_amgm_upper",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "WalrasianAllOrNothing.maxDownwardCrossings_asymptotic_lower",
+        "details": [
+          "Real.log"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "WalrasianAllOrNothing.maxGridIndex",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "WalrasianAllOrNothing.minEFIndex",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "WalrasianAllOrNothing.path_length_le_and_nash_termination",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "WalrasianAllOrNothing.rawDemand",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.IsImprovePath",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1",
+          "WalrasianAllOrNothing.Sanity.path1Movers"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.isImprovePath_neg",
+        "statement": "¬WalrasianAllOrNothing.IsImprovePath WalrasianAllOrNothing.Sanity.toyMarket1 (fun (x : Fin 2) => WalrasianAllOrNothing.Sanity.bidZero1) WalrasianAllOrNothing.Sanity.path1Movers"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.IsStrictImproveStep",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.isStrictImproveStep_neg",
+        "statement": "¬WalrasianAllOrNothing.IsStrictImproveStep WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidZero1 WalrasianAllOrNothing.Sanity.bidZero1 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.totalProd",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.totalProd_pos",
+        "statement": "WalrasianAllOrNothing.totalProd WalrasianAllOrNothing.Sanity.toyMarket1 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.upCrossings",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.path1States"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.upCrossings_neg",
+        "statement": "WalrasianAllOrNothing.upCrossings WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.path1States 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.IsUnitTickIntMarket",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.isUnitTickIntMarket_pos",
+        "statement": "WalrasianAllOrNothing.IsUnitTickIntMarket WalrasianAllOrNothing.Sanity.toyMarket1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.minEFIndex",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidTwo1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.toyMarket1_minEF_two",
+        "statement": "WalrasianAllOrNothing.minEFIndex WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidTwo1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.aonAlloc",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.toyMarket1_alloc_zero",
+        "statement": "WalrasianAllOrNothing.aonAlloc WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidZero1 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WalrasianAllOrNothing.Sanity.nonvac_maxDownwardCrossings_asymptotic_lower",
+        "statement": "∃ (n : ℕ) (d : ℕ) (_ : 8 ≤ n) (_ : 1 ≤ d) (_ : d ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.IsStrictBestResponseStep",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1",
+          "WalrasianAllOrNothing.Sanity.bidTwo1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.isStrictBestResponseStep_pos",
+        "statement": "WalrasianAllOrNothing.IsStrictBestResponseStep WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidZero1 WalrasianAllOrNothing.Sanity.bidTwo1 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.rawDemand"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.rawDemand_pos",
+        "statement": "WalrasianAllOrNothing.rawDemand 7 2 = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.totalUpCrossings",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.path1States"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.totalUpCrossings_pos",
+        "statement": "WalrasianAllOrNothing.totalUpCrossings WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.path1States = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.UsesTwoIntBids",
+          "WalrasianAllOrNothing.Sanity.path1States"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.usesTwoIntBids_pos",
+        "statement": "WalrasianAllOrNothing.UsesTwoIntBids WalrasianAllOrNothing.Sanity.path1States"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.scanTies",
+          "WalrasianAllOrNothing.Sanity.tieMarket2"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.scanTies_pos",
+        "statement": "(WalrasianAllOrNothing.scanTies (WalrasianAllOrNothing.Sanity.tieMarket2 true) (fun (x : Fin 2) => 1) 1 2).2 0 = 1 ∧ (WalrasianAllOrNothing.scanTies (WalrasianAllOrNothing.Sanity.tieMarket2 true) (fun (x : Fin 2) => 1) 1 2).2 1 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.valueMult",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.valueMult_neg",
+        "statement": "WalrasianAllOrNothing.valueMult WalrasianAllOrNothing.Sanity.toyMarket1 0 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.aonUtility",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidTwo1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.toyMarket1_util_two",
+        "statement": "WalrasianAllOrNothing.aonUtility WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidTwo1 0 = 8"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.minEFIndex",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.minEFIndex_neg",
+        "statement": "WalrasianAllOrNothing.minEFIndex WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidZero1 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.aonPrice",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidTwo1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.toyMarket1_price_two",
+        "statement": "WalrasianAllOrNothing.aonPrice WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidTwo1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.incRunCount",
+          "WalrasianAllOrNothing.Sanity.path1States",
+          "WalrasianAllOrNothing.Sanity.path1Movers"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.incRunCount_neg",
+        "statement": "WalrasianAllOrNothing.incRunCount WalrasianAllOrNothing.Sanity.path1States WalrasianAllOrNothing.Sanity.path1Movers 0 ≠ 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.IsStrictImproveStep",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1",
+          "WalrasianAllOrNothing.Sanity.bidTwo1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.toyMarket1_step",
+        "statement": "WalrasianAllOrNothing.IsStrictImproveStep WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidZero1 WalrasianAllOrNothing.Sanity.bidTwo1 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.demand",
+          "WalrasianAllOrNothing.Sanity.tieMarket2"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.demand_neg",
+        "statement": "WalrasianAllOrNothing.demand (WalrasianAllOrNothing.Sanity.tieMarket2 true) 0 1 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.IsEnvyFreePrice",
+          "WalrasianAllOrNothing.Sanity.tieMarket2"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.isEnvyFreePrice_neg",
+        "statement": "¬WalrasianAllOrNothing.IsEnvyFreePrice (WalrasianAllOrNothing.Sanity.tieMarket2 true) (fun (x : Fin 2) => 2) 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.NoTiesOnPath",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.noTiesOnPath_neg",
+        "statement": "¬WalrasianAllOrNothing.NoTiesOnPath WalrasianAllOrNothing.Sanity.toyMarket1 fun (x x_1 : Fin 1) => 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.IsStrictBestResponseStep",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidTwo1",
+          "WalrasianAllOrNothing.Sanity.bidZero1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.isStrictBestResponseStep_neg",
+        "statement": "¬WalrasianAllOrNothing.IsStrictBestResponseStep WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidTwo1 WalrasianAllOrNothing.Sanity.bidZero1 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.tieRequest",
+          "WalrasianAllOrNothing.Sanity.tieMarket2"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.tieRequest_neg",
+        "statement": "WalrasianAllOrNothing.tieRequest (WalrasianAllOrNothing.Sanity.tieMarket2 false) 0 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.incRunCount",
+          "WalrasianAllOrNothing.Sanity.path1States",
+          "WalrasianAllOrNothing.Sanity.path1Movers"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.incRunCount_pos",
+        "statement": "WalrasianAllOrNothing.incRunCount WalrasianAllOrNothing.Sanity.path1States WalrasianAllOrNothing.Sanity.path1Movers 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WalrasianAllOrNothing.Sanity.nonvac_maxDownwardCrossings_amgm_upper",
+        "statement": "∃ (n : ℕ) (d : ℕ) (_ : 1 ≤ d) (_ : d ≤ n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.valueSet",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.valueSet_neg",
+        "statement": "0 ∉ WalrasianAllOrNothing.valueSet WalrasianAllOrNothing.Sanity.toyMarket1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.minEFIndex",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.minEFIndex_pos",
+        "statement": "WalrasianAllOrNothing.minEFIndex WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidZero1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.aonAlloc",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.aonAlloc_neg",
+        "statement": "WalrasianAllOrNothing.aonAlloc WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidZero1 0 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.NoTiesOnPath",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.path1States"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.noTiesOnPath_pos",
+        "statement": "WalrasianAllOrNothing.NoTiesOnPath WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.path1States"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.aonUtility",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.aonUtility_neg",
+        "statement": "WalrasianAllOrNothing.aonUtility WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidZero1 0 ≠ 8"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.Market.capTie",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.market_neg",
+        "statement": "WalrasianAllOrNothing.Sanity.toyMarket1.capTie ≠ true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.totalUpCrossings",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.path1States"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.totalUpCrossings_neg",
+        "statement": "WalrasianAllOrNothing.totalUpCrossings WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.path1States ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.ValidMarket",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.toyMarket1_valid",
+        "statement": "WalrasianAllOrNothing.ValidMarket WalrasianAllOrNothing.Sanity.toyMarket1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.aonAlloc",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidTwo1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.aonAlloc_pos",
+        "statement": "WalrasianAllOrNothing.aonAlloc WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidTwo1 0 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.IsPureNashEquilibrium",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidTwo1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.isPureNashEquilibrium_pos",
+        "statement": "WalrasianAllOrNothing.IsPureNashEquilibrium WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidTwo1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.scanTies",
+          "WalrasianAllOrNothing.Sanity.tieMarket2"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.scanTies_neg",
+        "statement": "(WalrasianAllOrNothing.scanTies (WalrasianAllOrNothing.Sanity.tieMarket2 false) (fun (x : Fin 2) => 1) 1 2).2 0 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.Market",
+          "WalrasianAllOrNothing.ValidMarket",
+          "WalrasianAllOrNothing.IsImprovePath"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.nonvac_threshold_crossings_le",
+        "statement": "∃ (n : ℕ) (L : ℕ) (M : WalrasianAllOrNothing.Market n) (_ : WalrasianAllOrNothing.ValidMarket M) (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n) (_ : WalrasianAllOrNothing.IsImprovePath M states movers) (x : ℝ), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.Market",
+          "WalrasianAllOrNothing.ValidMarket",
+          "WalrasianAllOrNothing.IsImprovePath"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.nonvac_buyer_runs_le",
+        "statement": "∃ (n : ℕ) (L : ℕ) (M : WalrasianAllOrNothing.Market n) (_ : WalrasianAllOrNothing.ValidMarket M) (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n) (_ : WalrasianAllOrNothing.IsImprovePath M states movers) (x : Fin n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.demand",
+          "WalrasianAllOrNothing.Sanity.tieMarket2"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.demand_pos",
+        "statement": "WalrasianAllOrNothing.demand (WalrasianAllOrNothing.Sanity.tieMarket2 true) 0 1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.NonnegBids"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.nonnegBids_neg",
+        "statement": "¬WalrasianAllOrNothing.NonnegBids fun (x : Fin 1) => -1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.decRunCount",
+          "WalrasianAllOrNothing.Sanity.path1States",
+          "WalrasianAllOrNothing.Sanity.path1Movers"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.decRunCount_pos",
+        "statement": "WalrasianAllOrNothing.decRunCount WalrasianAllOrNothing.Sanity.path1States WalrasianAllOrNothing.Sanity.path1Movers 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.ValidMarket",
+          "WalrasianAllOrNothing.Sanity.badMarketZeroSupply"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.validMarket_neg",
+        "statement": "¬WalrasianAllOrNothing.ValidMarket WalrasianAllOrNothing.Sanity.badMarketZeroSupply"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.valueSet",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.valueSet_pos",
+        "statement": "WalrasianAllOrNothing.valueSet WalrasianAllOrNothing.Sanity.toyMarket1 = {5}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.gridPrice",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.gridPrice_pos",
+        "statement": "WalrasianAllOrNothing.gridPrice WalrasianAllOrNothing.Sanity.toyMarket1 3 = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.aonPrice",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidTwo1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.aonPrice_pos",
+        "statement": "WalrasianAllOrNothing.aonPrice WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidTwo1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.IsAttainableDownCount"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.isAttainableDownCount_neg",
+        "statement": "¬WalrasianAllOrNothing.IsAttainableDownCount 1 1 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.Market",
+          "WalrasianAllOrNothing.ValidMarket"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.nonvac_path_length_le_and_nash_termination",
+        "statement": "∃ (n : ℕ) (M : WalrasianAllOrNothing.Market n) (_ : WalrasianAllOrNothing.ValidMarket M), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.gridPrice",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.gridPrice_neg",
+        "statement": "WalrasianAllOrNothing.gridPrice WalrasianAllOrNothing.Sanity.toyMarket1 3 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.tierProd",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.tierProd_pos",
+        "statement": "WalrasianAllOrNothing.tierProd WalrasianAllOrNothing.Sanity.toyMarket1 0 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.IsAttainableDownCount"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.isAttainableDownCount_pos",
+        "statement": "WalrasianAllOrNothing.IsAttainableDownCount 1 1 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.NonnegBids",
+          "WalrasianAllOrNothing.Sanity.bidZero1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.nonnegBids_pos",
+        "statement": "WalrasianAllOrNothing.NonnegBids WalrasianAllOrNothing.Sanity.bidZero1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.totalProd",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.totalProd_neg",
+        "statement": "WalrasianAllOrNothing.totalProd WalrasianAllOrNothing.Sanity.toyMarket1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.UsesTwoIntBids"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.usesTwoIntBids_neg",
+        "statement": "¬WalrasianAllOrNothing.UsesTwoIntBids fun (r : Fin 3) (x : Fin 1) => ↑↑r"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.IsEnvyFreePrice",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.isEnvyFreePrice_pos",
+        "statement": "WalrasianAllOrNothing.IsEnvyFreePrice WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidZero1 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.ValidMarket",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.validMarket_pos",
+        "statement": "WalrasianAllOrNothing.ValidMarket WalrasianAllOrNothing.Sanity.toyMarket1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "WalrasianAllOrNothing.Sanity.nonvac_simultaneous_sharpness_construction",
+        "statement": "∃ (d' : ℕ) (counts : Fin d' → ℕ) (_ : ∀ (j : Fin d'), 1 ≤ counts j) (b : ℕ) (_ : 1 ≤ b) (x : Bool), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.aonUtility",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.toyMarket1_util_zero",
+        "statement": "WalrasianAllOrNothing.aonUtility WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidZero1 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.upCrossings",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.path1States"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.upCrossings_pos",
+        "statement": "WalrasianAllOrNothing.upCrossings WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.path1States 1 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.maxGridIndex",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.maxGridIndex_pos",
+        "statement": "WalrasianAllOrNothing.maxGridIndex WalrasianAllOrNothing.Sanity.toyMarket1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.Market.supply",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Market.tick"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.market_pos",
+        "statement": "WalrasianAllOrNothing.Sanity.toyMarket1.supply = 2 ∧ WalrasianAllOrNothing.Sanity.toyMarket1.tick = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.downCrossings",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.path1States"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.downCrossings_pos",
+        "statement": "WalrasianAllOrNothing.downCrossings WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.path1States 1 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.minEFIndex",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.toyMarket1_minEF_zero",
+        "statement": "WalrasianAllOrNothing.minEFIndex WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidZero1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.rawDemand"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.rawDemand_neg",
+        "statement": "WalrasianAllOrNothing.rawDemand 7 2 ≠ 4"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.valueMult",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.valueMult_pos",
+        "statement": "WalrasianAllOrNothing.valueMult WalrasianAllOrNothing.Sanity.toyMarket1 5 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.IsUnitTickIntMarket",
+          "WalrasianAllOrNothing.Market",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Market.mk",
+          "WalrasianAllOrNothing.Market.supply",
+          "WalrasianAllOrNothing.Market.budget",
+          "WalrasianAllOrNothing.Market.value",
+          "WalrasianAllOrNothing.Market.capTie"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.isUnitTickIntMarket_neg",
+        "statement": "¬WalrasianAllOrNothing.IsUnitTickIntMarket\n    (have __src := WalrasianAllOrNothing.Sanity.toyMarket1;\n    { supply := __src.supply, tick := 2, budget := __src.budget, value := __src.value, capTie := __src.capTie })"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.downCrossings",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.path1States"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.downCrossings_neg",
+        "statement": "WalrasianAllOrNothing.downCrossings WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.path1States 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.Market",
+          "WalrasianAllOrNothing.ValidMarket",
+          "WalrasianAllOrNothing.IsStrictImproveStep"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.nonvac_strictImprove_is_strictBestResponse",
+        "statement": "∃ (n : ℕ) (M : WalrasianAllOrNothing.Market n) (_ : WalrasianAllOrNothing.ValidMarket M) (s : Fin n → ℝ) (s' : Fin n → ℝ) (i : Fin n) (_ : WalrasianAllOrNothing.IsStrictImproveStep M s s' i), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.Market",
+          "WalrasianAllOrNothing.ValidMarket",
+          "WalrasianAllOrNothing.IsImprovePath"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.nonvac_total_crossings_le",
+        "statement": "∃ (n : ℕ) (L : ℕ) (M : WalrasianAllOrNothing.Market n) (_ : WalrasianAllOrNothing.ValidMarket M) (states : Fin (L + 1) → Fin n → ℝ) (movers : Fin L → Fin n) (_ : WalrasianAllOrNothing.IsImprovePath M states movers), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.aonPrice",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidTwo1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.aonPrice_neg",
+        "statement": "WalrasianAllOrNothing.aonPrice WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidTwo1 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.aonAlloc",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidTwo1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.toyMarket1_alloc_two",
+        "statement": "WalrasianAllOrNothing.aonAlloc WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidTwo1 0 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.maxGridIndex",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.maxGridIndex_neg",
+        "statement": "WalrasianAllOrNothing.maxGridIndex WalrasianAllOrNothing.Sanity.toyMarket1 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.tierProd",
+          "WalrasianAllOrNothing.Sanity.toyMarket1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.tierProd_neg",
+        "statement": "WalrasianAllOrNothing.tierProd WalrasianAllOrNothing.Sanity.toyMarket1 5 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.IsPureNashEquilibrium",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.isPureNashEquilibrium_neg",
+        "statement": "¬WalrasianAllOrNothing.IsPureNashEquilibrium WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidZero1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.IsStrictImproveStep",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1",
+          "WalrasianAllOrNothing.Sanity.bidTwo1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.isStrictImproveStep_pos",
+        "statement": "WalrasianAllOrNothing.IsStrictImproveStep WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidZero1 WalrasianAllOrNothing.Sanity.bidTwo1 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.IsImprovePath",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.path1States",
+          "WalrasianAllOrNothing.Sanity.path1Movers"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.isImprovePath_pos",
+        "statement": "WalrasianAllOrNothing.IsImprovePath WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.path1States WalrasianAllOrNothing.Sanity.path1Movers"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.decRunCount",
+          "WalrasianAllOrNothing.Sanity.path1States",
+          "WalrasianAllOrNothing.Sanity.path1Movers"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.decRunCount_neg",
+        "statement": "WalrasianAllOrNothing.decRunCount WalrasianAllOrNothing.Sanity.path1States WalrasianAllOrNothing.Sanity.path1Movers 0 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.IsImprovePath",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.path1States",
+          "WalrasianAllOrNothing.Sanity.path1Movers"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.toyMarket1_path",
+        "statement": "WalrasianAllOrNothing.IsImprovePath WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.path1States WalrasianAllOrNothing.Sanity.path1Movers"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.tieRequest",
+          "WalrasianAllOrNothing.Sanity.tieMarket2"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.tieRequest_pos",
+        "statement": "WalrasianAllOrNothing.tieRequest (WalrasianAllOrNothing.Sanity.tieMarket2 true) 0 1 = 1 ∧ WalrasianAllOrNothing.tieRequest (WalrasianAllOrNothing.Sanity.tieMarket2 false) 0 1 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.totalDownCrossings",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.path1States"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.totalDownCrossings_neg",
+        "statement": "WalrasianAllOrNothing.totalDownCrossings WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.path1States ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.aonPrice",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidZero1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.toyMarket1_price_zero",
+        "statement": "WalrasianAllOrNothing.aonPrice WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidZero1 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "WalrasianAllOrNothing.maxDownwardCrossings"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.maxDownwardCrossings_neg",
+        "statement": "WalrasianAllOrNothing.maxDownwardCrossings 1 1 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.totalDownCrossings",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.path1States"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.totalDownCrossings_pos",
+        "statement": "WalrasianAllOrNothing.totalDownCrossings WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.path1States = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.aonUtility",
+          "WalrasianAllOrNothing.Sanity.toyMarket1",
+          "WalrasianAllOrNothing.Sanity.bidTwo1"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.aonUtility_pos",
+        "statement": "WalrasianAllOrNothing.aonUtility WalrasianAllOrNothing.Sanity.toyMarket1 WalrasianAllOrNothing.Sanity.bidTwo1 0 = 8"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "WalrasianAllOrNothing.maxDownwardCrossings"
+        ],
+        "name": "WalrasianAllOrNothing.Sanity.maxDownwardCrossings_pos",
+        "statement": "WalrasianAllOrNothing.maxDownwardCrossings 1 1 ≤ 1"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "WalrasianAllOrNothing.Sanity.aonAlloc_pos",
+        "WalrasianAllOrNothing.Sanity.aonPrice_pos",
+        "WalrasianAllOrNothing.Sanity.aonUtility_pos",
+        "WalrasianAllOrNothing.Sanity.decRunCount_pos",
+        "WalrasianAllOrNothing.Sanity.demand_pos",
+        "WalrasianAllOrNothing.Sanity.downCrossings_pos",
+        "WalrasianAllOrNothing.Sanity.gridPrice_pos",
+        "WalrasianAllOrNothing.Sanity.incRunCount_pos",
+        "WalrasianAllOrNothing.Sanity.isAttainableDownCount_pos",
+        "WalrasianAllOrNothing.Sanity.isEnvyFreePrice_pos",
+        "WalrasianAllOrNothing.Sanity.isImprovePath_pos",
+        "WalrasianAllOrNothing.Sanity.isPureNashEquilibrium_pos",
+        "WalrasianAllOrNothing.Sanity.isStrictBestResponseStep_pos",
+        "WalrasianAllOrNothing.Sanity.isStrictImproveStep_pos",
+        "WalrasianAllOrNothing.Sanity.isUnitTickIntMarket_pos",
+        "WalrasianAllOrNothing.Sanity.market_pos",
+        "WalrasianAllOrNothing.Sanity.maxDownwardCrossings_pos",
+        "WalrasianAllOrNothing.Sanity.maxGridIndex_pos",
+        "WalrasianAllOrNothing.Sanity.minEFIndex_pos",
+        "WalrasianAllOrNothing.Sanity.noTiesOnPath_pos",
+        "WalrasianAllOrNothing.Sanity.nonnegBids_pos",
+        "WalrasianAllOrNothing.Sanity.rawDemand_pos",
+        "WalrasianAllOrNothing.Sanity.scanTies_pos",
+        "WalrasianAllOrNothing.Sanity.tieRequest_pos",
+        "WalrasianAllOrNothing.Sanity.tierProd_pos",
+        "WalrasianAllOrNothing.Sanity.totalDownCrossings_pos",
+        "WalrasianAllOrNothing.Sanity.totalProd_pos",
+        "WalrasianAllOrNothing.Sanity.totalUpCrossings_pos",
+        "WalrasianAllOrNothing.Sanity.toyMarket1_alloc_two",
+        "WalrasianAllOrNothing.Sanity.toyMarket1_alloc_zero",
+        "WalrasianAllOrNothing.Sanity.toyMarket1_minEF_two",
+        "WalrasianAllOrNothing.Sanity.toyMarket1_minEF_zero",
+        "WalrasianAllOrNothing.Sanity.toyMarket1_path",
+        "WalrasianAllOrNothing.Sanity.toyMarket1_price_two",
+        "WalrasianAllOrNothing.Sanity.toyMarket1_price_zero",
+        "WalrasianAllOrNothing.Sanity.toyMarket1_step",
+        "WalrasianAllOrNothing.Sanity.toyMarket1_util_two",
+        "WalrasianAllOrNothing.Sanity.toyMarket1_util_zero",
+        "WalrasianAllOrNothing.Sanity.toyMarket1_valid",
+        "WalrasianAllOrNothing.Sanity.upCrossings_pos",
+        "WalrasianAllOrNothing.Sanity.usesTwoIntBids_pos",
+        "WalrasianAllOrNothing.Sanity.validMarket_pos",
+        "WalrasianAllOrNothing.Sanity.valueMult_pos",
+        "WalrasianAllOrNothing.Sanity.valueSet_pos"
+      ],
+      "negative": [
+        "WalrasianAllOrNothing.Sanity.aonAlloc_neg",
+        "WalrasianAllOrNothing.Sanity.aonPrice_neg",
+        "WalrasianAllOrNothing.Sanity.aonUtility_neg",
+        "WalrasianAllOrNothing.Sanity.decRunCount_neg",
+        "WalrasianAllOrNothing.Sanity.demand_neg",
+        "WalrasianAllOrNothing.Sanity.downCrossings_neg",
+        "WalrasianAllOrNothing.Sanity.gridPrice_neg",
+        "WalrasianAllOrNothing.Sanity.incRunCount_neg",
+        "WalrasianAllOrNothing.Sanity.isAttainableDownCount_neg",
+        "WalrasianAllOrNothing.Sanity.isEnvyFreePrice_neg",
+        "WalrasianAllOrNothing.Sanity.isImprovePath_neg",
+        "WalrasianAllOrNothing.Sanity.isPureNashEquilibrium_neg",
+        "WalrasianAllOrNothing.Sanity.isStrictBestResponseStep_neg",
+        "WalrasianAllOrNothing.Sanity.isStrictImproveStep_neg",
+        "WalrasianAllOrNothing.Sanity.isUnitTickIntMarket_neg",
+        "WalrasianAllOrNothing.Sanity.market_neg",
+        "WalrasianAllOrNothing.Sanity.maxDownwardCrossings_neg",
+        "WalrasianAllOrNothing.Sanity.maxGridIndex_neg",
+        "WalrasianAllOrNothing.Sanity.minEFIndex_neg",
+        "WalrasianAllOrNothing.Sanity.noTiesOnPath_neg",
+        "WalrasianAllOrNothing.Sanity.nonnegBids_neg",
+        "WalrasianAllOrNothing.Sanity.rawDemand_neg",
+        "WalrasianAllOrNothing.Sanity.scanTies_neg",
+        "WalrasianAllOrNothing.Sanity.tieRequest_neg",
+        "WalrasianAllOrNothing.Sanity.tierProd_neg",
+        "WalrasianAllOrNothing.Sanity.totalDownCrossings_neg",
+        "WalrasianAllOrNothing.Sanity.totalProd_neg",
+        "WalrasianAllOrNothing.Sanity.totalUpCrossings_neg",
+        "WalrasianAllOrNothing.Sanity.upCrossings_neg",
+        "WalrasianAllOrNothing.Sanity.usesTwoIntBids_neg",
+        "WalrasianAllOrNothing.Sanity.validMarket_neg",
+        "WalrasianAllOrNothing.Sanity.valueMult_neg",
+        "WalrasianAllOrNothing.Sanity.valueSet_neg"
+      ]
+    }
+  }
+}

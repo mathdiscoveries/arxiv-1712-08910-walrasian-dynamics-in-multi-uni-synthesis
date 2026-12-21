@@ -36,7 +36,7 @@ sources:
     authors:
       - "Tyler B. Hughes"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/arxiv-1712-08910-walrasian-dynamics-in-multi-uni-synthesis"
+    location: "https://doi.org/10.5281/zenodo.25472754"
     relationship: other
     author_endorsement: participated
     note: >-
@@ -47,6 +47,8 @@ sources:
       2K(P - 1) pure Nash convergence, simultaneous two-bid integer-market
       tightness, and asymptotic order of F(n, d). AI systems generated and
       checked this work. No human mathematician has yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/arxiv-1712-08910-walrasian-dynamics-in-multi-uni-synthesis.
+    id: "https://doi.org/10.5281/zenodo.25472754"
   - title: "Walrasian Dynamics in Multi-unit Markets"
     authors:
       - "Simina Brânzei"

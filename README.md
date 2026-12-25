@@ -13,9 +13,10 @@ markets with budgeted buyers.
 
 `Solution.lean` and the audited library modules under `WalrasianAllOrNothing/` prove all `8`
 compared declarations (`6` principal theorems and `2` supporting corollaries, `C1`–`C8`) with `0 sorry`, `0 native_decide`, `0` external hypotheses, and
-only Lean's three standard axioms `{propext, Quot.sound, Classical.choice}`. Independent
-Palomar Comparator verification of `Solution.lean` against `Challenge.lean` runs in the Palomar
-submission pipeline after submission; `Challenge.lean` intentionally holds the standalone
+only Lean's three standard axioms `{propext, Quot.sound, Classical.choice}`. This package's
+entry in the Palomar registry (version 1, registered on December 24, 2026) names the `8` compared
+theorems and records the verification run on `Challenge.lean` and `Solution.lean`;
+`Challenge.lean` intentionally holds the standalone
 theorem specifications with `sorry` placeholders by design of the Comparator interface.
 
 ## Main Results (`6` Principal Theorems and `2` Supporting Corollaries; `8/8` Compared Declarations)
@@ -100,4 +101,4 @@ The Lean specifications in `Challenge.lean` follow these explicit domain convent
 - **Michal Feldman, Amos Fiat, Stefano Leonardi, and Piotr Sankowski**, *"Revenue Maximizing Envy-Free Multi-unit Auctions with Budgets"* (`https://doi.org/10.1145/2229012.2229052`, Proc. EC '12, 2012, pp. 532–549) — Envy-free multi-unit pricing with budgets. Verified from bibliographic metadata and secondary citations; full text not read.
 - **Dov Monderer and Lloyd S. Shapley**, *"Potential Games"* (`https://doi.org/10.1006/game.1996.0044`, *Games and Economic Behavior* 14(1) (1996), 124–143) — Classical potential-game finite improvement property, contrasting with our phase-monotone threshold-crossing method. Verified from bibliographic metadata and secondary citations; full text not read.
 
-Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.

@@ -35,9 +35,9 @@ sources:
   - title: "Sharp price-crossing bounds for All-or-Nothing dynamics in multi-unit markets"
     authors:
       - "Tyler B. Hughes"
-    type: original-proof
+    type: paper
     location: "https://doi.org/10.5281/zenodo.25472754"
-    relationship: other
+    relationship: formalizes
     author_endorsement: participated
     note: >-
       Original formalization establishing 6 principal theorems and 2 supporting
@@ -176,7 +176,7 @@ automation:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine and cloud build VM"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery and Lean 4 specification/proof formalization. The archived receipt (WalrasianAllOrNothing/receipt.json) records a cloud Lean 4 kernel audit of the WalrasianAllOrNothing library (via WalrasianAllOrNothing/Verify.lean) and a local specification comparison against Challenge.lean (which holds Palomar Comparator sorry placeholders). Independent Palomar Comparator verification of Solution.lean against Challenge.lean will take place as a future step in the Palomar submission pipeline after submission."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the repository; automated AI systems carried out mathematical discovery and Lean 4 specification/proof formalization. The archived receipt (WalrasianAllOrNothing/receipt.json) records a cloud Lean 4 kernel audit of the WalrasianAllOrNothing library (via WalrasianAllOrNothing/Verify.lean) and a local specification comparison against Challenge.lean (which holds Palomar Comparator sorry placeholders). The Palomar registry entry PALOMAR-2026-12-24-000263 v1, registered on December 24, 2026, names the 8 compared theorems and records the verification run on Challenge.lean and Solution.lean."
     - method: agent
       models: []
       framework: "AI systems (statement-fidelity audit)"
@@ -206,9 +206,10 @@ review:
     restricts all 8 compared theorems to the standard axioms. The archived
     receipt (WalrasianAllOrNothing/receipt.json) records a Lean 4 kernel audit
     of the WalrasianAllOrNothing library (via WalrasianAllOrNothing/Verify.lean)
-    and a specification comparison against Challenge.lean; independent Palomar
-    Comparator verification of Solution.lean against Challenge.lean will take
-    place in the Palomar submission pipeline after submission. An automated
+    and a specification comparison against Challenge.lean; the Palomar
+    registry entry PALOMAR-2026-12-24-000263 v1, registered on December 24, 2026,
+    names the 8 compared theorems and records the verification run on
+    Challenge.lean and Solution.lean. An automated
     statement-fidelity assessment mapped all 8 formal Lean theorem statements
     and 33 trusted definitions against their informal mathematical statements;
     the pinned WalrasianAllOrNothing/fidelity.json records the claim-mapping

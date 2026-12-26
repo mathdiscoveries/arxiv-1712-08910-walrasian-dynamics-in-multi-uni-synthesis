@@ -1,0 +1,164 @@
+{
+  "checks": [
+    {
+      "detail": "verified 864 exhaustive 3-buyer DAGs (247356 strict edges)",
+      "name": "small_3buyer_dags",
+      "ok": true
+    },
+    {
+      "detail": "verified 80 base tightness markets (12880 moves)",
+      "name": "base_tightness_paths",
+      "ok": true
+    },
+    {
+      "detail": "verified 61 subgroup-split markets (20041 moves)",
+      "name": "split_asymptotic_paths",
+      "ok": true
+    },
+    {
+      "detail": "d=3, b=n2=n3=1: M=15, init=41, peaks=(18,24), values=[16, 19, 25], C=27, moves=21",
+      "name": "worked_example_d3",
+      "ok": true
+    },
+    {
+      "detail": "m=3, B=(10,2), s=(2,2): p=2, literal x=[0, 1] vs capped x=[3, 0]",
+      "name": "captie_divergence_witness",
+      "ok": true
+    },
+    {
+      "detail": "verified m=1, v=(1,1), B=(H,H) executes H-3 strict same-interval drops for H in (10,20,40)",
+      "name": "same_interval_cascade_scale",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "small_bid_max",
+      "note": "input_param: max integer bid in exhaustive 3-buyer DAG check",
+      "raw": "4"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "tightness_table": "$d=1,\\; b=1$ & $4$ & $3$ & $5$ & $4$ & $3$ \\\\\n$d=2,\\; b=1,\\; n_2=1$ & $6$ & $6$ & $12$ & $11$ & $9$ \\\\\n$d=2,\\; b=1,\\; n_2=2$ & $8$ & $9$ & $21$ & $20$ & $15$ \\\\\n$d=3,\\; b=1,\\; (n_2,n_3)=(1,1)$ & $8$ & $15$ & $28$ & $27$ & $21$ \\\\\n$d=3,\\; b=1,\\; (n_2,n_3)=(2,2)$ & $12$ & $33$ & $81$ & $80$ & $51$ \\\\\n$d=4,\\; b=1,\\; (n_2,n_3,n_4)=(1,1,1)$ & $10$ & $39$ & $64$ & $63$ & $45$ \\\\"
+  },
+  "values": {
+    "base_markets": {
+      "auxiliary": false,
+      "key": "base_markets",
+      "note": "",
+      "ratio": null,
+      "raw": "80",
+      "tex": "80",
+      "word": "eighty"
+    },
+    "constructed_markets": {
+      "auxiliary": false,
+      "key": "constructed_markets",
+      "note": "",
+      "ratio": null,
+      "raw": "141",
+      "tex": "141",
+      "word": "one hundred forty-one"
+    },
+    "constructed_moves": {
+      "auxiliary": false,
+      "key": "constructed_moves",
+      "note": "",
+      "ratio": null,
+      "raw": "32921",
+      "tex": "32{,}921",
+      "word": "thirty-two thousand nine hundred twenty-one"
+    },
+    "ex_balanced_price": {
+      "auxiliary": false,
+      "key": "ex_balanced_price",
+      "note": "",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "ex_init_price": {
+      "auxiliary": false,
+      "key": "ex_init_price",
+      "note": "",
+      "ratio": null,
+      "raw": "41",
+      "tex": "41",
+      "word": "forty-one"
+    },
+    "ex_moves": {
+      "auxiliary": false,
+      "key": "ex_moves",
+      "note": "",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "ex_peak_tier2": {
+      "auxiliary": false,
+      "key": "ex_peak_tier2",
+      "note": "",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "ex_peak_tier3": {
+      "auxiliary": false,
+      "key": "ex_peak_tier3",
+      "note": "",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "ex_total_down": {
+      "auxiliary": false,
+      "key": "ex_total_down",
+      "note": "",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "small_bid_max": {
+      "auxiliary": false,
+      "key": "small_bid_max",
+      "note": "input_param: max integer bid in exhaustive 3-buyer DAG check",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "small_edges": {
+      "auxiliary": false,
+      "key": "small_edges",
+      "note": "",
+      "ratio": null,
+      "raw": "247356",
+      "tex": "247{,}356",
+      "word": "two hundred forty-seven thousand three hundred fifty-six"
+    },
+    "small_graphs": {
+      "auxiliary": false,
+      "key": "small_graphs",
+      "note": "",
+      "ratio": null,
+      "raw": "864",
+      "tex": "864",
+      "word": "eight hundred sixty-four"
+    },
+    "split_markets": {
+      "auxiliary": false,
+      "key": "split_markets",
+      "note": "",
+      "ratio": null,
+      "raw": "61",
+      "tex": "61",
+      "word": "sixty-one"
+    }
+  }
+}

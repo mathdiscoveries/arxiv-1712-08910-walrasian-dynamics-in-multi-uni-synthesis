@@ -55,15 +55,25 @@ sources:
       - "Aris Filos-Ratsikas"
     id: "https://doi.org/10.1609/aaai.v33i01.33011812"
     type: paper
-    location: "Proc. AAAI-19 33(01) (2019), 1812-1819; arXiv:1712.08910v3, Sections 2 and 5, Definition 7, Open 1"
-    relationship: background
+    location: "Proc. AAAI-19 33(01) (2019), 1812-1819; arXiv:1712.08910v3, Sections 2 and 5, Definition 7, Open 1; Appendix C, Lemmas 3-6"
+    relationship: adapts
     author_endorsement: not-contacted
     note: >-
       Originates the All-or-Nothing minimum envy-free pricing dynamics model,
-      proves arbitrary-buyer single-step properties (Appendix C, Lemmas 3-6)
-      and convergence for n = 2 buyers from arbitrary initial profiles, and
-      poses arbitrary-n convergence as Open 1. Full text of arXiv:1712.08910v3
-      checked directly.
+      proves convergence for n = 2 buyers from arbitrary initial profiles
+      (Theorem 5.2), and poses arbitrary-n convergence as Open 1. Its Lemmas
+      3-6 hold for any number of buyers: a buyer with utility at least 0
+      cannot gain by lowering the price (3); a buyer with positive utility
+      already best-responds (4); a buyer with negative utility best-responds
+      only by reaching utility 0 (5); so a strictly improving best-response
+      move is either such an exit, which does not raise the price, or an entry
+      from utility 0 to positive utility, which does not lower it (6).
+      strictImprove_is_strictBestResponse (C1) reproves this entry/exit
+      division with its price directions, adds the order of the bids and
+      prices, and shows that every strictly improving bid is already a best
+      response among all nonnegative bids. The bounds for any number of
+      buyers in C2-C5, termination included, are not in that work. Full text
+      of arXiv:1712.08910v3 checked directly.
   - title: "On Profit-Maximizing Envy-Free Pricing"
     authors:
       - "Venkatesan Guruswami"
@@ -171,7 +181,7 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with cloud Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -180,17 +190,17 @@ automation:
     - method: agent
       models: []
       framework: "AI systems (statement-fidelity audit)"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with cloud Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud API"
       prompting_notes: "Automated statement-fidelity review mapped the 8 formal Lean 4 theorem statements and all 33 trusted definitions in Challenge.lean against their informal claims, paired with definition tests and hypothesis-satisfiability witnesses in WalrasianAllOrNothing/Sanity.lean."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed cloud mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the 8 compared declarations (6 principal theorems and 2 supporting corollaries). Scope boundaries (joint optimality of 2K(P-1), greedy partial-fill tie-breaking, and same-interval price drops) are documented in WalrasianAllOrNothing/BARRIERS.md and README.md."
+  divergences: "None on the 8 compared declarations (6 principal theorems and 2 supporting corollaries). Scope boundaries (joint optimality of 2K(P-1), greedy partial-fill tie-breaking, and same-interval price drops) are documented in WalrasianAllOrNothing/BARRIERS.md."
 
 review:
   status: agent-reviewed

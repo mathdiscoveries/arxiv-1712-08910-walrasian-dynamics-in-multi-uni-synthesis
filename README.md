@@ -59,9 +59,9 @@ theorem specifications with `sorry` placeholders by design of the Comparator int
 The Lean specifications in `Challenge.lean` follow these explicit domain conventions:
 
 1. **Unrestricted nonnegative real bids (`NonnegBids`):** Bids `s_i ≥ 0` range over `ℝ` (including
-   overbidding `s_i > v_i`). Because `C1` proves optimality over all `b ≥ 0`, every strict
-   improvement step is automatically a strict best response on any subset of nonnegative bids
-   (in particular, multiples of any common input tick `ε > 0`).
+   overbidding `s_i > v_i`). `C1` proves optimality over all `b ≥ 0`. So for any set
+   of permitted nonnegative bids (for example the multiples of a common input tick `ε > 0`),
+   every strict improvement whose new bid lies in the set is a best response within the set.
 2. **Budget affordability built into `aonUtility`:** In the All-or-Nothing mechanism on valid
    markets (`B_i > 0`, `p = k δ > 0`), `aonAlloc M s i ≤ ⌊B_i / p⌋`, so every mechanism outcome
    satisfies `p · x_i ≤ B_i` automatically (`aonAlloc_affordable` in `Mechanism.lean`). Thus
@@ -92,7 +92,7 @@ The Lean specifications in `Challenge.lean` follow these explicit domain convent
 
 ## Prior Work and Antecedents
 
-- **Simina Brânzei and Aris Filos-Ratsikas**, *"Walrasian Dynamics in Multi-unit Markets"* (`https://doi.org/10.1609/aaai.v33i01.33011812`, `arXiv:1712.08910v3`, Proc. AAAI-19 33(01), 1812–1819) — Formulates the All-or-Nothing minimum envy-free pricing dynamics model (§§2, 5, Definition 7), establishes arbitrary-buyer single-step properties (Appendix C, Lemmas 3–6), proves convergence for `n = 2` buyers from arbitrary starting profiles, and leaves convergence for arbitrary `n` as Open 1. Full text of `arXiv:1712.08910v3` checked directly.
+- **Simina Brânzei and Aris Filos-Ratsikas**, *"Walrasian Dynamics in Multi-unit Markets"* (`https://doi.org/10.1609/aaai.v33i01.33011812`, `arXiv:1712.08910v3`, Proc. AAAI-19 33(01), 1812–1819) — Formulates the All-or-Nothing minimum envy-free pricing dynamics model (§§2, 5, Definition 7), proves convergence for `n = 2` buyers from arbitrary starting profiles (Theorem 5.2), and leaves convergence for arbitrary `n` as Open 1. Its Lemmas 3–6 (Appendix C) hold for any number of buyers: a buyer with utility at least 0 cannot gain by lowering the price (3), a buyer with positive utility already best-responds (4), a buyer with negative utility best-responds only by reaching utility 0 (5), and so a strictly improving best-response move is either such an exit, which does not raise the price, or an entry from utility 0 to positive utility, which does not lower it (6). `strictImprove_is_strictBestResponse` (`C1`) reproves this division into entries and exits with its price directions, adds the order of the bids and prices, and shows that every strictly improving bid is already a best response among all nonnegative bids. The bounds for any number of buyers in `C2`–`C5`, termination included, are not in that work. Full text of `arXiv:1712.08910v3` checked directly.
 - **Simina Brânzei, Aris Filos-Ratsikas, Peter Bro Miltersen, and Yulong Zeng**, *"Walrasian Pricing in Multi-unit Auctions"* (`https://doi.org/10.1016/j.artint.2023.103961`, *Artificial Intelligence* 322 (2023), 103961, `arXiv:1602.08719v7`) — Introduces static Mechanism All-or-Nothing for multi-unit auctions with budgeted buyers and motivates the discrete price domain (Lemma 4). Sections 1–4 of `arXiv:1602.08719v7` checked directly.
 - **Simina Brânzei, Nikhil R. Devanur, and Yuval Rabani**, *"Proportional Dynamics in Exchange Economies"* (`https://doi.org/10.1145/3465456.3467644`, Proc. 22nd ACM Conf. Economics and Computation (EC '21), 2021, pp. 180–201) — Forward-citing paper studying proportional response dynamics in exchange economies. Bibliographic metadata verified via Crossref and Google Scholar; full text not read.
 - **Evangelos Markakis, Apostolos Ntokos, and Orestis Telelis**, *"On Envy-Free Revenue Approximation for Combinatorial Buyers with Budgets"* (`https://doi.org/10.1007/s00224-020-09984-7`, *Theory of Computing Systems* 64 (2020), 1338–1361) — Forward-citing paper studying static envy-free revenue approximation for combinatorial budgeted buyers. Bibliographic metadata verified via Crossref, DBLP, and Google Scholar; full text not read.

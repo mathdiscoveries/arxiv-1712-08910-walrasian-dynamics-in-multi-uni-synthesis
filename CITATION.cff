@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Sharp Price-Crossing Bounds for All-or-Nothing Dynamics in Multi-Unit Markets (Lean 4 Formalization)"
+title: "How often can the price cross a buyer’s value?"
 message: "If you use this Lean 4 formalization, please cite it using the metadata in this file."
 type: software
 authors:

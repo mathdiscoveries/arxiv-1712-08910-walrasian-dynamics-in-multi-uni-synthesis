@@ -1,4 +1,4 @@
-# Sharp Price-Crossing Bounds for All-or-Nothing Dynamics in Multi-Unit Markets (Lean 4)
+# How often can the price cross a buyer’s value? (Lean 4)
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
@@ -101,4 +101,4 @@ The Lean specifications in `Challenge.lean` follow these explicit domain convent
 - **Michal Feldman, Amos Fiat, Stefano Leonardi, and Piotr Sankowski**, *"Revenue Maximizing Envy-Free Multi-unit Auctions with Budgets"* (`https://doi.org/10.1145/2229012.2229052`, Proc. EC '12, 2012, pp. 532–549) — Envy-free multi-unit pricing with budgets. Verified from bibliographic metadata and secondary citations; full text not read.
 - **Dov Monderer and Lloyd S. Shapley**, *"Potential Games"* (`https://doi.org/10.1006/game.1996.0044`, *Games and Economic Behavior* 14(1) (1996), 124–143) — Classical potential-game finite improvement property, contrasting with our phase-monotone threshold-crossing method. Verified from bibliographic metadata and secondary citations; full text not read.
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.

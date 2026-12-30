@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Sharp Price-Crossing Bounds for All-or-Nothing Dynamics in Multi-Unit Markets"
+  name: "How often can the price cross a buyer’s value?"
   description: >-
     Unconditional pure-kernel Lean 4 + Mathlib formalization establishing 6
     principal theorems and 2 supporting corollaries (8 compared declarations)
@@ -32,7 +32,7 @@ classification:
   msc2020: ["91A10", "91B26"]
 
 sources:
-  - title: "Sharp price-crossing bounds for All-or-Nothing dynamics in multi-unit markets"
+  - title: "How often can the price cross a buyer’s value?"
     authors:
       - "Tyler B. Hughes"
     type: paper
